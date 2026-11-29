@@ -85,6 +85,20 @@ DEVICE_MAPPING = {
                     "thing_key": "fishTank.waterTemperatureState",
                     "device_class": BinarySensorDeviceClass.PROBLEM,
                     "icon": "mdi:thermometer-alert"
+                },
+                "fishTank.waterPumpState": {
+                    "attribute": "fishTank.waterPumpState",
+                    "translation_key": "water_pump_running",
+                    "thing_key": "fishTank.waterPumpState",
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                    "icon": "mdi:water-pump"
+                },
+                "fishTank.feedingProtectionStatus": {
+                    "attribute": "fishTank.feedingProtectionStatus",
+                    "translation_key": "feeding_protection_status",
+                    "thing_key": "fishTank.feedingProtectionStatus",
+                    "device_class": BinarySensorDeviceClass.RUNNING,
+                    "icon": "mdi:shield-alert-outline"
                 }
             },
             Platform.SWITCH: {
