@@ -532,7 +532,8 @@ DEVICE_MAPPING = {
                         "ventilation": {"mode": "ventilation"},
                         "drying": {"mode": "drying"},
                         "blowing": {"mode": "blowing"},
-                        "ventilation_blowing": {"mode": "ventilation,blowing"}
+                        "ventilation_blowing": {"mode": "ventilation,blowing"},
+                        "ventilation_heating": {"mode": "ventilation,heating"}
                     },
                     "target_temperature": {
                         "heating": "heating_temperature",
@@ -580,6 +581,19 @@ DEVICE_MAPPING = {
                             }
                         },
                         "ventilation_blowing": {
+                            "key": "blowing_direction",
+                            "options": {
+                                "60": {"blowing_direction": "60"},
+                                "70": {"blowing_direction": "70"},
+                                "80": {"blowing_direction": "80"},
+                                "90": {"blowing_direction": "90"},
+                                "100": {"blowing_direction": "100"},
+                                "110": {"blowing_direction": "110"},
+                                "120": {"blowing_direction": "120"},
+                                "swing": {"blowing_direction": "253"}
+                            }
+                        },
+                        "ventilation_heating": {
                             "key": "blowing_direction",
                             "options": {
                                 "60": {"blowing_direction": "60"},
