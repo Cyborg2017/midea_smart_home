@@ -32,6 +32,11 @@ TOKEN_INVALID_RELOGIN_LIMIT = 3
 # Midea app notify the user about a new signed-in device, so relogin storms must
 # never be allowed to repeat more often than this.
 LOGIN_MIN_INTERVAL = 30
+# Don't restore a session with less than this many seconds left.
+SESSION_RESTORE_MIN_REMAINING = 60
+# Fallback only when the login response omits `mdata.expired` (normally present).
+# The real TTL is whatever the server returns; this value is unconfirmed.
+TOKEN_FALLBACK_TTL = 24 * 3600
 
 from .logger import prefix_logger
 
@@ -90,6 +95,7 @@ class MideaCloud:
         account: str,
         password: str,
         api_url: str,
+        session_file: str | Path | None = None,
     ) -> None:
         self._device_id = CloudSecurity.get_deviceid(account)
         self._session = session
@@ -100,12 +106,16 @@ class MideaCloud:
         self._account = account
         self._password = password
         self._api_url = api_url
+        # On-disk session cache; lets a valid token survive HA restarts.
+        self._session_file: Path | None = Path(session_file) if session_file else None
         self._access_token: str | None = None
         self._uid: str | None = None
         # Numeric IoT user id, used by H5/plugin endpoints that identify the
         # user by this value instead of the (GUID) account uid.
         self._iot_user_id: str | None = None
         self._login_id = ""
+        # Token expiry (epoch ms, 0 = unknown); persisted so the reuse path can log remaining TTL.
+        self._token_expires_at: float = 0.0
         # (code, msg) of the last non-zero cloud response, None on success
         self._last_error: tuple[int, str] | None = None
         # Consecutive automatic relogins triggered by token-invalid responses
@@ -114,6 +124,67 @@ class MideaCloud:
         self._last_login_at = 0.0
         # Appliance project number reported by the device status
         self._project_no_map: dict[int, str] = {}
+
+    async def _load_stored_session(self) -> dict[str, Any] | None:
+        """Load a persisted session, or None if missing/unreadable/expired."""
+        if self._session_file is None:
+            return None
+        try:
+            raw = await asyncio.to_thread(
+                self._session_file.read_text, encoding="utf-8"
+            )
+        except FileNotFoundError:
+            return None
+        except OSError as e:
+            _LOGGER.debug("persisted session unreadable: %s", e)
+            return None
+        try:
+            session = json.loads(raw)
+        except json.JSONDecodeError as e:
+            _LOGGER.debug("persisted session unreadable: %s", e)
+            return None
+        if not isinstance(session, dict) or not session.get("access_token"):
+            return None
+        try:
+            expires_at = float(session.get("expires_at", 0) or 0)
+        except (TypeError, ValueError):
+            return None
+        if expires_at - time.time() < SESSION_RESTORE_MIN_REMAINING:
+            return None
+        return session
+
+    async def _persist_session(self, session: dict[str, Any]) -> None:
+        """Atomically write the current session to disk (best effort)."""
+        path = self._session_file
+        if path is None:
+            return
+
+        def _write() -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_suffix(path.suffix + ".tmp")
+            tmp.write_text(json.dumps(session, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(path)
+
+        try:
+            await asyncio.to_thread(_write)
+        except OSError as e:
+            _LOGGER.warning("failed to persist cloud session: %s", e)
+
+    async def _invalidate_persisted_session(self) -> None:
+        """Drop the persisted session after the server rejected the token."""
+        self._token_expires_at = 0.0
+        path = self._session_file
+        if path is None:
+            return
+
+        def _delete() -> None:
+            if path.exists():
+                path.unlink()
+
+        try:
+            await asyncio.to_thread(_delete)
+        except OSError as e:
+            _LOGGER.debug("failed to delete persisted session: %s", e)
 
     def _make_general_data(self) -> dict[str, Any]:
         return {}
@@ -242,6 +313,8 @@ class MideaCloud:
                 return None
             if not self._relogin_allowed():
                 return None
+            # Token rejected; drop it so login() won't resurrect it.
+            await self._invalidate_persisted_session()
             self._token_invalid_retry_count += 1
             _LOGGER.warning(
                 "token invalid, relogin and retry: endpoint=%s retry_count=%s",
@@ -328,6 +401,7 @@ class MeijuCloud(MideaCloud):
         session: ClientSession,
         account: str,
         password: str,
+        session_file: str | Path | None = None,
     ) -> None:
         cloud_data = cast(dict[str, Any], SUPPORTED_CLOUDS[cloud_name])
         super().__init__(
@@ -342,6 +416,7 @@ class MeijuCloud(MideaCloud):
             account=account,
             password=password,
             api_url=cloud_data["api_url"],
+            session_file=session_file,
         )
         self._home_group_map: dict[int, str] = {}
 
@@ -360,6 +435,34 @@ class MeijuCloud(MideaCloud):
         }
 
     async def login(self) -> bool:
+        # Reuse a persisted, still-valid session to skip the password login
+        # (which is what triggers the app "new device signed in" push).
+        if (session := await self._load_stored_session()) is not None:
+            # The AES key decrypts appliance SNs; if it's missing/unreadable,
+            # drop the file and fall through to a normal login.
+            aes_key_enc = session.get("aes_key")
+            aes_ok = False
+            if aes_key_enc:
+                try:
+                    self._security.set_aes_keys(
+                        self._security.aes_decrypt_with_fixed_key(aes_key_enc),
+                        b"0",
+                    )
+                    aes_ok = True
+                except (ValueError, KeyError):
+                    aes_ok = False
+            if aes_ok:
+                self._access_token = session.get("access_token")
+                self._uid = session.get("uid")
+                self._iot_user_id = session.get("iot_user_id") or None
+                self._token_expires_at = float(session.get("expires_at", 0) or 0)
+                _LOGGER.info(
+                    "reused persisted cloud session: account=%s ttl_remaining=%.0fs",
+                    self._account,
+                    self._token_expires_at - time.time(),
+                )
+                return True
+            await self._invalidate_persisted_session()
         if login_id := await self._get_login_id():
             self._login_id = login_id
             stamp = datetime.now(tz=UTC).strftime("%Y%m%d%H%M%S")
@@ -399,10 +502,29 @@ class MeijuCloud(MideaCloud):
                     or (response["mdata"].get("userInfo") or {}).get("userId")
                     or ""
                 ) or None
+                # mdata.expired is a ms epoch timestamp; fall back if absent.
+                expired_ms = (response.get("mdata") or {}).get("expired")
+                try:
+                    self._token_expires_at = (
+                        float(expired_ms) / 1000.0
+                        if expired_ms
+                        else time.time() + TOKEN_FALLBACK_TTL
+                    )
+                except (TypeError, ValueError):
+                    self._token_expires_at = time.time() + TOKEN_FALLBACK_TTL
                 self._last_login_at = time.monotonic()
                 self._security.set_aes_keys(
                     self._security.aes_decrypt_with_fixed_key(response["key"]),
                     b"0",
+                )
+                await self._persist_session(
+                    {
+                        "access_token": self._access_token,
+                        "uid": self._uid,
+                        "iot_user_id": self._iot_user_id,
+                        "expires_at": self._token_expires_at,
+                        "aes_key": response.get("key"),
+                    }
                 )
                 return True
         # Count failed attempts as well, otherwise a rejected login would be
@@ -693,6 +815,8 @@ class MeijuCloud(MideaCloud):
                 return None
             if not self._relogin_allowed():
                 return None
+            # Token rejected; drop it so login() won't resurrect it.
+            await self._invalidate_persisted_session()
             self._token_invalid_retry_count += 1
             _LOGGER.warning(
                 "thing api token invalid, relogin and retry: endpoint=%s retry_count=%s",
@@ -816,6 +940,8 @@ class MeijuCloud(MideaCloud):
                     or not self._relogin_allowed()
                 ):
                     return None
+                # Token rejected; drop it so login() won't resurrect it.
+                await self._invalidate_persisted_session()
                 self._token_invalid_retry_count += 1
                 _LOGGER.warning(
                     "app plugin token invalid, relogin and retry: alias=%s",
