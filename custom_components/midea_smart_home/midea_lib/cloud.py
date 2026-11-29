@@ -122,6 +122,9 @@ class MideaCloud:
         self._token_invalid_retry_count = 0
         # Monotonic timestamp of the last login attempt (rate limiting)
         self._last_login_at = 0.0
+        # Serializes concurrent 40002 relogins so N simultaneous token-invalid
+        # requests trigger at most one password login (each pushes an app alert).
+        self._relogin_lock = asyncio.Lock()
         # Appliance project number reported by the device status
         self._project_no_map: dict[int, str] = {}
 
@@ -311,19 +314,25 @@ class MideaCloud:
                     self._token_invalid_retry_count,
                 )
                 return None
-            if not self._relogin_allowed():
-                return None
             # Token rejected; drop it so login() won't resurrect it.
             await self._invalidate_persisted_session()
-            self._token_invalid_retry_count += 1
-            _LOGGER.warning(
-                "token invalid, relogin and retry: endpoint=%s retry_count=%s",
-                endpoint,
-                self._token_invalid_retry_count,
-            )
-            self._access_token = None
+            relogged_in = False
             try:
-                if await self.login():
+                async with self._relogin_lock:
+                    # A concurrent relogin may have refreshed the token already;
+                    # if so, skip the password login and just retry the request.
+                    if self._access_token is not None:
+                        relogged_in = True
+                    elif self._relogin_allowed():
+                        self._token_invalid_retry_count += 1
+                        _LOGGER.warning(
+                            "token invalid, relogin and retry: endpoint=%s retry_count=%s",
+                            endpoint,
+                            self._token_invalid_retry_count,
+                        )
+                        self._access_token = None
+                        relogged_in = await self.login()
+                if relogged_in:
                     return await self._api_request(
                         endpoint=endpoint,
                         data=data,
@@ -813,19 +822,23 @@ class MeijuCloud(MideaCloud):
                     self._token_invalid_retry_count,
                 )
                 return None
-            if not self._relogin_allowed():
-                return None
             # Token rejected; drop it so login() won't resurrect it.
             await self._invalidate_persisted_session()
-            self._token_invalid_retry_count += 1
-            _LOGGER.warning(
-                "thing api token invalid, relogin and retry: endpoint=%s retry_count=%s",
-                endpoint,
-                self._token_invalid_retry_count,
-            )
-            self._access_token = None
+            relogged_in = False
             try:
-                if await self.login():
+                async with self._relogin_lock:
+                    if self._access_token is not None:
+                        relogged_in = True
+                    elif self._relogin_allowed():
+                        self._token_invalid_retry_count += 1
+                        _LOGGER.warning(
+                            "thing api token invalid, relogin and retry: endpoint=%s retry_count=%s",
+                            endpoint,
+                            self._token_invalid_retry_count,
+                        )
+                        self._access_token = None
+                        relogged_in = await self.login()
+                if relogged_in:
                     return await self._thing_api_request(
                         endpoint=endpoint,
                         data=data,
@@ -935,21 +948,24 @@ class MeijuCloud(MideaCloud):
                 not _retried_after_login
                 and self._is_token_invalid_response(response)
             ):
-                if (
-                    self._token_invalid_retry_count >= TOKEN_INVALID_RELOGIN_LIMIT
-                    or not self._relogin_allowed()
-                ):
+                if self._token_invalid_retry_count >= TOKEN_INVALID_RELOGIN_LIMIT:
                     return None
                 # Token rejected; drop it so login() won't resurrect it.
                 await self._invalidate_persisted_session()
-                self._token_invalid_retry_count += 1
-                _LOGGER.warning(
-                    "app plugin token invalid, relogin and retry: alias=%s",
-                    alias,
-                )
-                self._access_token = None
+                relogged_in = False
                 try:
-                    if await self.login():
+                    async with self._relogin_lock:
+                        if self._access_token is not None:
+                            relogged_in = True
+                        elif self._relogin_allowed():
+                            self._token_invalid_retry_count += 1
+                            _LOGGER.warning(
+                                "app plugin token invalid, relogin and retry: alias=%s",
+                                alias,
+                            )
+                            self._access_token = None
+                            relogged_in = await self.login()
+                    if relogged_in:
                         return await self.app_plugin_request(
                             alias=alias,
                             data=data,
