@@ -1118,7 +1118,6 @@ class MeijuCloud(MideaCloud):
         )
         return response is not None
 
-
 def get_midea_cloud(
     cloud_name: str,
     session: ClientSession,
