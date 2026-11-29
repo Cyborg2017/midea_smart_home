@@ -159,22 +159,6 @@ class MeijuCloudSecurity(CloudSecurity):
         return md_second.hexdigest()
 
 
-class MideaAirSecurity(CloudSecurity):
-    """Midea Air Security."""
-
-    def __init__(self, login_key: str) -> None:
-        super().__init__(login_key, None, None)
-
-    def sign(self, url: str, data: dict[str, Any] | str, random: str) -> str:
-        from urllib.parse import unquote_plus, urlencode, urlparse
-        if isinstance(data, str):
-            raise ValueError("Data must be dict")
-        payload = unquote_plus(urlencode(sorted(data.items(), key=lambda x: x[0])))
-        sha = sha256()
-        sha.update((urlparse(url).path + payload + self._login_key).encode("ascii"))
-        return sha.hexdigest()
-
-
 class LocalSecurity:
     """Local security for device communication."""
 

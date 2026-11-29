@@ -23,7 +23,7 @@ from .exceptions import (
     CloudLoginError,
     ElementMissing,
 )
-from .security import CloudSecurity, MeijuCloudSecurity, MideaAirSecurity
+from .security import CloudSecurity, MeijuCloudSecurity
 
 SN8_MIN_SERIAL_LENGTH = 17
 # Max automatic relogin attempts after a token-invalid response (40002 etc.)
@@ -56,6 +56,7 @@ def with_cache_buster(data: dict[str, Any]) -> dict[str, Any]:
 
 SUPPORTED_CLOUDS = {
     "Meiju Cloud": {
+        "default": True,
         "class_name": "MeijuCloud",
         "app_id": "900",
         "app_key": "46579c15",
@@ -67,13 +68,6 @@ SUPPORTED_CLOUDS = {
             format(117390035944627627450677220413733956185864939010425, "x"),
         ).decode(),
         "api_url": "https://mp-prod.smartmidea.net/mas/v5/app/proxy?alias=",
-    },
-    "NetHome Plus": {
-        "default": True,
-        "class_name": "MideaAirCloud",
-        "app_id": "1017",
-        "app_key": "3742e9e5842d4ad59c2db887e12449f9",
-        "api_url": "https://mapp.appsmb.com",
     },
 }
 
@@ -982,166 +976,6 @@ class MeijuCloud(MideaCloud):
         )
         return response is not None
 
-
-class MideaAirCloud(MideaCloud):
-    """Midea Air Cloud."""
-
-    def __init__(
-        self,
-        cloud_name: str,
-        session: ClientSession,
-        account: str,
-        password: str,
-    ) -> None:
-        cloud_data = cast(dict[str, Any], SUPPORTED_CLOUDS[cloud_name])
-        super().__init__(
-            session=session,
-            security=MideaAirSecurity(login_key=cloud_data["app_key"]),
-            app_id=cloud_data["app_id"],
-            app_key=cloud_data["app_key"],
-            account=account,
-            password=password,
-            api_url=cloud_data["api_url"],
-        )
-        self._session_id: str | None = None
-
-    def _make_general_data(self) -> dict[str, Any]:
-        data = {
-            "src": self._app_id,
-            "format": "2",
-            "stamp": datetime.now(tz=UTC).strftime("%Y%m%d%H%M%S"),
-            "deviceId": self._device_id,
-            "reqId": token_hex(16),
-            "clientType": "1",
-            "appId": self._app_id,
-        }
-        if self._session_id is not None:
-            data.update({"sessionId": self._session_id})
-        return data
-
-    async def _api_request(
-        self,
-        endpoint: str,
-        data: dict[str, Any],
-        header: dict[str, Any] | None = None,
-        method: str = "POST",
-    ) -> dict[str, Any] | None:
-        header = header or {}
-        url = self._api_url + endpoint
-        sign = self._security.sign(url, data, "")
-        if method == "GET":
-            # GET endpoints carry no body; append the sign as a query param.
-            sep = "&" if "?" in url else "?"
-            url = f"{url}{sep}sign={sign}"
-            body = None
-        else:
-            data.update({"sign": sign})
-            body = data
-        if self._uid is not None:
-            header.update({"uid": self._uid})
-        if self._access_token is not None:
-            header.update({"accessToken": self._access_token})
-        response: dict = {"errorCode": -1}
-        for attempt in range(3):
-            try:
-                async with self._api_lock:
-                    r = await self._session.request(
-                        method,
-                        url,
-                        headers=header,
-                        data=body,
-                        timeout=ClientTimeout(10),
-                    )
-                    raw = await r.read()
-                    response = json.loads(raw)
-                    code = int(response.get("errorCode", -1))
-                    if code in TRANSIENT_CLOUD_ERROR_CODES and attempt < 2:
-                        _LOGGER.debug(
-                            "transient error, retrying: endpoint=%s code=%s",
-                            endpoint, code,
-                        )
-                        await asyncio.sleep(1.0 * (attempt + 1))
-                        continue
-                    break
-            except (TimeoutError, ClientConnectionError, json.JSONDecodeError) as e:
-                _LOGGER.warning("request failed: endpoint=%s error=%s", endpoint, repr(e))
-        code = int(response.get("errorCode", -1))
-        if code == 0 and "result" in response:
-            self._last_error = None
-            return cast(dict[str, Any], response["result"])
-        if code != -1:
-            msg = str(response.get("msg") or "")
-            self._last_error = (code, msg)
-            _LOGGER.warning(
-                "API error: endpoint=%s code=%s msg=%s", endpoint, code, msg
-            )
-        return None
-
-    async def login(self) -> bool:
-        if login_id := await self._get_login_id():
-            self._login_id = login_id
-            data = self._make_general_data()
-            data.update(
-                {
-                    "loginAccount": self._account,
-                    "password": self._security.encrypt_password(
-                        self._login_id,
-                        self._password,
-                    ),
-                },
-            )
-            if response := await self._api_request(
-                endpoint="/v1/user/login",
-                data=data,
-            ):
-                self._access_token = response["accessToken"]
-                self._uid = response["userId"]
-                self._session_id = response["sessionId"]
-                self._last_login_at = time.monotonic()
-                return True
-        # Count failed attempts as well, otherwise a rejected login would be
-        # retried on every poll and keep triggering app alerts.
-        self._last_login_at = time.monotonic()
-        if self._last_error:
-            raise CloudLoginError(self._last_error[0], self._last_error[1])
-        _LOGGER.warning("login failed: account=%s device_id=%s", self._account, self._device_id)
-        return False
-
-    async def list_appliances(
-        self,
-        home_id: str | None,
-    ) -> dict[int, dict[str, Any]] | None:
-        data = self._make_general_data()
-        if response := await self._api_request(
-            endpoint="/v1/appliance/user/list/get",
-            data=data,
-        ):
-            appliances = {}
-            for appliance in response["list"]:
-                try:
-                    model_number = int(appliance.get("modelNumber", 0))
-                except ValueError:
-                    model_number = 0
-                device_info = {
-                    "name": appliance.get("name"),
-                    "type": int(appliance.get("type"), 16),
-                    "sn": appliance.get("sn"),
-                    "sn8": "",
-                    "model_number": model_number,
-                    "manufacturer_code": appliance.get("enterpriseCode", "0000"),
-                    "model": "",
-                    "online": appliance.get("onlineStatus") == "1",
-                }
-                serial_num = device_info.get("sn")
-                device_info["sn8"] = (
-                    serial_num[9:17]
-                    if (serial_num and len(serial_num) > SN8_MIN_SERIAL_LENGTH)
-                    else ""
-                )
-                device_info["model"] = device_info.get("sn8")
-                appliances[int(appliance["id"])] = device_info
-            return appliances
-        return None
 
 def get_midea_cloud(
     cloud_name: str,
