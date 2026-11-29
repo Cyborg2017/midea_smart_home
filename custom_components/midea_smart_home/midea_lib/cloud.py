@@ -176,6 +176,7 @@ class MideaCloud:
     async def _invalidate_persisted_session(self) -> None:
         """Drop the persisted session after the server rejected the token."""
         self._token_expires_at = 0.0
+        self._access_token = None
         path = self._session_file
         if path is None:
             return
