@@ -237,6 +237,9 @@
       "feedback": {
         "name": "Burning State"
       },
+      "feeding_protection_status": {
+        "name": "Feed Protection Status"
+      },
       "filter": {
         "name": "Filter Status"
       },

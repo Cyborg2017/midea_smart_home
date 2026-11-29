@@ -237,6 +237,9 @@
       "feedback": {
         "name": "燃烧状态"
       },
+      "feeding_protection_status": {
+        "name": "喂食保护状态"
+      },
       "filter": {
         "name": "制水状态"
       },
