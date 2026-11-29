@@ -442,7 +442,8 @@
               "heating": "Heating",
               "soft_wind": "Soft Wind",
               "ventilation": "Ventilation",
-              "ventilation_blowing": "Ventilation + Blowing"
+              "ventilation_blowing": "Ventilation + Blowing",
+              "ventilation_heating": "Ventilation + Heating"
             }
           },
           "swing_mode": {

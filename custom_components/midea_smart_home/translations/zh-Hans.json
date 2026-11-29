@@ -442,7 +442,8 @@
               "heating": "取暖",
               "soft_wind": "柔风感",
               "ventilation": "换气",
-              "ventilation_blowing": "换气+吹风"
+              "ventilation_blowing": "换气+吹风",
+              "ventilation_heating": "换气+取暖"
             }
           },
           "swing_mode": {
