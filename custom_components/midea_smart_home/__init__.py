@@ -396,7 +396,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             )
 
             cloud_stats_coordinator = None
-            if stats_supported and cloud_client is not None:
+            if stats_supported and cloud_client is not None and _cloud_stats_interval(entry) > 0:
                 cloud_stats_coordinator = MideaCloudStatsCoordinator(
                     hass,
                     cloud_client,

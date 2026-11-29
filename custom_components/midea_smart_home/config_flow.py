@@ -3713,6 +3713,7 @@ class MideaSmartHomeOptionsFlowHandler(config_entries.OptionsFlow):
             CLOUD_STATS_INTERVAL_6H,
             CLOUD_STATS_INTERVAL_12H,
             CLOUD_STATS_INTERVAL_24H,
+            CLOUD_STATS_INTERVAL_DISABLED,
             CLOUD_STATS_INTERVAL_DEFAULT,
             CONF_CLOUD_STATS_INTERVAL,
             DEFAULT_CLOUD_STATS_SCAN_INTERVAL,
@@ -3731,6 +3732,7 @@ class MideaSmartHomeOptionsFlowHandler(config_entries.OptionsFlow):
             return default
 
         interval_options = {
+            CLOUD_STATS_INTERVAL_DISABLED: _translate("option_disabled", "Disabled"),
             CLOUD_STATS_INTERVAL_1H: _translate("option_1h", "1h"),
             CLOUD_STATS_INTERVAL_3H: _translate("option_3h", "3h"),
             CLOUD_STATS_INTERVAL_6H: _translate("option_6h", "6h"),
@@ -3751,6 +3753,15 @@ class MideaSmartHomeOptionsFlowHandler(config_entries.OptionsFlow):
                 self._config_entry,
                 data={**current_data, CONF_CLOUD_STATS_INTERVAL: new_interval},
             )
+            was_disabled = current_interval == CLOUD_STATS_INTERVAL_DISABLED
+            is_disabled = new_interval == CLOUD_STATS_INTERVAL_DISABLED
+            if was_disabled != is_disabled:
+                # Toggling on/off changes whether the stats coordinator and its
+                # sensors exist at all, so the entry must be reloaded.
+                await self.hass.config_entries.async_reload(self._config_entry.entry_id)
+                return self.async_create_entry(title="", data={})
+            if is_disabled:
+                return self.async_create_entry(title="", data={})
             try:
                 seconds = int(new_interval) * 60 * 60
             except (TypeError, ValueError):

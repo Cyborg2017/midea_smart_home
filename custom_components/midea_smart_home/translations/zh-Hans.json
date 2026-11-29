@@ -4221,13 +4221,14 @@
       "configure_cloud_stats": {
         "data": {
           "cloud_stats_interval": "云统计轮询频率",
+          "option_disabled": "关闭",
           "option_1h": "每 1 小时",
           "option_3h": "每 3 小时",
           "option_6h": "每 6 小时",
           "option_12h": "每 12 小时",
           "option_24h": "每 24 小时"
         },
-        "description": "配置集成多久向美的云查询一次用能统计（昨日/本月/本年用电量）。\n\n💡 间隔越长，云端请求越少，触发美的 App「账号登录提醒」的概率也越低。昨日用电量在过零点后才结算，因此 6 小时及以上通常足够。\n\n当前设置: {current_interval}",
+        "description": "配置集成多久向美的云查询一次用能统计（昨日/本月/本年用电量）。\n\n💡 间隔越长，云端请求越少，触发美的 App「账号登录提醒」的概率也越低。昨日用电量在过零点后才结算，因此 6 小时及以上通常足够。\n\n🚫 选择「关闭」将彻底禁用云统计：不再向云端发起任何统计请求，统计传感器也会被移除。\n\n当前设置: {current_interval}",
         "title": "配置云统计轮询间隔"
       },
       "configure_notifications": {

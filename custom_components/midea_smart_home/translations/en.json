@@ -4221,13 +4221,14 @@
       "configure_cloud_stats": {
         "data": {
           "cloud_stats_interval": "Cloud Statistics Polling Interval",
+          "option_disabled": "Disabled",
           "option_1h": "Every 1 hour",
           "option_3h": "Every 3 hours",
           "option_6h": "Every 6 hours",
           "option_12h": "Every 12 hours",
           "option_24h": "Every 24 hours"
         },
-        "description": "Configure how often the integration polls Midea Cloud for energy statistics (yesterday/monthly/yearly consumption).\n\n💡 Longer intervals reduce cloud requests and the chance of triggering \"account login\" alerts in the Midea app. Yesterday's consumption is finalised after midnight, so 6 hours or more is usually enough.\n\nCurrent setting: {current_interval}",
+        "description": "Configure how often the integration polls Midea Cloud for energy statistics (yesterday/monthly/yearly consumption).\n\n💡 Longer intervals reduce cloud requests and the chance of triggering \"account login\" alerts in the Midea app. Yesterday's consumption is finalised after midnight, so 6 hours or more is usually enough.\n\n🚫 Selecting \"Disabled\" turns cloud statistics off entirely: no cloud requests are made and the statistics sensors are removed.\n\nCurrent setting: {current_interval}",
         "title": "Configure Cloud Statistics Interval"
       },
       "configure_notifications": {
