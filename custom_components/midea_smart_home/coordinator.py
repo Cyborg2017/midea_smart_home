@@ -137,6 +137,11 @@ class MideaCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         self.area = area
         self.connection_type = connection_type
         self.device_mapping = device_mapping or {}
+        self._half_degree_fields = (
+            self.device_mapping.get("lan_half_degree_temperature_fields", ())
+            if connection_type == CONNECTION_TYPE_LAN
+            else ()
+        )
         self.device_type = device.device_id
         self._was_available: bool | None = None
         self._initialized: bool = False
@@ -235,9 +240,30 @@ class MideaCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             self.area,
         )
 
+    @property
+    def target_temperature_step(self) -> float | None:
+        """Return the protocol step when the target uses half-degree units."""
+        return 0.5 if "temperature" in self._half_degree_fields else None
+
+    def _decode_temperatures(self, data: dict[str, Any]) -> dict[str, Any]:
+        """Translate the model's native temperature values for Home Assistant."""
+        if not self._half_degree_fields:
+            return data
+        result = data.copy()
+        for field in self._half_degree_fields:
+            value = data.get(field)
+            if type(value) in (int, float):
+                result[field] = value / 2
+        return result
+
+    @callback
+    def async_set_updated_data(self, data: dict[str, Any]) -> None:
+        """Publish converted values from device updates."""
+        super().async_set_updated_data(self._decode_temperatures(data))
+
     async def _async_update_data(self) -> dict[str, Any]:
         """Return the current data."""
-        return self.device.data or {}
+        return self._decode_temperatures(self.device.data or {})
 
     async def async_set_control(
         self,
@@ -246,11 +272,15 @@ class MideaCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     ) -> StatusDict:
         """Send control command to the device."""
         if isinstance(attr, dict):
+            if "temperature" in self._half_degree_fields and "temperature" in attr:
+                attr = {**attr, "temperature": round(float(attr["temperature"]) * 2)}
             await self.hass.async_add_executor_job(self.device.set_attributes, attr)
         else:
+            if attr == "temperature" and attr in self._half_degree_fields:
+                value = round(float(value) * 2)
             await self.hass.async_add_executor_job(self.device.set_attribute, attr, value)
 
-        return self.device.data
+        return self._decode_temperatures(self.device.data or {})
 
     async def async_set_controls(self, controls: dict[str, ControlValue]) -> StatusDict:
         """Send multiple control commands."""

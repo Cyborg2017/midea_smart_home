@@ -86,8 +86,10 @@ class MideaWaterHeaterEntity(MideaBaseEntity, WaterHeaterEntity):
             self._attr_native_temperature_unit = temperature_unit_value
         else:
             self._attr_temperature_unit = temperature_unit_value
-        self._attr_precision = self._config.get("precision", 1.0)
-        self._attr_target_temperature_step = self._config.get("precision", 1.0)
+        self._attr_precision = (
+            self.coordinator.target_temperature_step or self._config.get("precision", 1.0)
+        )
+        self._attr_target_temperature_step = self._attr_precision
         self._attr_min_temp = float(self._key_min_temp)
         self._attr_max_temp = float(self._key_max_temp)
 

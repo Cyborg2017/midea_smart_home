@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from custom_components.midea_smart_home.device_mapping._common import *
 
 DEVICE_MAPPING = {
@@ -244,3 +246,13 @@ DEVICE_MAPPING = {
         }
     }
 }
+
+# The LAN Lua status for this model reports these fields in half-degree units.
+# The inlet field is already expressed in degrees Celsius.
+half_degree_model = deepcopy(DEVICE_MAPPING["default_gas_water_heater"])
+half_degree_model["lan_half_degree_temperature_fields"] = (
+    "temperature",
+    "out_water_tem",
+    "return_water_tem",
+)
+DEVICE_MAPPING[("jslq27_m10s_gt", "511018ZV")] = half_degree_model
