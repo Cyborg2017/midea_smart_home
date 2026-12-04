@@ -78,6 +78,7 @@ class MideaWaterHeaterEntity(MideaBaseEntity, WaterHeaterEntity):
         self._key_max_temp = self._config.get("max_temp", 75)
         self._key_current_temperature = self._config.get("current_temperature")
         self._key_target_temperature = self._config.get("target_temperature")
+        self._target_temperature_command = self._config.get("target_temperature_command")
 
         temperature_unit_value = self._config.get(
             "temperature_unit", UnitOfTemperature.CELSIUS
@@ -86,10 +87,8 @@ class MideaWaterHeaterEntity(MideaBaseEntity, WaterHeaterEntity):
             self._attr_native_temperature_unit = temperature_unit_value
         else:
             self._attr_temperature_unit = temperature_unit_value
-        self._attr_precision = (
-            self.coordinator.target_temperature_step or self._config.get("precision", 1.0)
-        )
-        self._attr_target_temperature_step = self._attr_precision
+        self._attr_precision = self._config.get("precision", 1.0)
+        self._attr_target_temperature_step = self._config.get("precision", 1.0)
         self._attr_min_temp = float(self._key_min_temp)
         self._attr_max_temp = float(self._key_max_temp)
 
@@ -231,10 +230,13 @@ class MideaWaterHeaterEntity(MideaBaseEntity, WaterHeaterEntity):
         if ATTR_TEMPERATURE not in kwargs:
             return
         temperature = kwargs.get(ATTR_TEMPERATURE)
-        temp_int, temp_dec = divmod(temperature, 1)
-        temp_int = int(temp_int)
         new_status = {}
-        if isinstance(self._key_target_temperature, list):
+        if self._target_temperature_command:
+            command = self._target_temperature_command
+            new_status[command["attribute"]] = round(temperature * command["multiplier"])
+        elif isinstance(self._key_target_temperature, list):
+            temp_int, temp_dec = divmod(temperature, 1)
+            temp_int = int(temp_int)
             new_status[self._key_target_temperature[0]] = temp_int
             new_status[self._key_target_temperature[1]] = temp_dec
         else:

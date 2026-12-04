@@ -247,12 +247,32 @@ DEVICE_MAPPING = {
     }
 }
 
-# The LAN Lua status for this model reports these fields in half-degree units.
-# The inlet field is already expressed in degrees Celsius.
-half_degree_model = deepcopy(DEVICE_MAPPING["default_gas_water_heater"])
-half_degree_model["lan_half_degree_temperature_fields"] = (
-    "temperature",
-    "out_water_tem",
-    "return_water_tem",
-)
-DEVICE_MAPPING[("jslq27_m10s_gt", "511018ZV")] = half_degree_model
+# This LAN model reports the target, outlet and return in half-degree units.
+# Keep the raw keys for Lua and calculate separate values for the entities.
+half_degree_mapping = deepcopy(DEVICE_MAPPING["default_gas_water_heater"])
+half_degree_fields = ("temperature", "out_water_tem", "return_water_tem")
+half_degree_mapping["default_values"] = dict.fromkeys(half_degree_fields)
+half_degree_mapping["calculate"] = {
+    "get": [
+        {
+            "lvalue": f"[{field}_celsius]",
+            "rvalue": f"float([{field}]) / 2 if [{field}] != None else None"
+        }
+        for field in half_degree_fields
+    ]
+}
+for field in half_degree_fields:
+    half_degree_mapping["entities"][Platform.SENSOR][field]["attribute"] = (
+        f"{field}_celsius"
+    )
+
+half_degree_mapping["entities"][Platform.WATER_HEATER]["water_heater"].update({
+    "target_temperature": "temperature_celsius",
+    "current_temperature": "out_water_tem_celsius",
+    "target_temperature_command": {"attribute": "temperature", "multiplier": 2},
+    "precision": PRECISION_HALVES
+})
+DEVICE_MAPPING[("jslq27_m10s_gt", "511018ZV")] = {
+    "lan_only": True,
+    **half_degree_mapping
+}

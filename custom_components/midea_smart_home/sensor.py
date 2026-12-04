@@ -124,7 +124,7 @@ class MideaSensorEntity(MideaBaseEntity, SensorEntity):
             coordinator, device_id, device_type, sn, sn8, device_name, sensor_id, model,
             platform_name="sensor", config=config or {}
         )
-        self._sensor_id = sensor_id
+        self._attribute = self._config.get("attribute", sensor_id)
 
         if options is not None:
             self._attr_options = options
@@ -164,7 +164,7 @@ class MideaSensorEntity(MideaBaseEntity, SensorEntity):
             return None
 
         data = self.coordinator.data or {}
-        value = data.get(self._sensor_id)
+        value = data.get(self._attribute)
 
         if value is None or value == "":
             return None

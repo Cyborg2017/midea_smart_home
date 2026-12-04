@@ -58,7 +58,8 @@ def iter_midea_device_configs(
             )
         else:
             device_mapping = get_device_mapping(
-                device_type_int, model, sn8, category
+                device_type_int, model, sn8, category,
+                lan=coordinator.connection_type == CONNECTION_TYPE_LAN,
             )
         yield coordinator, device_id, device_type, sn, sn8, device_name, model, device_mapping
 
