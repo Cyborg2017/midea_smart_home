@@ -1,5 +1,3 @@
-from copy import deepcopy
-
 from custom_components.midea_smart_home.device_mapping._common import *
 
 DEVICE_MAPPING = {
@@ -244,35 +242,107 @@ DEVICE_MAPPING = {
                 }
             }
         }
-    }
-}
-
-# This LAN model reports the target, outlet and return in half-degree units.
-# Keep the raw keys for Lua and calculate separate values for the entities.
-half_degree_mapping = deepcopy(DEVICE_MAPPING["default_gas_water_heater"])
-half_degree_fields = ("temperature", "out_water_tem", "return_water_tem")
-half_degree_mapping["default_values"] = dict.fromkeys(half_degree_fields)
-half_degree_mapping["calculate"] = {
-    "get": [
-        {
-            "lvalue": f"[{field}_celsius]",
-            "rvalue": f"float([{field}]) / 2 if [{field}] != None else None"
+    },
+    "511018ZV": {
+        "rationale": ["off", "on"],
+        "calculate": {
+            "get": [
+                {
+                    "lvalue": "[temperature_half]",
+                    "rvalue": "float([temperature]) / 2"
+                },
+                {
+                    "lvalue": "[out_water_tem_half]",
+                    "rvalue": "float([out_water_tem]) / 2"
+                },
+                {
+                    "lvalue": "[return_water_tem_half]",
+                    "rvalue": "float([return_water_tem]) / 2"
+                }
+            ],
+            "set": [
+                {
+                    "lvalue": "[temperature]",
+                    "rvalue": "int(float([temperature_half]) * 2)"
+                }
+            ]
+        },
+        "entities": {
+            Platform.WATER_HEATER: {
+                "water_heater": {
+                    "power": "power",
+                    "operation_list": {
+                        "off": {"power": "off"},
+                        "heat": {"power": "on", "mode": "shower"}
+                    },
+                    "target_temperature": "temperature_half",
+                    "current_temperature": "out_water_tem_half",
+                    "min_temp": 32,
+                    "max_temp": 65,
+                    "temperature_unit": UnitOfTemperature.CELSIUS,
+                    "precision": PRECISION_HALVES
+                }
+            },
+            Platform.SWITCH: {
+                "power": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "cold_water_master": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "cold_water": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "cold_water_dot": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "cold_water_pressure": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                }
+            },
+            Platform.SELECT: {
+                "cold_water_conservation": {
+                    "options": {
+                        "off": {"cold_water_conservation": "off"},
+                        "on": {"cold_water_conservation": "on"}
+                    }
+                }
+            },
+            Platform.BINARY_SENSOR: {
+                "feedback": {
+                    "device_class": BinarySensorDeviceClass.RUNNING
+                }
+            },
+            Platform.SENSOR: {
+                "out_water_tem_half": {
+                    "device_class": SensorDeviceClass.TEMPERATURE,
+                    "unit_of_measurement": UnitOfTemperature.CELSIUS,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "translation_key": "out_water_tem"
+                },
+                "return_water_tem_half": {
+                    "device_class": SensorDeviceClass.TEMPERATURE,
+                    "unit_of_measurement": UnitOfTemperature.CELSIUS,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "translation_key": "return_water_tem"
+                },
+                "in_water_tem": {
+                    "device_class": SensorDeviceClass.TEMPERATURE,
+                    "unit_of_measurement": UnitOfTemperature.CELSIUS,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "temperature_half": {
+                    "device_class": SensorDeviceClass.TEMPERATURE,
+                    "unit_of_measurement": UnitOfTemperature.CELSIUS,
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "translation_key": "temp_set"
+                },
+                "water_volume": {
+                    "device_class": SensorDeviceClass.VOLUME_FLOW_RATE,
+                    "unit_of_measurement": LITERS_PER_HOUR,
+                    "state_class": SensorStateClass.MEASUREMENT
+                }
+            }
         }
-        for field in half_degree_fields
-    ]
-}
-for field in half_degree_fields:
-    half_degree_mapping["entities"][Platform.SENSOR][field]["attribute"] = (
-        f"{field}_celsius"
-    )
-
-half_degree_mapping["entities"][Platform.WATER_HEATER]["water_heater"].update({
-    "target_temperature": "temperature_celsius",
-    "current_temperature": "out_water_tem_celsius",
-    "target_temperature_command": {"attribute": "temperature", "multiplier": 2},
-    "precision": PRECISION_HALVES
-})
-DEVICE_MAPPING[("jslq27_m10s_gt", "511018ZV")] = {
-    "lan_only": True,
-    **half_degree_mapping
+    }
 }

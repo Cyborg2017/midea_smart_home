@@ -58,10 +58,7 @@ def load_device_mappings():
 
 load_device_mappings()
 
-def get_device_mapping(
-    device_type: int, model: str = "", sn8: str = "", category: str = "",
-    *, lan: bool = False,
-) -> dict:
+def get_device_mapping(device_type: int, model: str = "", sn8: str = "", category: str = "") -> dict:
     """Get device mapping for specified device type.
 
     Args:
@@ -69,18 +66,13 @@ def get_device_mapping(
         model: Device model string, used to get specific device mapping (highest priority)
         sn8: Device model code (8 digits), used to get specific device mapping
         category: Product category from cloud, used for default mapping fallback
-        lan: Whether to include mappings that require the LAN connection
 
     Returns:
         Device mapping dict, returns model mapping if available,
         otherwise sn8 mapping if available,
         otherwise default+category if exists, finally fallback to default
     """
-    mapping = {
-        key: entry
-        for key, entry in DEVICE_MAPPINGS.get(device_type, {}).items()
-        if lan or not entry.get("lan_only", False)
-    }
+    mapping = DEVICE_MAPPINGS.get(device_type, {})
 
     if not mapping:
         return {}

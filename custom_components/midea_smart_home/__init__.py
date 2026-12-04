@@ -236,10 +236,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if connection_type == CONNECTION_TYPE_CLOUD_V2:
             device_mapping = get_cloud_v2_mapping(device_type_int, model, sn8, category)
         else:
-            device_mapping = get_device_mapping(
-                device_type_int, model, sn8, category,
-                lan=connection_type == CONNECTION_TYPE_LAN,
-            )
+            device_mapping = get_device_mapping(device_type_int, model, sn8, category)
         calculate_config = device_mapping.get("calculate", {})
         centralized = list(device_mapping.get("centralized", []))
         default_values = dict(device_mapping.get("default_values", {}))
