@@ -713,6 +713,7 @@ class CloudV1Device(BaseCloudDevice):
                 continue
             if key in self._data:
                 control[key] = self._data[key]
+        control = self._expression_evaluator.apply_set_calculations(control)
         try:
             ok = await self._cloud.send_device_control(
                 self._appliance_code, control=control, status=self._data
@@ -726,7 +727,11 @@ class CloudV1Device(BaseCloudDevice):
             )
             return
         if ok:
-            self._apply_local_update(control)
+            merged = dict(self._data)
+            merged.update(control)
+            self._apply_local_update(
+                self._expression_evaluator.apply_calculations(merged)
+            )
         else:
             _LOGGER.warning(
                 "control rejected: device_id=%s controls=%s",
