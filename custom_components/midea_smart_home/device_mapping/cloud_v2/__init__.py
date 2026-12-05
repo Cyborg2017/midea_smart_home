@@ -110,18 +110,21 @@ def has_cloud_v2_mapping(device_type: int, model: str = "", sn8: str = "", categ
         category: Product category from cloud
 
     Returns:
-        True if any entity config carries a non-empty "thing_key", or carries
-        both "module_code" and "actions" (the curtain cover form)
+        True if any entity config carries a non-empty "thing_key", uses a
+        dotted Thing property path as its entity key, or carries both
+        "module_code" and "actions" (the curtain cover form)
     """
     mapping = get_cloud_v2_mapping(device_type, model, sn8, category)
     entities = mapping.get("entities") or {}
     for platform_cfg in entities.values():
         if not isinstance(platform_cfg, dict):
             continue
-        for cfg in platform_cfg.values():
+        for entity_key, cfg in platform_cfg.items():
             if not isinstance(cfg, dict):
                 continue
             if cfg.get("thing_key"):
+                return True
+            if isinstance(entity_key, str) and "." in entity_key and not cfg.get("section"):
                 return True
             if cfg.get("module_code") and cfg.get("actions"):
                 return True
@@ -137,9 +140,10 @@ def get_thing_attribute_map(device_type: int, model: str = "", sn8: str = "", ca
         category: Product category from cloud
 
     Returns:
-        Dict mapping each entity's "attribute" to its cloud Thing property
-        path ("thing_key"). Only entity configs carrying both fields are
-        included; the first occurrence of an attribute wins.
+        Dict mapping each entity's "attribute" (or entity key when omitted)
+        to its cloud Thing property path ("thing_key"). Only entity configs
+        carrying "thing_key" are included; the first occurrence of an
+        attribute wins.
     """
     mapping = get_cloud_v2_mapping(device_type, model, sn8, category)
     entities = mapping.get("entities") or {}
@@ -147,11 +151,18 @@ def get_thing_attribute_map(device_type: int, model: str = "", sn8: str = "", ca
     for platform_cfg in entities.values():
         if not isinstance(platform_cfg, dict):
             continue
-        for cfg in platform_cfg.values():
+        for entity_key, cfg in platform_cfg.items():
             if not isinstance(cfg, dict):
                 continue
-            attribute = cfg.get("attribute")
+            attribute = cfg.get("attribute") or entity_key
             thing_key = cfg.get("thing_key")
-            if attribute and thing_key and attribute not in result:
+            if (
+                thing_key is None
+                and "." in attribute
+                and not cfg.get("action_code")
+                and not cfg.get("module_code")
+            ):
+                thing_key = attribute
+            if thing_key and attribute not in result:
                 result[attribute] = thing_key
     return result

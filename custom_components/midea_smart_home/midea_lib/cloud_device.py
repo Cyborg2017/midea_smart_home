@@ -307,9 +307,18 @@ class CloudV2Device(BaseCloudDevice):
 
         def _walk(node: Any, key: str | None = None) -> None:
             if isinstance(node, dict):
-                attr = node.get("attribute")
+                attr = node.get("attribute") or key
                 if attr:
                     thing_key = node.get("thing_key")
+                    if (
+                        thing_key is None
+                        and isinstance(attr, str)
+                        and "." in attr
+                        and not node.get("action_code")
+                        and not node.get("module_code")
+                    ):
+                        # Dotted entity keys are Thing property paths by default.
+                        thing_key = attr
                     if thing_key:
                         self._attr_to_thing[attr] = thing_key
                     thing_action = node.get("thing_action")
@@ -350,7 +359,7 @@ class CloudV2Device(BaseCloudDevice):
             for entity_key, node in (configs or {}).items():
                 if not isinstance(node, dict):
                     continue
-                attr = node.get("attribute")
+                attr = node.get("attribute") or entity_key
                 if attr:
                     thing_key = node.get("thing_key")
                     field = node.get("field")
