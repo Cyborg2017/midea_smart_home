@@ -18,13 +18,11 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": UnitOfTemperature.CELSIUS
                 },
                 "today_feed_count": {
-                    "translation_key": "today_feed_count",
                     "section": "dashboard",
                     "field": "todayFeedPortionCount",
                     "state_class": SensorStateClass.MEASUREMENT
                 },
                 "filter_remaining_days_slot1": {
-                    "translation_key": "filter_remaining_days_slot1",
                     "section": "filter_materials",
                     "field": "remainingDays",
                     "list_match": {"slot": 1},
@@ -32,7 +30,6 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": UnitOfTime.DAYS
                 },
                 "filter_remaining_percent_slot1": {
-                    "translation_key": "filter_remaining_percent_slot1",
                     "section": "filter_materials",
                     "field": "remainingPercent",
                     "list_match": {"slot": 1},
@@ -40,7 +37,6 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": PERCENTAGE
                 },
                 "filter_remaining_days_slot2": {
-                    "translation_key": "filter_remaining_days_slot2",
                     "section": "filter_materials",
                     "field": "remainingDays",
                     "list_match": {"slot": 2},
@@ -48,7 +44,6 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": UnitOfTime.DAYS
                 },
                 "filter_remaining_percent_slot2": {
-                    "translation_key": "filter_remaining_percent_slot2",
                     "section": "filter_materials",
                     "field": "remainingPercent",
                     "list_match": {"slot": 2},
@@ -56,13 +51,11 @@ DEVICE_MAPPING = {
                     "unit_of_measurement": PERCENTAGE
                 },
                 "filter_install_time_slot1": {
-                    "translation_key": "filter_install_time_slot1",
                     "section": "filter_materials",
                     "field": "lastReplacementTime",
                     "list_match": {"slot": 1}
                 },
                 "filter_install_time_slot2": {
-                    "translation_key": "filter_install_time_slot2",
                     "section": "filter_materials",
                     "field": "lastReplacementTime",
                     "list_match": {"slot": 2}
