@@ -8,13 +8,12 @@ DEVICE_MAPPING = {
         ],
         "entities": {
             Platform.COVER: {
-                "curtain_status": {
+                "curtain": {
                     "open_value": "open",
                     "close_value": "close",
                     "stop_value": "stop",
-                    "position_key": "curtain_position",
+                    "position_key": "electricCurtain.currentOpeningPercentage",
                     "device_class": CoverDeviceClass.CURTAIN,
-                    "translation_key": "curtain",
                     "module_code": "electricCurtain",
                     "actions": {
                         "open": "open",
@@ -26,38 +25,28 @@ DEVICE_MAPPING = {
             },
             Platform.SELECT: {
                 "electricCurtain.motorSpeed": {
-                    "attribute": "electricCurtain.motorSpeed",
                     "translation_key": "motor_speed",
-                    "thing_key": "electricCurtain.motorSpeed",
                     "options": [1, 2, 3],
                     "options_translation_keys": [
                         "motor_speed_silent",
                         "motor_speed_medium",
                         "motor_speed_fast"
-                    ],
-                    "icon": "mdi:speedometer"
+                    ]
                 }
             },
             Platform.SWITCH: {
                 "electricCurtain.motorReverse": {
-                    "attribute": "electricCurtain.motorReverse",
-                    "translation_key": "motor_reverse",
-                    "thing_key": "electricCurtain.motorReverse",
-                    "icon": "mdi:swap-horizontal"
+                    "translation_key": "motor_reverse"
                 },
                 "electricCurtain.manualPullMode": {
-                    "attribute": "electricCurtain.manualPullMode",
-                    "translation_key": "manual_pull_mode",
-                    "thing_key": "electricCurtain.manualPullMode",
-                    "icon": "mdi:hand-back-right"
+                    "translation_key": "manual_pull_mode"
                 }
             },
             Platform.SENSOR: {
-                "curtain_position": {
-                    "attribute": "curtain_position",
+                "electricCurtain.currentOpeningPercentage": {
+                    "translation_key": "curtain_position",
                     "unit_of_measurement": PERCENTAGE,
-                    "state_class": SensorStateClass.MEASUREMENT,
-                    "thing_key": "electricCurtain.currentOpeningPercentage"
+                    "state_class": SensorStateClass.MEASUREMENT
                 }
             }
         }
