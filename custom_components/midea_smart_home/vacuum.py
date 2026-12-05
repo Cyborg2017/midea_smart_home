@@ -61,6 +61,7 @@ class MideaVacuumEntity(MideaBaseEntity, StateVacuumEntity):
         self._key_control = self._config.get("control")
         self._key_fan_speeds = self._config.get("fan_speeds", {})
         self._control_actions = self._config.get("control_actions", {})
+        self._last_activity = None
 
     @property
     def supported_features(self):
@@ -83,6 +84,9 @@ class MideaVacuumEntity(MideaBaseEntity, StateVacuumEntity):
         status = self.status
         if not status:
             return None
+        # The voice-level command temporarily reuses work_status.
+        if status == "voice":
+            return self._last_activity
 
         status_mapping = {
             "work": VacuumActivity.CLEANING,
@@ -98,7 +102,8 @@ class MideaVacuumEntity(MideaBaseEntity, StateVacuumEntity):
             "error": VacuumActivity.ERROR,
         }
 
-        return status_mapping.get(status, status)
+        self._last_activity = status_mapping.get(status, status)
+        return self._last_activity
 
     @property
     def fan_speed(self):
