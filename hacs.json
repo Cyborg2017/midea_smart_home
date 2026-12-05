@@ -1,5 +1,6 @@
 {
   "name": "Midea Smart Home",
+  "country": ["CN"],
   "homeassistant": "2025.12.4",
   "render_readme": true
 }

@@ -18,6 +18,7 @@
   <img src="https://img.shields.io/badge/%E8%AE%BE%E5%A4%87-39%20%E7%B1%BB-1F6FEB?style=flat-square" alt="39 类设备">
   <img src="https://img.shields.io/badge/%E5%AE%9E%E4%BD%93%E5%B9%B3%E5%8F%B0-17%20%E4%B8%AA-8957E5?style=flat-square" alt="17 个平台">
   <img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%20%2F%20EN-D29922?style=flat-square" alt="中 / EN">
+  <img src="https://img.shields.io/badge/%E9%80%82%E7%94%A8-%E4%B8%AD%E5%9B%BD%E5%A4%A7%E9%99%86-D73A4A?style=flat-square" alt="中国大陆">
 </p>
 
 <p align="center">
@@ -30,6 +31,8 @@
   <a href="#feedback">反馈</a>
 </p>
 
+> **适用范围**：本项目面向中国大陆地区的美居（Midea China）账号与设备；非中国大陆区账号/设备不在支持范围内。
+
 ---
 
 <h2 id="quickstart">🚀 快速开始</h2>
@@ -38,7 +41,7 @@
 
 1. **添加仓库**：HACS → 集成 → ⚙️ 自定义存储库 → 填入 `https://github.com/Cyborg2017/midea_smart_home` → 类别选「集成」
 2. **安装并重启**：搜索 **Midea Smart Home** 下载，重启 Home Assistant
-3. **添加集成**：设置 → 设备与服务 → 添加集成 → 搜索 **Midea Smart Home** → 输入美的账号
+3. **添加集成**：设置 → 设备与服务 → 添加集成 → 搜索 **Midea Smart Home** → 输入中国大陆美居账号
 
 [![打开您的 Home Assistant 实例并添加此 HACS 仓库。](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Cyborg2017&repository=midea_smart_home&category=integration)
 
