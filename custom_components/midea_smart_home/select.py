@@ -100,7 +100,7 @@ class MideaSelectEntity(MideaBaseEntity, SelectEntity):
         ):
             return
         labels = await async_load_state_labels(
-            self.hass, "select", self._config.get("translation_key")
+            self.hass, "select", self._attr_translation_key
         )
         if not labels:
             return

@@ -205,7 +205,7 @@ class MideaLightEntity(MideaBaseEntity, LightEntity):
         from homeassistant.helpers.translation import async_get_translations
         from .const import DOMAIN
 
-        translation_key = self._config.get("translation_key")
+        translation_key = self._attr_translation_key
         if not translation_key:
             return {}
         translations = await async_get_translations(
