@@ -490,13 +490,17 @@ class CloudV2Device(BaseCloudDevice):
 
         # Alias thing keys back to attribute names so entities configured
         # with attribute + thing_key can read values by their attribute name.
-        for attr, thing_key in self._attr_to_thing.items():
-            if thing_key in merged and attr not in merged:
-                merged[attr] = merged[thing_key]
+        # Nested-object attributes (thing_key + field) must be aliased first:
+        # their thing_key is also registered in _attr_to_thing and points at
+        # the whole object, so aliasing that first would put the raw dict on
+        # the attribute and the dotted leaf value would never be picked up.
         for attr, (thing_key, field) in self._attr_to_field.items():
             dotted = f"{thing_key}.{field}"
             if dotted in merged and attr not in merged:
                 merged[attr] = merged[dotted]
+        for attr, thing_key in self._attr_to_thing.items():
+            if thing_key in merged and attr not in merged:
+                merged[attr] = merged[thing_key]
 
         self._register_refresh_success(merged)
 
