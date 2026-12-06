@@ -858,11 +858,29 @@
       "honey_temperature": {
         "name": "蜂蜜水设定温度"
       },
+      "hosting_hcho_lower": {
+        "name": "甲醛下限(停止净化)"
+      },
+      "hosting_hcho_upper": {
+        "name": "甲醛上限(自动净化)"
+      },
       "hosting_lower": {
         "name": "PM2.5下限(停止净化)"
       },
+      "hosting_pm10_lower": {
+        "name": "PM10下限(停止净化)"
+      },
+      "hosting_pm10_upper": {
+        "name": "PM10上限(自动净化)"
+      },
       "hosting_upper": {
         "name": "PM2.5上限(自动净化)"
+      },
+      "hosting_voc_lower": {
+        "name": "VOC下限(停止净化)"
+      },
+      "hosting_voc_upper": {
+        "name": "VOC上限(自动净化)"
       },
       "leak_water_protection_value": {
         "name": "漏水保护值"
@@ -1662,6 +1680,14 @@
           "stop": "停止"
         }
       },
+      "hosting_fan_open": {
+        "name": "风机优先级",
+        "state": {
+          "all": "双风机",
+          "down": "下风机",
+          "up": "上风机"
+        }
+      },
       "humidification": {
         "name": "加湿",
         "state": {
@@ -1743,6 +1769,44 @@
           "off": "关闭",
           "store": "储藏",
           "wear_now": "即穿"
+        }
+      },
+      "light1_color": {
+        "name": "A区灯带",
+        "state": {
+          "blue": "蓝",
+          "green": "绿",
+          "light_blue": "水蓝",
+          "light_green": "黄果绿",
+          "orange": "橙",
+          "pink": "粉",
+          "purple": "紫",
+          "red": "红",
+          "white": "白",
+          "yellow": "黄"
+        }
+      },
+      "light2_color": {
+        "name": "B区灯带",
+        "state": {
+          "blue": "蓝",
+          "green": "绿",
+          "light_blue": "水蓝",
+          "light_green": "黄果绿",
+          "orange": "橙",
+          "pink": "粉",
+          "purple": "紫",
+          "red": "红",
+          "white": "白",
+          "yellow": "黄"
+        }
+      },
+      "light_bright": {
+        "name": "氛围灯",
+        "state": {
+          "diy": "自定义",
+          "off": "关",
+          "on": "开"
         }
       },
       "light_mode": {
@@ -2724,6 +2788,9 @@
       "area": {
         "name": "清扫面积"
       },
+      "ash_tvoc": {
+        "name": "烟雾TVOC浓度"
+      },
       "autoclean_remind_cycle_remainder": {
         "name": "自清洗周期剩余天数"
       },
@@ -3373,6 +3440,9 @@
       "set_time": {
         "name": "设定时间"
       },
+      "smell_tvoc": {
+        "name": "异味TVOC浓度"
+      },
       "smelly_level": {
         "name": "异味水平"
       },
@@ -3496,6 +3566,9 @@
       },
       "velocity": {
         "name": "流速"
+      },
+      "voc_density": {
+        "name": "VOC浓度"
       },
       "warming_time": {
         "name": "保温时间"
@@ -3858,6 +3931,12 @@
       },
       "light": {
         "name": "灯光"
+      },
+      "light1_diy_enable": {
+        "name": "A区灯带自定义"
+      },
+      "light2_diy_enable": {
+        "name": "B区灯带自定义"
       },
       "light_color": {
         "name": "夜灯开关"

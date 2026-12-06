@@ -858,11 +858,29 @@
       "honey_temperature": {
         "name": "Honey Water Temperature"
       },
+      "hosting_hcho_lower": {
+        "name": "Formaldehyde Lower (Stop Purification)"
+      },
+      "hosting_hcho_upper": {
+        "name": "Formaldehyde Upper (Auto Purification)"
+      },
       "hosting_lower": {
         "name": "PM2.5 Lower (Stop Purification)"
       },
+      "hosting_pm10_lower": {
+        "name": "PM10 Lower (Stop Purification)"
+      },
+      "hosting_pm10_upper": {
+        "name": "PM10 Upper (Auto Purification)"
+      },
       "hosting_upper": {
         "name": "PM2.5 Upper (Auto Purification)"
+      },
+      "hosting_voc_lower": {
+        "name": "TVOC Lower (Stop Purification)"
+      },
+      "hosting_voc_upper": {
+        "name": "TVOC Upper (Auto Purification)"
       },
       "leak_water_protection_value": {
         "name": "Leak Water Protection Value"
@@ -1662,6 +1680,14 @@
           "stop": "Stop"
         }
       },
+      "hosting_fan_open": {
+        "name": "Preferred Fan",
+        "state": {
+          "all": "Dual Fan",
+          "down": "Lower Fan",
+          "up": "Upper Fan"
+        }
+      },
       "humidification": {
         "name": "Humidification",
         "state": {
@@ -1743,6 +1769,44 @@
           "off": "Off",
           "store": "Store",
           "wear_now": "Wear Now"
+        }
+      },
+      "light1_color": {
+        "name": "Light (Zone A)",
+        "state": {
+          "blue": "Blue",
+          "green": "Green",
+          "light_blue": "Aqua Blue",
+          "light_green": "Yellow Green",
+          "orange": "Orange",
+          "pink": "Pink",
+          "purple": "Purple",
+          "red": "Red",
+          "white": "White",
+          "yellow": "Yellow"
+        }
+      },
+      "light2_color": {
+        "name": "Light (Zone B)",
+        "state": {
+          "blue": "Blue",
+          "green": "Green",
+          "light_blue": "Aqua Blue",
+          "light_green": "Yellow Green",
+          "orange": "Orange",
+          "pink": "Pink",
+          "purple": "Purple",
+          "red": "Red",
+          "white": "White",
+          "yellow": "Yellow"
+        }
+      },
+      "light_bright": {
+        "name": "Ambient Light",
+        "state": {
+          "diy": "DIY",
+          "off": "Off",
+          "on": "On"
         }
       },
       "light_mode": {
@@ -2724,6 +2788,9 @@
       "area": {
         "name": "Cleaning Area"
       },
+      "ash_tvoc": {
+        "name": "Ash TVOC Density"
+      },
       "autoclean_remind_cycle_remainder": {
         "name": "Auto Clean Cycle Remaining Days"
       },
@@ -3373,6 +3440,9 @@
       "set_time": {
         "name": "Set Time"
       },
+      "smell_tvoc": {
+        "name": "Smell TVOC Density"
+      },
       "smelly_level": {
         "name": "Smelly Level"
       },
@@ -3496,6 +3566,9 @@
       },
       "velocity": {
         "name": "Flow Rate"
+      },
+      "voc_density": {
+        "name": "VOC Density"
       },
       "warming_time": {
         "name": "Warming Time"
@@ -3858,6 +3931,12 @@
       },
       "light": {
         "name": "Light"
+      },
+      "light1_diy_enable": {
+        "name": "Light (Zone A) DIY"
+      },
+      "light2_diy_enable": {
+        "name": "Light (Zone B) DIY"
       },
       "light_color": {
         "name": "Light Color"
