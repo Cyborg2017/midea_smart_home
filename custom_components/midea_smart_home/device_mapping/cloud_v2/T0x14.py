@@ -24,8 +24,8 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.SELECT: {
-                "electricCurtain.motorSpeed": {
-                    "translation_key": "motor_speed",
+                "motor_speed": {
+                    "thing_key": "electricCurtain.motorSpeed",
                     "options": [1, 2, 3],
                     "options_translation_keys": [
                         "motor_speed_silent",
@@ -35,16 +35,16 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.SWITCH: {
-                "electricCurtain.motorReverse": {
-                    "translation_key": "motor_reverse"
+                "motor_reverse": {
+                    "thing_key": "electricCurtain.motorReverse"
                 },
-                "electricCurtain.manualPullMode": {
-                    "translation_key": "manual_pull_mode"
+                "manual_pull_mode": {
+                    "thing_key": "electricCurtain.manualPullMode"
                 }
             },
             Platform.SENSOR: {
-                "electricCurtain.currentOpeningPercentage": {
-                    "translation_key": "curtain_position",
+                "curtain_position": {
+                    "thing_key": "electricCurtain.currentOpeningPercentage",
                     "unit_of_measurement": PERCENTAGE,
                     "state_class": SensorStateClass.MEASUREMENT
                 }

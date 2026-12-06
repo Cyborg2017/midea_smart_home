@@ -11,8 +11,8 @@ DEVICE_MAPPING = {
         "specific_endpoints": DEVICE_SPECIFIC_ENDPOINTS,
         "entities": {
             Platform.SENSOR: {
-                "fishTank.currentWaterTemperature": {
-                    "translation_key": "current_water_temperature",
+                "current_water_temperature": {
+                    "thing_key": "fishTank.currentWaterTemperature",
                     "device_class": SensorDeviceClass.TEMPERATURE,
                     "state_class": SensorStateClass.MEASUREMENT,
                     "unit_of_measurement": UnitOfTemperature.CELSIUS
@@ -62,52 +62,51 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.BINARY_SENSOR: {
-                "fishTank.waterTemperatureState": {
-                    "translation_key": "water_temperature_state",
+                "water_temperature_state": {
+                    "thing_key": "fishTank.waterTemperatureState",
                     "device_class": BinarySensorDeviceClass.PROBLEM
                 },
-                "fishTank.waterPumpState": {
-                    "translation_key": "water_pump_running",
+                "water_pump_running": {
+                    "thing_key": "fishTank.waterPumpState",
                     "device_class": BinarySensorDeviceClass.PROBLEM
                 },
-                "fishTank.feedingProtectionStatus": {
-                    "translation_key": "feeding_protection_status",
+                "feeding_protection_status": {
+                    "thing_key": "fishTank.feedingProtectionStatus",
                     "device_class": BinarySensorDeviceClass.RUNNING
                 }
             },
             Platform.SWITCH: {
-                "fishTank.power": {
-                    "translation_key": "power"
+                "power": {
+                    "thing_key": "fishTank.power"
                 },
-                "fishTank.waterPumpSwitch": {
-                    "translation_key": "water_pump_switch"
+                "water_pump_switch": {
+                    "thing_key": "fishTank.waterPumpSwitch"
                 },
-                "fishTank.feedProtectionSwitch": {
-                    "translation_key": "feed_protection_switch"
+                "feed_protection_switch": {
+                    "thing_key": "fishTank.feedProtectionSwitch"
                 },
-                "fishTank.indicatorLightSwitch": {
-                    "translation_key": "indicator_light_switch"
+                "indicator_light_switch": {
+                    "thing_key": "fishTank.indicatorLightSwitch"
                 },
-                "fishTank.silentSwitch": {
-                    "translation_key": "silent_switch"
+                "silent_switch": {
+                    "thing_key": "fishTank.silentSwitch"
                 },
-                "fishTank.waterPumpDisconnectAlertSwitch": {
-                    "translation_key": "water_pump_disconnect_alert_switch"
+                "water_pump_disconnect_alert_switch": {
+                    "thing_key": "fishTank.waterPumpDisconnectAlertSwitch"
                 },
-                "childLock.childLockSwitch": {
-                    "translation_key": "child_lock_switch"
+                "child_lock_switch": {
+                    "thing_key": "childLock.childLockSwitch"
                 }
             },
             Platform.NUMBER: {
-                "petFeeder.feedCycle": {
-                    "translation_key": "feed_cycle",
+                "feed_cycle": {
+                    "thing_key": "petFeeder.feedCycle",
                     "unit_of_measurement": UnitOfTime.HOURS,
                     "min": 24,
                     "max": 72,
                     "step": 1
                 },
-                "fishTank.waterTemperatureRangeSet.minimumTemperature": {
-                    "translation_key": "water_temperature_min",
+                "water_temperature_min": {
                     "thing_key": "fishTank.waterTemperatureRangeSet",
                     "field": "minimumTemperature",
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
@@ -115,8 +114,7 @@ DEVICE_MAPPING = {
                     "max": 40,
                     "step": 1
                 },
-                "fishTank.waterTemperatureRangeSet.maximumTemperature": {
-                    "translation_key": "water_temperature_max",
+                "water_temperature_max": {
                     "thing_key": "fishTank.waterTemperatureRangeSet",
                     "field": "maximumTemperature",
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
@@ -126,22 +124,20 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.TIME: {
-                "fishTank.silentTimeConfig.startTime": {
-                    "translation_key": "silent_start_time",
+                "silent_start_time": {
                     "thing_key": "fishTank.silentTimeConfig",
                     "field": "startTime",
                     "value_format": "minutes"
                 },
-                "fishTank.silentTimeConfig.endTime": {
-                    "translation_key": "silent_end_time",
+                "silent_end_time": {
                     "thing_key": "fishTank.silentTimeConfig",
                     "field": "endTime",
                     "value_format": "minutes"
                 }
             },
             Platform.SELECT: {
-                "fishTank.waterPumpDisconnectDelayTime": {
-                    "translation_key": "water_pump_disconnect_delay_time",
+                "water_pump_disconnect_delay_time": {
+                    "thing_key": "fishTank.waterPumpDisconnectDelayTime",
                     "options": [10, 30, 60, 300],
                     "options_translation_keys": [
                         "delay_10s",
@@ -150,8 +146,8 @@ DEVICE_MAPPING = {
                         "delay_5min"
                     ]
                 },
-                "fishTank.waterPumpPauseTime": {
-                    "translation_key": "water_pump_pause_time",
+                "water_pump_pause_time": {
+                    "thing_key": "fishTank.waterPumpPauseTime",
                     "options": [180, 300, 600, 900],
                     "options_translation_keys": [
                         "pause_3min",
@@ -178,8 +174,7 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.BUTTON: {
-                "petFeeder.manualFeed": {
-                    "translation_key": "manual_feed",
+                "manual_feed": {
                     "module_code": "petFeeder",
                     "action_code": "manualFeed",
                     "body": {"feedPortion": 1}
