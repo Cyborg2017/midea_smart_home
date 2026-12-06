@@ -5,34 +5,34 @@ DEVICE_MAPPING = {
         "rationale": ["off", "on"],
         "entities": {
             Platform.SWITCH: {
-                "airPurifier.power": {
-                    "translation_key": "power",
+                "power": {
+                    "thing_key": "airPurifier.power",
                     "device_class": SwitchDeviceClass.SWITCH
                 },
-                "airPurifier.netIonsSwitch": {
-                    "translation_key": "waterions",
+                "waterions": {
+                    "thing_key": "airPurifier.netIonsSwitch",
                     "device_class": SwitchDeviceClass.SWITCH
                 },
-                "promptTone.promptToneSwitch": {
-                    "translation_key": "buzzer",
+                "buzzer": {
+                    "thing_key": "promptTone.promptToneSwitch",
                     "device_class": SwitchDeviceClass.SWITCH
                 }
             },
             Platform.LOCK: {
-                "childLock.childLockSwitch": {
-                    "translation_key": "child_lock"
+                "child_lock": {
+                    "thing_key": "childLock.childLockSwitch"
                 }
             },
             Platform.NUMBER: {
-                "airPurifier.intelligentHostingPowerOnPm2_5": {
-                    "translation_key": "hosting_upper",
+                "hosting_upper": {
+                    "thing_key": "airPurifier.intelligentHostingPowerOnPm2_5",
                     "min": 10,
                     "max": 75,
                     "step": 1,
                     "mode": "box"
                 },
-                "airPurifier.intelligentHostingPowerOffPm2_5": {
-                    "translation_key": "hosting_lower",
+                "hosting_lower": {
+                    "thing_key": "airPurifier.intelligentHostingPowerOffPm2_5",
                     "min": 10,
                     "max": 75,
                     "step": 1,
@@ -40,13 +40,13 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.SELECT: {
-                "airPurifier.windSpeed": {
-                    "translation_key": "purifier_wind_speed",
+                "purifier_wind_speed": {
+                    "thing_key": "airPurifier.windSpeed",
                     "options": [1, 2, 3],
                     "options_translation_keys": ["low", "middle", "high"]
                 },
-                "airPurifier.workMode": {
-                    "translation_key": "purifier_work_mode",
+                "purifier_work_mode": {
+                    "thing_key": "airPurifier.workMode",
                     "options": [0, 2, 5, 6],
                     "options_translation_keys": [
                         "manual",
@@ -55,8 +55,8 @@ DEVICE_MAPPING = {
                         "air_dry"
                     ]
                 },
-                "screenDisplay.brightnessGear": {
-                    "translation_key": "bright",
+                "bright": {
+                    "thing_key": "screenDisplay.brightnessGear",
                     "options": [0, 1, 2],
                     "options_translation_keys": ["off", "half", "full"]
                 },
@@ -83,37 +83,37 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.SENSOR: {
-                "airPurifier.pm2_5": {
-                    "translation_key": "pm25",
+                "pm25": {
+                    "thing_key": "airPurifier.pm2_5",
                     "device_class": SensorDeviceClass.PM25,
                     "state_class": SensorStateClass.MEASUREMENT,
                     "unit_of_measurement": CONCENTRATION_MICROGRAMS_PER_CUBIC_METER
                 },
-                "airPurifier.pm10": {
-                    "translation_key": "pm10",
+                "pm10": {
+                    "thing_key": "airPurifier.pm10",
                     "device_class": SensorDeviceClass.PM10,
                     "state_class": SensorStateClass.MEASUREMENT,
                     "unit_of_measurement": CONCENTRATION_MICROGRAMS_PER_CUBIC_METER
                 },
-                "airPurifier.formaldehyde": {
-                    "translation_key": "hcho",
+                "hcho": {
+                    "thing_key": "airPurifier.formaldehyde",
                     "state_class": SensorStateClass.MEASUREMENT,
                     "unit_of_measurement": "mg/m³"
                 },
-                "airPurifier.currentTemperature": {
-                    "translation_key": "cur_temperature",
+                "cur_temperature": {
+                    "thing_key": "airPurifier.currentTemperature",
                     "device_class": SensorDeviceClass.TEMPERATURE,
                     "state_class": SensorStateClass.MEASUREMENT,
                     "unit_of_measurement": UnitOfTemperature.CELSIUS
                 },
-                "airPurifier.currentHumidity": {
-                    "translation_key": "cur_humidity",
+                "cur_humidity": {
+                    "thing_key": "airPurifier.currentHumidity",
                     "device_class": SensorDeviceClass.HUMIDITY,
                     "state_class": SensorStateClass.MEASUREMENT,
                     "unit_of_measurement": PERCENTAGE
                 },
-                "compositeAirFilter.filterLeftLife": {
-                    "translation_key": "deep_filter_percent",
+                "deep_filter_percent": {
+                    "thing_key": "compositeAirFilter.filterLeftLife",
                     "state_class": SensorStateClass.MEASUREMENT,
                     "unit_of_measurement": PERCENTAGE
                 }
