@@ -154,6 +154,10 @@ DEVICE_MAPPING = {
                 "freezing_all_ice_status": {
                     "device_class": BinarySensorDeviceClass.OCCUPANCY,
                     "rationale": ["invalid", "valid"]
+                },
+                "freezing_ice_machine_power": {
+                    "device_class": BinarySensorDeviceClass.RUNNING,
+                    "translation_key": "ice_status"
                 }
             },
             Platform.SENSOR: {
@@ -345,6 +349,10 @@ DEVICE_MAPPING = {
                 "freezing_all_ice_status": {
                     "device_class": BinarySensorDeviceClass.OCCUPANCY,
                     "rationale": ["invalid", "valid"]
+                },
+                "freezing_ice_machine_power": {
+                    "device_class": BinarySensorDeviceClass.RUNNING,
+                    "translation_key": "ice_status"
                 }
             },
             Platform.SENSOR: {
@@ -403,7 +411,7 @@ DEVICE_MAPPING = {
                 "freezing_zone": {
                     "power": "freezing_power",
                     "hvac_modes": {
-                        "off": {"freezing_power":    "off"},
+                        "off": {"freezing_power": "off"},
                         "cool": {"freezing_power": "on"}
                     },
                     "target_temperature": "freezing_temperature",
@@ -552,6 +560,10 @@ DEVICE_MAPPING = {
                 "freezing_all_ice_status": {
                     "device_class": BinarySensorDeviceClass.OCCUPANCY,
                     "rationale": ["invalid", "valid"]
+                },
+                "freezing_ice_machine_power": {
+                    "device_class": BinarySensorDeviceClass.RUNNING,
+                    "translation_key": "ice_status"
                 }
             },
             Platform.SENSOR: {
