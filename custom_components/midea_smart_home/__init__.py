@@ -46,6 +46,7 @@ from .const import (
     ProtocolVersion,
 )
 from .config_flow import get_lua_custom_path, get_lua_file_path
+from .cold_water_schedule import async_setup_schedule_actions
 from .coordinator import MideaCloudStatsCoordinator, MideaCoordinator
 from .midea_lib.cloud import MeijuCloud
 from .midea_lib.cloud_stats import is_cloud_stats_supported
@@ -64,6 +65,7 @@ CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     hass.data.setdefault(DOMAIN, {})
+    async_setup_schedule_actions(hass)
 
     lua_path = hass.config.path(LUA_COMMON_PATH)
     os.makedirs(lua_path, exist_ok=True)

@@ -99,9 +99,12 @@ class DeviceController(threading.Thread):
     def register_update(self, update: Callable[[dict[str, Any]], None]) -> None:
         self._updates.append(update)
 
+    def remove_update(self, update: Callable[..., None]) -> None:
+        self._updates.remove(update)
+
     def update_all(self, status: dict[str, Any], poll_location: Optional[int] = None) -> None:
         self._logger.debug("status update: %s", status)
-        for update in self._updates:
+        for update in tuple(self._updates):
             try:
                 update(status, poll_location=poll_location)
             except Exception as e:

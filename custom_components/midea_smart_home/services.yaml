@@ -1,0 +1,58 @@
+get_zero_cold_water_schedule:
+  name: Read timed zero-cold-water schedule
+  description: Read the four native schedule slots from a supported gas water heater.
+  fields:
+    device_id:
+      name: Water heater
+      required: true
+      selector:
+        device:
+          integration: midea_smart_home
+          entity:
+            domain: water_heater
+set_zero_cold_water_schedule:
+  name: Set timed zero-cold-water schedule
+  description: Update one native schedule slot. Omitted times and days keep their current values.
+  fields:
+    device_id:
+      name: Water heater
+      required: true
+      selector:
+        device:
+          integration: midea_smart_home
+          entity:
+            domain: water_heater
+    slot:
+      name: Slot
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 4
+          mode: box
+    enabled:
+      name: Enabled
+      required: true
+      selector:
+        boolean:
+    start:
+      name: Start time
+      selector:
+        time:
+    end:
+      name: End time
+      selector:
+        time:
+    days:
+      name: Repeat days
+      selector:
+        select:
+          multiple: true
+          options:
+            - sun
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
