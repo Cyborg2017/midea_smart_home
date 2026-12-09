@@ -15,7 +15,6 @@ from .const import CONF_CONNECTION_TYPE, CONF_SN8, CONNECTION_TYPE_LAN, DOMAIN
 SLOT_KEYS = ("appoint_one", "appoint_two", "appoint_three", "appoint_four")
 WEEKDAYS = ("sun", "mon", "tue", "wed", "thu", "fri", "sat")
 
-
 def _rows(status):
     """Return a fresh schedule table only when all four slots are present."""
     rows = [status.get(key) for key in SLOT_KEYS]
@@ -27,7 +26,6 @@ def _rows(status):
     ):
         return rows
     return None
-
 
 async def _exchange(hass, controller, command):
     """Wait for a table from the device, bypassing optimistic entity updates."""
@@ -52,10 +50,8 @@ async def _exchange(hass, controller, command):
     finally:
         controller.remove_update(receive)
 
-
 def _same_slot(left, right):
     return bool(left[0]) == bool(right[0]) and left[1:] == right[1:]
-
 
 def _decode(row):
     start = time(row[2], row[3]) if row[2] < 24 and row[3] < 60 else None
@@ -67,7 +63,6 @@ def _decode(row):
         "days": [day for index, day in enumerate(WEEKDAYS) if row[6] & (1 << index)],
         "repeat": bool(row[6] & 128),
     }
-
 
 @callback
 def async_setup_schedule_actions(hass: HomeAssistant) -> None:
