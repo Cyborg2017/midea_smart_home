@@ -1059,6 +1059,9 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.BUTTON: {
+                "fresh_filter_reset": {
+                    "command": {"fresh_filter_reset": 1}
+                },
                 "cancel_power_on_off_timer": {
                     "command": {"power_on_timer": "off", "power_off_timer": "off"}
                 }
@@ -2177,6 +2180,9 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.BUTTON: {
+                "fresh_filter_reset": {
+                    "command": {"fresh_filter_reset": 1}
+                },
                 "cancel_power_on_off_timer": {
                     "command": {"power_on_timer": "off", "power_off_timer": "off"}
                 }

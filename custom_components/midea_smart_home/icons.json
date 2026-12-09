@@ -69,6 +69,7 @@
         },
         "button": {
             "cancel_power_on_off_timer": { "default": "mdi:timer-off" },
+            "fresh_filter_reset": { "default": "mdi:air-filter" },
             "left_stove_off": { "default": "mdi:stove" },
             "manual_feed": { "default": "mdi:food-apple-outline" },
             "right_stove_off": { "default": "mdi:stove" },
