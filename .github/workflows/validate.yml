@@ -32,6 +32,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Check undefined names
+        run: |
+          python -m pip install --quiet pyflakes
+          python scripts/check_undefined_names.py
       - name: Check code formatting
         run: python scripts/format_code.py --check
       - name: Check translations sorting
