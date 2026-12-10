@@ -368,6 +368,9 @@
       "cancel_power_on_off_timer": {
         "name": "取消定时"
       },
+      "fresh_filter_reset": {
+        "name": "重置新风滤网"
+      },
       "left_stove_off": {
         "name": "关闭左灶"
       },
