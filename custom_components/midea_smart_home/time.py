@@ -1,6 +1,7 @@
 import logging
 import math
 from datetime import time, datetime, timedelta
+from typing import Any
 
 from homeassistant.components.time import TimeEntity
 from homeassistant.config_entries import ConfigEntry
