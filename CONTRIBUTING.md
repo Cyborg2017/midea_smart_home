@@ -199,6 +199,8 @@ DEVICE_MAPPING = {
 提交前依次运行：
 
 ```bash
+pip install pyflakes
+python scripts/check_undefined_names.py
 python scripts/format_code.py
 python scripts/sort_device_mapping.py
 python scripts/sort_translations.py
@@ -207,16 +209,20 @@ python scripts/sort_translations.py
 CI 会用 `--check` 模式校验，等价于：
 
 ```bash
+python scripts/check_undefined_names.py
 python scripts/format_code.py --check
 python scripts/sort_device_mapping.py --check
 python scripts/sort_translations.py --check
 ```
 
-三个脚本的作用：
+四个脚本的作用：
 
+- `check_undefined_names.py`：用 pyflakes 检查未定义的名字（只报告 `UndefinedName`）。
 - `format_code.py`：格式化 Python/Lua，统一 4 空格缩进、空行、行尾空格和文件末尾换行。
 - `sort_device_mapping.py`：排序映射文件 `entities` 下的 `Platform.*`，并规范末尾逗号。
 - `sort_translations.py`：按自然顺序排序翻译和图标 JSON。
+
+未定义名字单独列为检查项，是因为它会造成整条配置条目失败，而现有 CI 抓不到：Home Assistant 运行在 Python 3.13 上，函数注解会在类体执行时求值，注解里少写一个 `from typing import Any` 就会让整个平台模块导入失败；`async_forward_entry_setups` 又是一次性转发全部平台，一个模块炸掉就会让集成下所有实体变为不可用。`format_code.py` 只处理空白，CI 也不做类型检查，所以这类问题只能靠静态检查兜住。之所以不能依赖运行时自测：Python 3.14 起注解改为惰性求值，同样的代码在本地导入时不报错，只有 3.13 上才会炸。
 
 建议每次提交前都运行一次，避免 CI 因格式或排序失败。
 
