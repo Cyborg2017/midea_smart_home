@@ -48,8 +48,8 @@ from .const import (
 from .config_flow import get_lua_custom_path, get_lua_file_path
 from .coordinator import MideaCloudStatsCoordinator, MideaCoordinator
 from .midea_lib.cloud import MeijuCloud
-from .midea_lib.cloud_stats import is_cloud_stats_supported
-from .midea_lib.cloud_device import CloudV1Device, CloudV2Device
+from .midea_lib.app_stats import is_cloud_stats_supported
+from .midea_lib.cloud_runtime import CloudV1Device, CloudV2Device
 from .midea_lib.device import MideaDevice
 from .midea_lib.lua import write_file, ensure_lua_files
 from .device_mapping import get_device_mapping, is_d9_polling_device, is_d9_push_driven

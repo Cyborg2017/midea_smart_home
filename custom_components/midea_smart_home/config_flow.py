@@ -60,7 +60,7 @@ from .midea_lib.discovery import discover_devices, DISCOVERY_TIMEOUT
 from .midea_lib.lua import write_file, decrypt_lua_code, ensure_lua_files
 from .midea_lib.setup import validate_device
 from .midea_lib.cloud import download_lua_file, ensure_plugin_file
-from .midea_lib.cloud_device import build_query_params
+from .midea_lib.cloud_runtime import build_query_params
 from .midea_lib.exceptions import CloudLoginError, MideaError
 
 from .midea_lib.logger import prefix_logger

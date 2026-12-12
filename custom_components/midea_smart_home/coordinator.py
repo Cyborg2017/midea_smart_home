@@ -12,7 +12,7 @@ from .const import (
     DEFAULT_CLOUD_STATS_SCAN_INTERVAL,
     DOMAIN,
 )
-from .midea_lib.cloud_stats import async_fetch_cloud_stats
+from .midea_lib.app_stats import async_fetch_cloud_stats
 from .midea_lib.device import MideaDevice
 
 from .midea_lib.logger import prefix_logger
