@@ -55,7 +55,7 @@ from .midea_lib.lua import write_file, ensure_lua_files
 from .device_mapping import get_device_mapping, is_d9_polling_device, is_d9_push_driven
 from .device_mapping.cloud_v2 import get_cloud_v2_mapping
 
-from .midea_lib.logger import prefix_logger
+from .midea_lib.logger import device_logger, prefix_logger
 
 _LOGGER = logging.getLogger(__name__)
 _LOGGER = prefix_logger(_LOGGER, "[init]")
@@ -447,7 +447,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                             await asyncio.sleep(0.3)
 
                     if not coordinator.data:
-                        _LOGGER.warning("no initial data, will retry in background: device_id=%s", device_id)
+                        device_logger(_LOGGER, device_name, device_id).warning(
+                            "no initial data, will retry in background: device_id=%s",
+                            device_id,
+                        )
             else:
                 # Cloud polling runs in the device task; just wait briefly for
                 # the first status so entities can be created with data.
@@ -457,7 +460,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                         break
                     await asyncio.sleep(0.3)
                 if not coordinator.data:
-                    _LOGGER.warning(
+                    device_logger(_LOGGER, device_name, device_id).warning(
                         "no initial cloud data, will retry in background: device_id=%s",
                         device_id,
                     )

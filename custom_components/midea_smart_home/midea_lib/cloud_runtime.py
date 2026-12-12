@@ -20,10 +20,9 @@ if TYPE_CHECKING:
 
     from .cloud import MeijuCloud
 
-from .logger import prefix_logger
+from .logger import device_logger
 
 _LOGGER = logging.getLogger(__name__)
-_LOGGER = prefix_logger(_LOGGER, "[cloud_runtime]")
 
 # Mark the device unavailable after this many consecutive failed refreshes
 FAILURE_THRESHOLD = 2
@@ -91,6 +90,7 @@ class BaseCloudDevice:
         self._device_id = device_id
         self._device_type = device_type
         self._device_name = device_name
+        self._logger = device_logger(_LOGGER, device_name, device_id)
         self._mapping = device_mapping or {}
         self._scan_interval = max(1, int(scan_interval))
         self._data: dict[str, Any] = {}
@@ -167,7 +167,7 @@ class BaseCloudDevice:
             except asyncio.CancelledError:
                 raise
             except Exception as e:
-                _LOGGER.error(
+                self._logger.error(
                     "polling refresh failed: device_id=%s error=%s",
                     self._device_id,
                     e,
@@ -218,7 +218,7 @@ class BaseCloudDevice:
             self._data.update(status)
         if not self._available:
             self._available = True
-            _LOGGER.info(
+            self._logger.info(
                 "device online: device_id=%s", self._device_id
             )
         self._notify_update()
@@ -228,7 +228,7 @@ class BaseCloudDevice:
         self._consecutive_failures += 1
         if self._available and self._consecutive_failures >= FAILURE_THRESHOLD:
             self._available = False
-            _LOGGER.warning(
+            self._logger.warning(
                 "device offline: device_id=%s consecutive_failures=%s",
                 self._device_id,
                 self._consecutive_failures,
@@ -247,7 +247,7 @@ class BaseCloudDevice:
             try:
                 callback()
             except Exception as e:
-                _LOGGER.error(
+                self._logger.error(
                     "update callback failed: device_id=%s error=%s",
                     self._device_id,
                     e,
@@ -458,7 +458,7 @@ class CloudV2Device(BaseCloudDevice):
                     self._appliance_code, endpoint
                 )
             except Exception as e:
-                _LOGGER.debug(
+                self._logger.debug(
                     "specific endpoint failed: device_id=%s section=%s error=%s",
                     self._device_id, section, e,
                 )
@@ -543,7 +543,7 @@ class CloudV2Device(BaseCloudDevice):
                     properties[target_key] = position
                     optimistic[attr] = position
                 else:
-                    _LOGGER.debug(
+                    self._logger.debug(
                         "unmapped cover value: device_id=%s attribute=%s value=%r",
                         self._device_id,
                         attr,
@@ -595,7 +595,7 @@ class CloudV2Device(BaseCloudDevice):
             if not await self._cloud.set_thing_properties(
                 self._appliance_code, {key: value}
             ):
-                _LOGGER.warning(
+                self._logger.warning(
                     "set thing properties failed: device_id=%s property=%s value=%s",
                     self._device_id,
                     key,
@@ -606,7 +606,7 @@ class CloudV2Device(BaseCloudDevice):
                 self._appliance_code, module_code, action_code, body
             )
             if response is None:
-                _LOGGER.warning(
+                self._logger.warning(
                     "perform thing action failed: device_id=%s module=%s action=%s",
                     self._device_id,
                     module_code,
@@ -694,7 +694,7 @@ class CloudV1Device(BaseCloudDevice):
                     self._appliance_code, query_params
                 )
             except Exception as e:
-                _LOGGER.warning(
+                self._logger.warning(
                     "status query error: device_id=%s query=%s error=%s",
                     self._device_id,
                     query_params,
@@ -732,7 +732,7 @@ class CloudV1Device(BaseCloudDevice):
                 self._appliance_code, control=control, status=self._data
             )
         except Exception as e:
-            _LOGGER.warning(
+            self._logger.warning(
                 "control failed: device_id=%s controls=%s error=%s",
                 self._device_id,
                 control,
@@ -746,7 +746,7 @@ class CloudV1Device(BaseCloudDevice):
                 self._expression_evaluator.apply_calculations(merged)
             )
         else:
-            _LOGGER.warning(
+            self._logger.warning(
                 "control rejected: device_id=%s controls=%s",
                 self._device_id,
                 control,
