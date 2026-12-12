@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 from .logger import prefix_logger
 
 _LOGGER = logging.getLogger(__name__)
-_LOGGER = prefix_logger(_LOGGER, "[cloud_device]")
+_LOGGER = prefix_logger(_LOGGER, "[cloud_runtime]")
 
 # Mark the device unavailable after this many consecutive failed refreshes
 FAILURE_THRESHOLD = 2

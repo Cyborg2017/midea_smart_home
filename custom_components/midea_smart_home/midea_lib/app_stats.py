@@ -1,4 +1,4 @@
-"""Cloud-side statistics fetchers.
+"""App plugin statistics fetchers.
 
 These statistics are only available from the Midea App plugin endpoints, so
 they are fetched independently of the LAN device state.  The same fetchers
