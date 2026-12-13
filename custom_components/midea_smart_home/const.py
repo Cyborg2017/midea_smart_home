@@ -27,6 +27,7 @@ CONF_UDPID = "udpid"
 CONF_PRODUCT_MODEL = "product_model"
 CONF_MODEL_NUMBER = "model_number"
 CONF_MANUFACTURER_CODE = "manufacturer_code"
+CONF_BRAND = "brand"
 CONF_DEVICE_NAME = "device_name"
 CONF_HOME_NAME = "home_name"
 CONF_ROOM_NAME = "room_name"
@@ -54,6 +55,22 @@ CONNECTION_TYPE_BADGES = {
 
 # Default polling interval (seconds) for cloud-connected devices.
 DEFAULT_CLOUD_SCAN_INTERVAL = 30
+
+# Fallback brand key when the cloud returns an empty brand value.
+DEFAULT_BRAND = "midea"
+
+# Chinese cloud brand values mapped to their translation key; English values
+# are slugified directly (e.g. "Little Swan" -> little_swan).
+BRAND_SLUGS = {
+    "美的": "midea",
+    "小天鹅": "little_swan",
+    "森森": "sensen",
+    "青萍": "qingping",
+    "科慕": "colmo",
+    "东芝": "toshiba",
+    "华凌": "wahin",
+    "布谷": "bugu"
+}
 
 # Default polling interval (seconds) for cloud statistics sensors (6 hours).
 DEFAULT_CLOUD_STATS_SCAN_INTERVAL = 6 * 60 * 60

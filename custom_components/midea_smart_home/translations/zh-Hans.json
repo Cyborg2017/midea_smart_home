@@ -3279,6 +3279,18 @@
       "max_life_ro": {
         "name": "RO滤芯剩余寿命"
       },
+      "midea_brand": {
+        "state": {
+          "bugu": "布谷",
+          "colmo": "科慕",
+          "little_swan": "小天鹅",
+          "midea": "美的",
+          "qingping": "青萍科技",
+          "sensen": "森森智能",
+          "toshiba": "东芝",
+          "wahin": "华凌"
+        }
+      },
       "mode": {
         "name": "运行模式"
       },

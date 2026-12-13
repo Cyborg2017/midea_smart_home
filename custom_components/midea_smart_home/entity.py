@@ -8,6 +8,7 @@ from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
+    BRAND_SLUGS,
     CONF_CATEGORY,
     CONF_DEVICE_ID,
     CONF_DEVICE_NAME,
@@ -18,11 +19,36 @@ from .const import (
     CONNECTION_TYPE_BADGES,
     CONNECTION_TYPE_CLOUD_V2,
     CONNECTION_TYPE_LAN,
+    DEFAULT_BRAND,
     DOMAIN,
 )
 from .coordinator import MideaCoordinator, ControlValue
 from .device_mapping import get_device_mapping
 from .device_mapping.cloud_v2 import get_cloud_v2_mapping
+
+# hass.data[DOMAIN] key holding the brand display names of the current language.
+BRAND_NAMES_KEY = "brand_names"
+
+# Sensor translation key whose state labels hold the brand display names.
+BRAND_TRANSLATION_KEY = "midea_brand"
+
+def brand_display_name(hass: HomeAssistant, brand: str) -> str:
+    """Return the display name of a cloud brand for the current language.
+
+    Known brands come from the ``brand`` translation section; any other value
+    is shown as-is with a capitalized first letter, and an empty brand falls
+    back to Midea.
+    """
+    raw = (brand or "").strip()
+    names = (hass.data.get(DOMAIN) or {}).get(BRAND_NAMES_KEY) or {}
+    if not raw:
+        return names.get(DEFAULT_BRAND, "Midea")
+    slug = BRAND_SLUGS.get(raw, re.sub(r"[^a-z0-9]+", "_", raw.lower()).strip("_"))
+    return names.get(slug, raw[:1].upper() + raw[1:])
+
+async def async_load_brand_names(hass: HomeAssistant) -> dict[str, str]:
+    """Load the cloud brand display names for the current language."""
+    return await async_load_state_labels(hass, "sensor", BRAND_TRANSLATION_KEY)
 
 def iter_midea_device_configs(
     hass: HomeAssistant, entry: ConfigEntry
@@ -147,7 +173,9 @@ class MideaBaseEntity(CoordinatorEntity[MideaCoordinator]):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(device_id))},
             name=device_display_name,
-            manufacturer="Midea",
+            manufacturer=brand_display_name(
+                coordinator.hass, getattr(coordinator, "brand", "")
+            ),
             model=model_display,
             serial_number=sn,
             configuration_url="https://github.com/Cyborg2017/midea_smart_home",

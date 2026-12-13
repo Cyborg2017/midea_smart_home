@@ -580,6 +580,7 @@ class MeijuCloud(MideaCloud):
                                 "0000",
                             ),
                             "model": appliance.get("productModel"),
+                            "brand": appliance.get("brand", ""),
                             "online": appliance.get("onlineStatus") == "1",
                             "category": appliance.get("category", ""),
                             "smart_product_id": str(
