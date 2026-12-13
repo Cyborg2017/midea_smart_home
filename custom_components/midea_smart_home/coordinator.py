@@ -131,12 +131,14 @@ class MideaCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         config_entry: ConfigEntry | None = None,
         connection_type: str = CONNECTION_TYPE_LAN,
         device_mapping: dict | None = None,
+        brand: str = "",
     ):
         self.device = device
         self.device_name = device_name
         self.area = area
         self.connection_type = connection_type
         self.device_mapping = device_mapping or {}
+        self.brand = brand
         self.device_type = device.device_id
         self._was_available: bool | None = None
         self._initialized: bool = False

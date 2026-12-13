@@ -3279,6 +3279,18 @@
       "max_life_ro": {
         "name": "RO Filter Remaining Life"
       },
+      "midea_brand": {
+        "state": {
+          "bugu": "Bugu",
+          "colmo": "Colmo",
+          "little_swan": "Little Swan",
+          "midea": "Midea",
+          "qingping": "Qingping",
+          "sensen": "Sensen",
+          "toshiba": "Toshiba",
+          "wahin": "Wahin"
+        }
+      },
       "mode": {
         "name": "Running Mode"
       },

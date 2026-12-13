@@ -17,6 +17,7 @@ from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig,
 
 from .const import (
     CONF_ACCOUNT,
+    CONF_BRAND,
     CONF_CATEGORY,
     CONF_CONNECTION_TYPE,
     CONF_DEVICE_ID,
@@ -276,6 +277,7 @@ async def _process_manual_device(flow, user_input: dict) -> dict | None:
         CONF_DEVICE_NAME: info[CONF_DEVICE_NAME],
         CONF_MANUFACTURER_CODE: info[CONF_SN][:4] or "0000",
         CONF_CATEGORY: "",
+        CONF_BRAND: "",
         CONF_TOKEN: info[CONF_TOKEN],
         CONF_KEY: info[CONF_KEY],
         CONF_LUA_FILE: info[CONF_LUA_FILE],
@@ -603,6 +605,7 @@ async def _probe_device_resources(flow, info: dict) -> str:
                     info[CONF_DEVICE_NAME] = cloud_device.get("name") or info.get(CONF_DEVICE_NAME, "")
                     info[CONF_MANUFACTURER_CODE] = cloud_device.get("manufacturer_code") or info.get(CONF_MANUFACTURER_CODE, "0000")
                     info[CONF_CATEGORY] = cloud_device.get("category") or info.get(CONF_CATEGORY, "")
+                    info[CONF_BRAND] = cloud_device.get("brand") or info.get(CONF_BRAND, "")
                     info[CONF_HOME_NAME] = cloud_device.get("home_name", "")
                     info[CONF_ROOM_NAME] = cloud_device.get("room_name", "")
 
@@ -812,6 +815,7 @@ def _build_cloud_device_data(info: dict, cloud_device: dict) -> dict:
             or "0000"
         ),
         CONF_CATEGORY: cloud_device.get("category") or info.get(CONF_CATEGORY, ""),
+        CONF_BRAND: cloud_device.get("brand") or info.get(CONF_BRAND, ""),
         CONF_TOKEN: "",
         CONF_KEY: "",
         CONF_LUA_FILE: "",
@@ -938,6 +942,7 @@ async def _merge_cloud_only_devices(flow) -> None:
             CONF_MODEL_NUMBER: cloud_device.get("model_number") or "",
             CONF_DEVICE_NAME: cloud_device.get("name") or "",
             CONF_MANUFACTURER_CODE: cloud_device.get("manufacturer_code") or "0000",
+            CONF_BRAND: cloud_device.get("brand") or "",
             CONF_CATEGORY: cloud_device.get("category") or "",
             "cloud_only": True,
             # The cloud already knows whether the appliance is online; probing
@@ -1853,6 +1858,7 @@ class MideaSmartHomeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 CONF_DEVICE_NAME: current_device.get(CONF_DEVICE_NAME, ""),
                 CONF_MANUFACTURER_CODE: current_device.get(CONF_MANUFACTURER_CODE, "0000"),
                 CONF_CATEGORY: current_device.get(CONF_CATEGORY, ""),
+                CONF_BRAND: current_device.get(CONF_BRAND, ""),
                 CONF_TOKEN: token if is_v3 else "",
                 CONF_KEY: key if is_v3 else "",
                 CONF_LUA_FILE: lua_file,
@@ -1902,6 +1908,7 @@ class MideaSmartHomeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     current_device[CONF_DEVICE_NAME] = cloud_device.get("name") or current_device.get(CONF_DEVICE_NAME, "")
                     current_device[CONF_MANUFACTURER_CODE] = cloud_device.get("manufacturer_code") or current_device.get(CONF_MANUFACTURER_CODE, "0000")
                     current_device[CONF_CATEGORY] = cloud_device.get("category") or current_device.get(CONF_CATEGORY, "")
+                    current_device[CONF_BRAND] = cloud_device.get("brand") or current_device.get(CONF_BRAND, "")
                     current_device[CONF_HOME_NAME] = cloud_device.get("home_name", "")
                     current_device[CONF_ROOM_NAME] = cloud_device.get("room_name", "")
 
@@ -2766,6 +2773,7 @@ class MideaSmartHomeOptionsFlowHandler(config_entries.OptionsFlow):
                 CONF_DEVICE_NAME: current_device.get(CONF_DEVICE_NAME, ""),
                 CONF_MANUFACTURER_CODE: current_device.get(CONF_MANUFACTURER_CODE, "0000"),
                 CONF_CATEGORY: current_device.get(CONF_CATEGORY, ""),
+                CONF_BRAND: current_device.get(CONF_BRAND, ""),
                 CONF_TOKEN: token if is_v3 else "",
                 CONF_KEY: key if is_v3 else "",
                 CONF_LUA_FILE: lua_file,
@@ -2815,6 +2823,7 @@ class MideaSmartHomeOptionsFlowHandler(config_entries.OptionsFlow):
                     current_device[CONF_DEVICE_NAME] = cloud_device.get("name") or current_device.get(CONF_DEVICE_NAME, "")
                     current_device[CONF_MANUFACTURER_CODE] = cloud_device.get("manufacturer_code") or current_device.get(CONF_MANUFACTURER_CODE, "0000")
                     current_device[CONF_CATEGORY] = cloud_device.get("category") or current_device.get(CONF_CATEGORY, "")
+                    current_device[CONF_BRAND] = cloud_device.get("brand") or current_device.get(CONF_BRAND, "")
 
                 sn = current_device.get(CONF_SN, "")
                 sn8 = current_device.get(CONF_SN8, "")
@@ -3307,6 +3316,7 @@ class MideaSmartHomeOptionsFlowHandler(config_entries.OptionsFlow):
                             CONF_MODEL_NUMBER: device.get("model_number", ""),
                             CONF_DEVICE_NAME: device.get("name", ""),
                             CONF_CATEGORY: device.get("category", ""),
+                            CONF_BRAND: device.get("brand", ""),
                             CONF_HOME_NAME: device.get("home_name", ""),
                             CONF_ROOM_NAME: device.get("room_name", ""),
                         }

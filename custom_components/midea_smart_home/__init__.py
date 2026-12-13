@@ -12,6 +12,7 @@ import homeassistant.helpers.config_validation as cv
 
 from .const import (
     CONF_ACCOUNT,
+    CONF_BRAND,
     CONF_CATEGORY,
     CONF_CONNECTION_TYPE,
     CONF_DEVICE_ID,
@@ -47,6 +48,7 @@ from .const import (
 )
 from .config_flow import get_lua_custom_path, get_lua_file_path
 from .coordinator import MideaCloudStatsCoordinator, MideaCoordinator
+from .entity import BRAND_NAMES_KEY, async_load_brand_names
 from .midea_lib.cloud import MeijuCloud
 from .midea_lib.app_stats import is_cloud_stats_supported
 from .midea_lib.cloud_runtime import CloudV1Device, CloudV2Device
@@ -95,6 +97,7 @@ def _cloud_stats_interval(entry: ConfigEntry) -> int:
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN].setdefault(entry.entry_id, {})
+    hass.data[DOMAIN][BRAND_NAMES_KEY] = await async_load_brand_names(hass)
 
     # Attach (once) the in-memory log ring buffer so recent integration logs
     # can be dumped on demand from the options flow (fetch diagnostics).
@@ -393,6 +396,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 config_entry=entry,
                 connection_type=connection_type,
                 device_mapping=device_mapping,
+                brand=device_data.get(CONF_BRAND, ""),
             )
 
             cloud_stats_coordinator = None
@@ -477,6 +481,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 CONF_DEVICE_NAME: device_name,
                 CONF_PROTOCOL: protocol,
                 CONF_CATEGORY: category,
+                CONF_BRAND: device_data.get(CONF_BRAND, ""),
                 CONF_CONNECTION_TYPE: connection_type,
                 "cloud_stats_coordinator": cloud_stats_coordinator,
             }

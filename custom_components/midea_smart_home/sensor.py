@@ -17,13 +17,14 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
+    CONF_BRAND,
     CONF_CONNECTION_TYPE,
     CONNECTION_TYPE_BADGES,
     CONNECTION_TYPE_LAN,
     DOMAIN,
 )
 from .coordinator import MideaCoordinator
-from .entity import MideaBaseEntity, iter_midea_device_configs
+from .entity import MideaBaseEntity, brand_display_name, iter_midea_device_configs
 from .sensor_stats import CLOUD_STATS_SENSORS, drum_for_stats_key
 
 _LOGGER = logging.getLogger(__name__)
@@ -84,6 +85,7 @@ async def async_setup_entry(
             connection_type = device_runtime.get(
                 CONF_CONNECTION_TYPE, CONNECTION_TYPE_LAN
             )
+            brand = device_runtime.get(CONF_BRAND, "")
             drum_locations = device_mapping.get("drum_locations") or {}
             for config in CLOUD_STATS_SENSORS.get(device_type_int, []):
                 drum = drum_for_stats_key(str(config.get("key", "")))
@@ -93,7 +95,7 @@ async def async_setup_entry(
                 entities.append(
                     MideaCloudStatsSensor(
                         stats_coordinator, device_id, device_type, sn, device_name,
-                        model, connection_type, config
+                        model, connection_type, brand, config
                     )
                 )
 
@@ -224,6 +226,7 @@ class MideaCloudStatsSensor(CoordinatorEntity, SensorEntity):
         device_name: str,
         model: str,
         connection_type: str,
+        brand: str,
         config: dict,
     ):
         super().__init__(coordinator)
@@ -248,7 +251,7 @@ class MideaCloudStatsSensor(CoordinatorEntity, SensorEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, str(device_id))},
             name=device_name,
-            manufacturer="Midea",
+            manufacturer=brand_display_name(self.coordinator.hass, brand),
             model=model_display,
             serial_number=sn,
             configuration_url="https://github.com/Cyborg2017/midea_smart_home",
