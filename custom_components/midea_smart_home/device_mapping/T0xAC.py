@@ -63,6 +63,7 @@ DEVICE_MAPPING = {
                         "vertical": {"wind_swing_lr": "off", "wind_swing_ud": "on"},
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -82,6 +83,20 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
+                },
                 "fresh_air_fan": {
                     "power": "fresh_air",
                     "speeds": list({"fresh_air": "on", "fresh_air_fan_speed": value + 1} for value in range(0, 100)),
@@ -345,6 +360,7 @@ DEVICE_MAPPING = {
                         "vertical": {"wind_swing_lr": "off", "wind_swing_ud": "on"},
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -361,6 +377,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -618,6 +650,10 @@ DEVICE_MAPPING = {
                         }
                     },
                     "fan_modes": {
+                        "1": {
+                            "wind_speed": 1,
+                            "wind_speed_right": 1
+                        },
                         "20": {
                             "wind_speed": 20,
                             "wind_speed_right": 20
@@ -652,6 +688,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1, "wind_speed_right": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1, "wind_speed_right": 1},
+                        "20%": {"wind_speed": 20, "wind_speed_right": 20},
+                        "40%": {"wind_speed": 40, "wind_speed_right": 40},
+                        "60%": {"wind_speed": 60, "wind_speed_right": 60},
+                        "80%": {"wind_speed": 80, "wind_speed_right": 80},
+                        "100%": {"wind_speed": 100, "wind_speed_right": 100},
+                        "auto": {"wind_speed": 102, "wind_speed_right": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -1002,6 +1054,7 @@ DEVICE_MAPPING = {
                         "vertical": {"wind_swing_lr": "off", "wind_swing_ud": "on"},
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -1021,6 +1074,20 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
+                },
                 "fresh_air_fan": {
                     "power": "fresh_air",
                     "speeds": list({"fresh_air": "on","fresh_air_fan_speed": value + 1} for value in range(0, 100)),
@@ -1270,6 +1337,7 @@ DEVICE_MAPPING = {
                         "vertical": {"wind_swing_lr": "off", "wind_swing_ud": "on"},
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -1286,6 +1354,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -1501,6 +1585,7 @@ DEVICE_MAPPING = {
                         "vertical": {"wind_swing_lr": "off", "wind_swing_ud": "on"},
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -1520,6 +1605,20 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
+                },
                 "fresh_air_fan": {
                     "power": "fresh_air",
                     "speeds": list({"fresh_air": "on", "fresh_air_fan_speed": value + 1} for value in range(0, 100)),
@@ -1795,6 +1894,7 @@ DEVICE_MAPPING = {
                         }
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -1811,6 +1911,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.HUMIDIFIER: {
@@ -2133,6 +2249,7 @@ DEVICE_MAPPING = {
                         "vertical": {"wind_swing_lr": "off", "wind_swing_ud": "on"},
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -2152,6 +2269,20 @@ DEVICE_MAPPING = {
                 }
             },
             Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
+                },
                 "fresh_air_fan": {
                     "power": "fresh_air",
                     "speeds": list({"fresh_air": "on", "fresh_air_fan_speed": value + 1} for value in range(0, 100)),
@@ -2381,6 +2512,7 @@ DEVICE_MAPPING = {
                         "vertical": {"wind_swing_lr": "off", "wind_swing_ud": "on"},
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -2397,6 +2529,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -2642,6 +2790,7 @@ DEVICE_MAPPING = {
                         "vertical": {"wind_swing_lr": "off", "wind_swing_ud": "on"},
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -2658,6 +2807,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -2866,6 +3031,7 @@ DEVICE_MAPPING = {
                         "prevent_super_cool": {"prevent_super_cool": "on"}
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -2881,6 +3047,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -2982,6 +3164,7 @@ DEVICE_MAPPING = {
                         "prevent_super_cool": {"prevent_super_cool": 1}
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -2998,6 +3181,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -3098,6 +3297,7 @@ DEVICE_MAPPING = {
                         "prevent_super_cool": {"prevent_super_cool": 1}
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -3114,6 +3314,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -3227,6 +3443,7 @@ DEVICE_MAPPING = {
                         "fan_only": {"power": "on", "mode": "fan"}
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -3241,7 +3458,23 @@ DEVICE_MAPPING = {
                     "min_temp": 16,
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
-                    "precision": PRECISION_WHOLE
+                    "precision": PRECISION_WHOLE,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -3316,6 +3549,7 @@ DEVICE_MAPPING = {
                         "fan_only": {"power": "on", "mode": "fan"}
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -3331,7 +3565,23 @@ DEVICE_MAPPING = {
                     "min_temp": 16,
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
-                    "precision": PRECISION_HALVES
+                    "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -3430,6 +3680,7 @@ DEVICE_MAPPING = {
                         "boost": {"strong_wind": "on"}
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -3445,6 +3696,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
@@ -3550,6 +3817,7 @@ DEVICE_MAPPING = {
                         "prevent_super_cool": {"prevent_super_cool": 1}
                     },
                     "fan_modes": {
+                        "1": {"wind_speed": 1},
                         "20": {"wind_speed": 20},
                         "40": {"wind_speed": 40},
                         "60": {"wind_speed": 60},
@@ -3565,6 +3833,22 @@ DEVICE_MAPPING = {
                     "max_temp": 30,
                     "temperature_unit": UnitOfTemperature.CELSIUS,
                     "precision": PRECISION_HALVES,
+                }
+            },
+            Platform.FAN: {
+                "air_speed": {
+                    "power": "power",
+                    "speeds": list({"wind_speed": value + 1} for value in range(0, 100)),
+                    "strict_preset": True,
+                    "preset_modes": {
+                        "1%": {"wind_speed": 1},
+                        "20%": {"wind_speed": 20},
+                        "40%": {"wind_speed": 40},
+                        "60%": {"wind_speed": 60},
+                        "80%": {"wind_speed": 80},
+                        "100%": {"wind_speed": 100},
+                        "auto": {"wind_speed": 102}
+                    }
                 }
             },
             Platform.TIME: {
