@@ -32,6 +32,17 @@ DEVICE_MAPPING = {
                 "nightly": {
                     "device_class": SwitchDeviceClass.SWITCH,
                 },
+                "steam_wash": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "ultraviolet_lamp": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["0", "1"]
+                },
+                "microbubble": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                },
                 "wind_dispel": {
                     "device_class": SwitchDeviceClass.SWITCH,
                     "rationale": ["0", "1"]
@@ -59,11 +70,14 @@ DEVICE_MAPPING = {
                         "cold_wash": {"program": "cold_wash"},
                         "cotton": {"program": "cotton"},
                         "deep_ssp": {"program": "deep_ssp"},
+                        "deep_tub_clean": {"program": 163},
                         "down_jacket": {"program": "down_jacket"},
                         "enzyme": {"program": "enzyme"},
                         "fast_wash": {"program": "fast_wash"},
                         "fast_wash_30": {"program": "fast_wash_30"},
                         "fiber": {"program": "fiber"},
+                        "hanfu_autumn_winter": {"program": "hanfu_autumn_winter"},
+                        "hanfu_spring_summer": {"program": "hanfu_spring_summer"},
                         "intelligent": {"program": "intelligent"},
                         "jacket": {"program": "jacket"},
                         "jean": {"program": "jean"},
@@ -76,15 +90,20 @@ DEVICE_MAPPING = {
                         "silk": {"program": "silk"},
                         "single_dehytration": {"program": "single_dehytration"},
                         "single_drying": {"program": "single_drying"},
+                        "soak_stain": {"program": "water_steep"},
                         "sport_clothes": {"program": "sport_clothes"},
                         "spring_autumn_wash": {"program": "spring_autumn_wash"},
                         "ssp": {"program": "ssp"},
                         "steam_sterilize_wash": {"program": "steam_sterilize_wash"},
                         "steep": {"program": "steep"},
+                        "sterilize_wash": {"program": "sterilize_wash"},
                         "summer_wash": {"program": "summer_wash"},
+                        "super_clean": {"program": 80},
                         "underwear": {"program": "underwear"},
+                        "wash_drying_60": {"program": "wash_drying_60"},
                         "winter_wash": {"program": "wash"},
-                        "wool": {"program": "wool"}
+                        "wool": {"program": "wool"},
+                        "yoga_clothes": {"program": 147}
                     }
                 },
                 "dehydration_speed": {
@@ -123,6 +142,34 @@ DEVICE_MAPPING = {
                         "l2": {"detergent": "2"},
                         "l3": {"detergent": "3"},
                         "l4": {"detergent": "5"}
+                    }
+                },
+                "softener": {
+                    "options": {
+                        "off": {"softener": "0"},
+                        "auto": {"softener": "1"},
+                        "l1": {"softener": "2"},
+                        "l2": {"softener": "3"},
+                        "l3": {"softener": "4"},
+                        "l4": {"softener": "5"}
+                    }
+                },
+                "dehydration_time": {
+                    "options": {
+                        "8_mins": {"dehydration_time": 0},
+                        "9_mins": {"dehydration_time": 1},
+                        "10_mins": {"dehydration_time": 2},
+                        "11_mins": {"dehydration_time": 3},
+                        "12_mins": {"dehydration_time": 4}
+                    }
+                },
+                "wash_time": {
+                    "options": {
+                        "l1": {"wash_time": 0},
+                        "l2": {"wash_time": 1},
+                        "l3": {"wash_time": 2},
+                        "l4": {"wash_time": 3},
+                        "l5": {"wash_time": 4}
                     }
                 },
                 "temperature": {
@@ -253,6 +300,17 @@ DEVICE_MAPPING = {
                 "nightly": {
                     "device_class": SwitchDeviceClass.SWITCH,
                 },
+                "steam_wash": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "ultraviolet_lamp": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["0", "1"]
+                },
+                "microbubble": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                },
                 "wind_dispel": {
                     "device_class": SwitchDeviceClass.SWITCH,
                     "rationale": ["0", "1"]
@@ -280,11 +338,14 @@ DEVICE_MAPPING = {
                         "cold_wash": {"program": "cold_wash"},
                         "cotton": {"program": "cotton"},
                         "deep_ssp": {"program": "deep_ssp"},
+                        "deep_tub_clean": {"program": 163},
                         "down_jacket": {"program": "down_jacket"},
                         "enzyme": {"program": "enzyme"},
                         "fast_wash": {"program": "fast_wash"},
                         "fast_wash_30": {"program": "fast_wash_30"},
                         "fiber": {"program": "fiber"},
+                        "hanfu_autumn_winter": {"program": "hanfu_autumn_winter"},
+                        "hanfu_spring_summer": {"program": "hanfu_spring_summer"},
                         "intelligent": {"program": "intelligent"},
                         "jacket": {"program": "jacket"},
                         "jean": {"program": "jean"},
@@ -297,15 +358,20 @@ DEVICE_MAPPING = {
                         "silk": {"program": "silk"},
                         "single_dehytration": {"program": "single_dehytration"},
                         "single_drying": {"program": "single_drying"},
+                        "soak_stain": {"program": "water_steep"},
                         "sport_clothes": {"program": "sport_clothes"},
                         "spring_autumn_wash": {"program": "spring_autumn_wash"},
                         "ssp": {"program": "ssp"},
                         "steam_sterilize_wash": {"program": "steam_sterilize_wash"},
                         "steep": {"program": "steep"},
+                        "sterilize_wash": {"program": "sterilize_wash"},
                         "summer_wash": {"program": "summer_wash"},
+                        "super_clean": {"program": 80},
                         "underwear": {"program": "underwear"},
+                        "wash_drying_60": {"program": "wash_drying_60"},
                         "winter_wash": {"program": "wash"},
-                        "wool": {"program": "wool"}
+                        "wool": {"program": "wool"},
+                        "yoga_clothes": {"program": 147}
                     }
                 },
                 "dehydration_speed": {
@@ -344,6 +410,34 @@ DEVICE_MAPPING = {
                         "l2": {"detergent": "2"},
                         "l3": {"detergent": "3"},
                         "l4": {"detergent": "5"}
+                    }
+                },
+                "softener": {
+                    "options": {
+                        "off": {"softener": "0"},
+                        "auto": {"softener": "1"},
+                        "l1": {"softener": "2"},
+                        "l2": {"softener": "3"},
+                        "l3": {"softener": "4"},
+                        "l4": {"softener": "5"}
+                    }
+                },
+                "dehydration_time": {
+                    "options": {
+                        "8_mins": {"dehydration_time": 0},
+                        "9_mins": {"dehydration_time": 1},
+                        "10_mins": {"dehydration_time": 2},
+                        "11_mins": {"dehydration_time": 3},
+                        "12_mins": {"dehydration_time": 4}
+                    }
+                },
+                "wash_time": {
+                    "options": {
+                        "l1": {"wash_time": 0},
+                        "l2": {"wash_time": 1},
+                        "l3": {"wash_time": 2},
+                        "l4": {"wash_time": 3},
+                        "l5": {"wash_time": 4}
                     }
                 },
                 "temperature": {
