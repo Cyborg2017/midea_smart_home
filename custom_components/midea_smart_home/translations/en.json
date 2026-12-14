@@ -390,6 +390,7 @@
         "state_attributes": {
           "fan_mode": {
             "state": {
+              "1": "1%",
               "20": "20%",
               "40": "40%",
               "60": "60%",
@@ -665,6 +666,16 @@
               "fast": "Fast",
               "manual": "Manual",
               "sleep": "Sleep"
+            }
+          }
+        }
+      },
+      "air_speed": {
+        "name": "Fan Speed",
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "auto": "Auto"
             }
           }
         }

@@ -98,6 +98,7 @@
         },
         "fan": {
             "air_purifier": { "default": "mdi:air-purifier" },
+            "air_speed": { "default": "mdi:fan" },
             "exhaust_fan": { "default": "mdi:weather-windy" },
             "fan": { "default": "mdi:fan" },
             "fresh_air_fan": { "default": "mdi:air-filter" },

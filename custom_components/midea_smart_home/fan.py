@@ -142,7 +142,13 @@ class MideaFanEntity(MideaBaseEntity, FanEntity):
         if not self._key_preset_modes:
             return None
 
-        current_mode = self._dict_get_selected(self._key_preset_modes)
+        if self._config.get("strict_preset"):
+            # Presets may cover only a few device states (e.g. only "auto"),
+            # while the rest of the range is continuous speed. Falling back to
+            # the first preset would report "auto" for every manual speed.
+            current_mode = self._dict_get_selected(self._key_preset_modes, default="") or None
+        else:
+            current_mode = self._dict_get_selected(self._key_preset_modes)
 
         self._sync_speeds()
 
@@ -171,7 +177,10 @@ class MideaFanEntity(MideaBaseEntity, FanEntity):
 
         index = self._list_get_selected(self._current_speeds)
         if index is None:
-            return 0
+            # Current speed is outside the continuous range (e.g. the "auto"
+            # sentinel), so report an unknown percentage instead of 0 which
+            # would claim the fan is stopped.
+            return None
 
         if self._attr_speed_count == 0:
             return 0
