@@ -255,6 +255,9 @@
       "freezer_door_state": {
         "name": "Freezer Door State"
       },
+      "freezer_icemaker_water_shortage": {
+        "name": "Ice Maker Water Shortage"
+      },
       "freezing_all_ice_status": {
         "name": "Freezing All Ice Status"
       },

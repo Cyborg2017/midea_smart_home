@@ -255,6 +255,9 @@
       "freezer_door_state": {
         "name": "冷冻门状态"
       },
+      "freezer_icemaker_water_shortage": {
+        "name": "制冰水箱缺水"
+      },
       "freezing_all_ice_status": {
         "name": "储冰盒满冰状态"
       },
