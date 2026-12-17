@@ -346,7 +346,8 @@ DEVICE_MAPPING = {
                 },
                 "fresh_anion_switch": {
                     "device_class": SwitchDeviceClass.SWITCH,
-                    "rationale": [0, 1]
+                    "rationale": [0, 1],
+                    "translation_key": "fresh_anion_care"
                 },
                 "sterilize": {
                     "device_class": SwitchDeviceClass.SWITCH,
