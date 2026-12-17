@@ -255,6 +255,9 @@
       "freezer_door_state": {
         "name": "Freezer Door State"
       },
+      "freezer_icemaker_water_shortage": {
+        "name": "Ice Maker Water Shortage"
+      },
       "freezing_all_ice_status": {
         "name": "Freezing All Ice Status"
       },
@@ -3133,6 +3136,9 @@
       "dry_time": {
         "name": "Dry Time"
       },
+      "electronic_clean_timeout": {
+        "name": "Strong Sterilization Remaining Time"
+      },
       "end_time": {
         "name": "Heating End Time"
       },
@@ -3954,6 +3960,9 @@
       },
       "leak_water_protection": {
         "name": "Leak Water Protection"
+      },
+      "left_flexzone_power": {
+        "name": "Flex Zone Power"
       },
       "light": {
         "name": "Light"

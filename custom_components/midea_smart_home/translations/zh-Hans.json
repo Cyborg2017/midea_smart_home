@@ -255,6 +255,9 @@
       "freezer_door_state": {
         "name": "冷冻门状态"
       },
+      "freezer_icemaker_water_shortage": {
+        "name": "制冰水箱缺水"
+      },
       "freezing_all_ice_status": {
         "name": "储冰盒满冰状态"
       },
@@ -3133,6 +3136,9 @@
       "dry_time": {
         "name": "烘干时间"
       },
+      "electronic_clean_timeout": {
+        "name": "强效除菌剩余时间"
+      },
       "end_time": {
         "name": "加热结束时间"
       },
@@ -3954,6 +3960,9 @@
       },
       "leak_water_protection": {
         "name": "漏水保护"
+      },
+      "left_flexzone_power": {
+        "name": "速冷冰鲜室电源"
       },
       "light": {
         "name": "灯光"
