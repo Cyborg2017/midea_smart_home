@@ -2,6 +2,7 @@
     "entity": {
         "binary_sensor": {
             "air_status": { "default": "mdi:air-conditioner" },
+            "appointment": { "default": "mdi:clock-check-outline" },
             "b3_upstair_door": { "default": "mdi:door-open" },
             "bathing_work": { "default": "mdi:water-boiler" },
             "bright_lack": { "default": "mdi:creation" },
@@ -40,6 +41,7 @@
             "ice_gall_status": { "default": "mdi:snowflake" },
             "ice_status": { "default": "mdi:ice-pop" },
             "is_error": { "default": "mdi:alert-circle" },
+            "keep_fresh_status": { "default": "mdi:weather-windy" },
             "lack_water": { "default": "mdi:water-off" },
             "leak_water": { "default": "mdi:water-alert" },
             "low_battery": { "default": "mdi:battery-alert" },
@@ -52,6 +54,7 @@
             "out_ice": { "default": "mdi:ice-pop" },
             "out_water": { "default": "mdi:water" },
             "pure_water_status": { "default": "mdi:water-off" },
+            "remote_control_flag": { "default": "mdi:remote" },
             "rsj_stand_by": { "default": "mdi:power-sleep" },
             "rtc_error": { "default": "mdi:clock-alert" },
             "salt_level_sensor_error": { "default": "mdi:shaker-alert" },
@@ -557,6 +560,7 @@
         },
         "switch": {
             "ac_dry": { "default": "mdi:water-off" },
+            "add_rinse": { "default": "mdi:water-plus" },
             "aidry": { "default": "mdi:tshirt-crew" },
             "air_remove_odor": { "default": "mdi:air-purifier" },
             "airdry_on_off": { "default": "mdi:wind-turbine" },
@@ -620,6 +624,7 @@
             "freezing_power": { "default": "mdi:fridge-bottom" },
             "frequency_hot": { "default": "mdi:fire" },
             "fresh_air_remove_odor": { "default": "mdi:air-purifier" },
+            "fresh_anion_switch": { "default": "mdi:weather-windy" },
             "furnace_light": { "default": "mdi:lightbulb-on" },
             "germicidal": { "default": "mdi:fire-circle" },
             "gesture": { "default": "mdi:hand-wave" },
@@ -674,6 +679,7 @@
             "self_clean": { "default": "mdi:washing-machine" },
             "set_germicidal_countdown": { "default": "mdi:calendar-alert" },
             "silence_set_state": { "default": "mdi:volume-off" },
+            "silent": { "default": "mdi:volume-off" },
             "silent_mode": { "default": "mdi:volume-off" },
             "silent_switch": { "default": "mdi:volume-mute" },
             "sleep_state1": { "default": "mdi:bed" },

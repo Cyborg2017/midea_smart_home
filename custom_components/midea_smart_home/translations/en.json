@@ -171,6 +171,9 @@
       "air_status": {
         "name": "Antibacterial Storage Status"
       },
+      "appointment": {
+        "name": "Appointment Status"
+      },
       "b3_upstair_door": {
         "name": "Upstair Door"
       },
@@ -282,6 +285,9 @@
       "is_error": {
         "name": "Fault"
       },
+      "keep_fresh_status": {
+        "name": "Keep Fresh Status"
+      },
       "lack_water": {
         "name": "Water Shortage Status"
       },
@@ -317,6 +323,9 @@
       },
       "pure_water_status": {
         "name": "Pure Water Bucket Status"
+      },
+      "remote_control_flag": {
+        "name": "Remote Control Ready"
       },
       "rsj_stand_by": {
         "name": "Softener Standby"
@@ -3718,6 +3727,9 @@
       "ac_dry": {
         "name": "Indoor Unit Anti-mold (Drying)"
       },
+      "add_rinse": {
+        "name": "Extra Rinse"
+      },
       "aidry": {
         "name": "AI Dry"
       },
@@ -3907,6 +3919,9 @@
       "fresh_air_remove_odor": {
         "name": "Fresh Air Remove Odor"
       },
+      "fresh_anion_switch": {
+        "name": "Nano Fresh Anion"
+      },
       "furnace_light": {
         "name": "Furnace Light"
       },
@@ -4068,6 +4083,9 @@
       },
       "silence_set_state": {
         "name": "Silence"
+      },
+      "silent": {
+        "name": "Silent"
       },
       "silent_mode": {
         "name": "Silent Mode"

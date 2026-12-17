@@ -2650,5 +2650,218 @@ DEVICE_MAPPING = {
                 }
             }
         }
+    },
+    "38129125": {
+        "rationale": ["off", "on"],
+        "calculate": {
+            "get": [
+                {
+                    "lvalue": "[power_consumption_once]",
+                    "rvalue": "float([power_consumption] / 1000.0)"
+                },
+                {
+                    "lvalue": "[water_consumption_once]",
+                    "rvalue": "float([water_consumption] / 10.0)"
+                }
+            ]
+        },
+        "entities": {
+            Platform.LOCK: {
+                "lock": {
+                    "translation_key": "child_lock"
+                }
+            },
+            Platform.SWITCH: {
+                "power": {
+                    "device_class": SwitchDeviceClass.SWITCH
+                },
+                "control_status": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["pause", "start"]
+                },
+                "fresh_anion_switch": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "command": {"protocol_v": 2}
+                },
+                "add_rinse": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["0", "1"]
+                },
+                "silent": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["0", "1"]
+                },
+                "cycle_memory": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "command": {"protocol_v": 2}
+                }
+            },
+            Platform.SELECT: {
+                "program": {
+                    "options": {
+                        "fast_wash": {"program": "fast_wash"},
+                        "single_dehytration": {"program": "single_dehytration"},
+                        "rinsing_dehydration": {"program": "rinsing_dehydration"},
+                        "fast_wash_30": {"program": "fast_wash_30"},
+                        "down_jacket": {"program": "down_jacket"},
+                        "wool": {"program": "wool"},
+                        "remove_mite_wash": {"program": "remove_mite_wash"},
+                        "jacket": {"program": "jacket"},
+                        "bucket_self_clean": {"program": "tube_clean_all"},
+                        "mixed_wash": {"program": "mixed_wash"},
+                        "eco": {"program": "eco"},
+                        "intelligent": {"program": "intelligent"},
+                        "cotton": {"program": "cotton"},
+                        "steep": {"program": "steep"},
+                        "big": {"program": "big"},
+                        "baby_clothes": {"program": "baby_clothes"},
+                        "shirt": {"program": "shirt"},
+                        "sterilize_wash": {"program": "sterilize_wash"},
+                        "cold_wash": {"program": "cold_wash"}
+                    }
+                },
+                "dehydration_speed": {
+                    "options": {
+                        "no_spin": {"dehydration_speed": "0"},
+                        "400rpm": {"dehydration_speed": "400"},
+                        "600rpm": {"dehydration_speed": "600"},
+                        "800rpm": {"dehydration_speed": "800"},
+                        "1000rpm": {"dehydration_speed": "1000"},
+                        "1200rpm": {"dehydration_speed": "1200"},
+                        "1400rpm": {"dehydration_speed": "1400"}
+                    }
+                },
+                "soak_count": {
+                    "options": {
+                        "1_time": {"soak_count": "1"},
+                        "2_times": {"soak_count": "2"},
+                        "3_times": {"soak_count": "3"},
+                        "4_times": {"soak_count": "4"}
+                    }
+                },
+                "water_level": {
+                    "options": {
+                        "auto": {"water_level": "auto"},
+                        "l1": {"water_level": "low"},
+                        "l2": {"water_level": "mid"},
+                        "l3": {"water_level": "high"},
+                        "l4": {"water_level": "4"}
+                    }
+                },
+                "detergent": {
+                    "options": {
+                        "smart": {"detergent": "4"},
+                        "off": {"detergent": "0"},
+                        "l1": {"detergent": "1"},
+                        "l2": {"detergent": "2"},
+                        "l3": {"detergent": "3"},
+                        "l4": {"detergent": "5"}
+                    }
+                },
+                "dehydration_time": {
+                    "options": {
+                        "8_mins": {"dehydration_time": 0},
+                        "9_mins": {"dehydration_time": 1},
+                        "10_mins": {"dehydration_time": 2},
+                        "11_mins": {"dehydration_time": 3},
+                        "12_mins": {"dehydration_time": 4}
+                    }
+                },
+                "wash_time": {
+                    "options": {
+                        "l1": {"wash_time": 0},
+                        "l2": {"wash_time": 1},
+                        "l3": {"wash_time": 2},
+                        "l4": {"wash_time": 3},
+                        "l5": {"wash_time": 4}
+                    }
+                },
+                "temperature": {
+                    "options": {
+                        "cold_water": {"temperature": "0"},
+                        "20c": {"temperature": "20"},
+                        "30c": {"temperature": "30"},
+                        "40c": {"temperature": "40"},
+                        "60c": {"temperature": "60"},
+                        "95c": {"temperature": "95"}
+                    }
+                },
+                "fresh_air_time": {
+                    "options": {
+                        "2_hours": {"fresh_air_time": 2},
+                        "4_hours": {"fresh_air_time": 4},
+                        "6_hours": {"fresh_air_time": 6},
+                        "8_hours": {"fresh_air_time": 8}
+                    },
+                    "command": {"protocol_v": 2}
+                }
+            },
+            Platform.BINARY_SENSOR: {
+                "door_opened": {
+                    "device_class": BinarySensorDeviceClass.OPENING
+                },
+                "detergent_lack": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM
+                },
+                "bucket_water_overheating": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM
+                },
+                "down_light": {
+                    "device_class": BinarySensorDeviceClass.OPENING
+                },
+                "appointment": {
+                    "rationale": ["off", "on"]
+                },
+                "remote_control_flag": {
+                    "rationale": ["0", "1"]
+                },
+                "keep_fresh_status": {
+                    "rationale": ["off", "on"]
+                }
+            },
+            Platform.SENSOR: {
+                "running_status": {
+                    "device_class": SensorDeviceClass.ENUM
+                },
+                "appointment_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "remain_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "progress": {
+                    "device_class": SensorDeviceClass.ENUM
+                },
+                "error_code": {
+                    "device_class": SensorDeviceClass.ENUM
+                },
+                "wash_time_value": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "dehydration_time_value": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "water_consumption_once": {
+                    "device_class": SensorDeviceClass.VOLUME,
+                    "unit_of_measurement": UnitOfVolume.LITERS,
+                    "state_class": SensorStateClass.TOTAL,
+                    "suggested_display_precision": 1
+                },
+                "power_consumption_once": {
+                    "device_class": SensorDeviceClass.ENERGY,
+                    "unit_of_measurement": "kWh",
+                    "state_class": SensorStateClass.TOTAL_INCREASING,
+                    "suggested_display_precision": 3
+                }
+            }
+        }
     }
 }

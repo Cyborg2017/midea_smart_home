@@ -171,6 +171,9 @@
       "air_status": {
         "name": "抑菌存储状态"
       },
+      "appointment": {
+        "name": "预约状态"
+      },
       "b3_upstair_door": {
         "name": "消毒柜门状态"
       },
@@ -282,6 +285,9 @@
       "is_error": {
         "name": "故障"
       },
+      "keep_fresh_status": {
+        "name": "新风保管"
+      },
       "lack_water": {
         "name": "缺水状态"
       },
@@ -317,6 +323,9 @@
       },
       "pure_water_status": {
         "name": "纯水箱水位状态"
+      },
+      "remote_control_flag": {
+        "name": "远程控制就绪"
       },
       "rsj_stand_by": {
         "name": "软水机待机"
@@ -3718,6 +3727,9 @@
       "ac_dry": {
         "name": "内机防霉（干燥）"
       },
+      "add_rinse": {
+        "name": "+漂洗"
+      },
       "aidry": {
         "name": "智感干洗"
       },
@@ -3907,6 +3919,9 @@
       "fresh_air_remove_odor": {
         "name": "新风除菌"
       },
+      "fresh_anion_switch": {
+        "name": "纳米粒子鲜衣"
+      },
       "furnace_light": {
         "name": "炉灯"
       },
@@ -4067,6 +4082,9 @@
         "name": "高温杀菌提醒"
       },
       "silence_set_state": {
+        "name": "静音"
+      },
+      "silent": {
         "name": "静音"
       },
       "silent_mode": {
