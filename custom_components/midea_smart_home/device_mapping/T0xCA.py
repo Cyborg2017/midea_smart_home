@@ -158,10 +158,6 @@ DEVICE_MAPPING = {
                 "freezing_ice_machine_power": {
                     "device_class": BinarySensorDeviceClass.RUNNING,
                     "translation_key": "ice_status"
-                },
-                "freezer_icemaker_water_shortage": {
-                    "device_class": BinarySensorDeviceClass.PROBLEM,
-                    "rationale": ["normal", "shortage"],
                 }
             },
             Platform.SENSOR: {
@@ -357,10 +353,6 @@ DEVICE_MAPPING = {
                 "freezing_ice_machine_power": {
                     "device_class": BinarySensorDeviceClass.RUNNING,
                     "translation_key": "ice_status"
-                },
-                "freezer_icemaker_water_shortage": {
-                    "device_class": BinarySensorDeviceClass.PROBLEM,
-                    "rationale": ["normal", "shortage"],
                 }
             },
             Platform.SENSOR: {
@@ -572,10 +564,6 @@ DEVICE_MAPPING = {
                 "freezing_ice_machine_power": {
                     "device_class": BinarySensorDeviceClass.RUNNING,
                     "translation_key": "ice_status"
-                },
-                "freezer_icemaker_water_shortage": {
-                    "device_class": BinarySensorDeviceClass.PROBLEM,
-                    "rationale": ["normal", "shortage"],
                 }
             },
             Platform.SENSOR: {
@@ -1040,10 +1028,6 @@ DEVICE_MAPPING = {
                 "freezer_icemaker_water_shortage": {
                     "device_class": BinarySensorDeviceClass.PROBLEM,
                     "rationale": ["normal", "shortage"]
-                },
-                "is_error": {
-                    "device_class": BinarySensorDeviceClass.PROBLEM,
-                    "rationale": ["no", "yes"]
                 }
             },
             Platform.SENSOR: {
