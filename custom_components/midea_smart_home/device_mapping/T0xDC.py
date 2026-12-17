@@ -326,5 +326,128 @@ DEVICE_MAPPING = {
                 }
             }
         }
+    },
+    "38207441": {
+        "rationale": ["off", "on"],
+        "entities": {
+            Platform.LOCK: {
+                "baby_lock": {
+                    "rationale": [0, 1],
+                    "translation_key": "child_lock"
+                }
+            },
+            Platform.SWITCH: {
+                "power": {
+                    "device_class": SwitchDeviceClass.SWITCH
+                },
+                "control_status": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["pause", "start"]
+                },
+                "fresh_anion_switch": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                },
+                "sterilize": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                },
+                "prevent_wrinkle_switch": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                },
+                "eco_dry_switch": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                },
+                "dry_night": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1],
+                    "translation_key": "nightly"
+                },
+                "remind_sound": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                },
+                "cycle_memory": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                },
+                "light": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                }
+            },
+            Platform.SELECT: {
+                "program": {
+                    "options": {
+                        "mixed_wash": {"program": "mixed_wash"},
+                        "small_piece_dry": {"program": "small_piece_dry"},
+                        "big": {"program": "big_dry"},
+                        "quick_dry_20": {"program": "quick_dry_20"},
+                        "fixed_time_dry": {"program": "fixed_time_dry"},
+                        "down_jacket": {"program": "down_jacket"},
+                        "cotton": {"program": "cotton"},
+                        "baby_clothes": {"program": "baby_clothes"},
+                        "shirt": {"program": "shirt"},
+                        "towel": {"program": "towel"},
+                        "underwear": {"program": "underwear"},
+                        "sport_clothes": {"program": "sport_clothes"},
+                        "jean": {"program": "jean"},
+                        "wool": {"program": "wool"},
+                        "warm_clothes": {"program": "warm_clothes"},
+                        "air_wash": {"program": "air_wash"},
+                        "sterilize": {"program": "sterilize"},
+                        "fresh_air": {"program": "fresh_remove_smell"}
+                    }
+                },
+                "intensity": {
+                    "options": {
+                        "iron_now": {"intensity": "1"},
+                        "wear_now": {"intensity": "2"},
+                        "store": {"intensity": "3"}
+                    }
+                },
+                "fresh_air_time": {
+                    "options": {
+                        "2_hours": {"fresh_air_time": 2},
+                        "4_hours": {"fresh_air_time": 4},
+                        "6_hours": {"fresh_air_time": 6},
+                        "8_hours": {"fresh_air_time": 8}
+                    }
+                }
+            },
+            Platform.BINARY_SENSOR: {
+                "appointment": {
+                    "rationale": [0, 1]
+                }
+            },
+            Platform.SENSOR: {
+                "running_status": {
+                    "device_class": SensorDeviceClass.ENUM
+                },
+                "appointment_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "remain_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "progress": {
+                    "device_class": SensorDeviceClass.ENUM
+                },
+                "error_code": {
+                    "device_class": SensorDeviceClass.ENUM
+                },
+                "dry_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                }
+            }
+        }
     }
 }
