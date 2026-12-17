@@ -624,7 +624,6 @@
             "freezing_power": { "default": "mdi:fridge-bottom" },
             "frequency_hot": { "default": "mdi:fire" },
             "fresh_air_remove_odor": { "default": "mdi:air-purifier" },
-            "fresh_anion_care": { "default": "mdi:weather-windy" },
             "fresh_anion_switch": { "default": "mdi:weather-windy" },
             "furnace_light": { "default": "mdi:lightbulb-on" },
             "germicidal": { "default": "mdi:fire-circle" },
