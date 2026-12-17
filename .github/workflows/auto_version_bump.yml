@@ -124,9 +124,12 @@ jobs:
       - name: Generate changelog
         if: steps.check_commits.outputs.has_new_commits == 'true'
         id: changelog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           import subprocess
           import re
+          import os
           from datetime import datetime
           
           tags_result = subprocess.run(
@@ -140,7 +143,7 @@ jobs:
           prev_version = tags[0] if tags else None
           
           result = subprocess.run(
-              ['git', 'log', '--format=%s%n%an',
+              ['git', 'log', '--format=%H%n%s%n%an%n%ae',
                f'{prev_version}..HEAD' if prev_version else '-100'],
               capture_output=True,
               text=True
@@ -148,9 +151,26 @@ jobs:
 
           lines = result.stdout.strip().split('\n')
           commits = []
-          for i in range(0, len(lines), 2):
-              if i + 1 < len(lines):
-                  commits.append((lines[i], lines[i+1]))
+          for i in range(0, len(lines), 4):
+              if i + 3 < len(lines):
+                  commits.append((lines[i], lines[i+1], lines[i+2], lines[i+3]))
+
+          def format_author(sha, name, email):
+              # GitHub logins only appear in noreply emails: "123+login@..." or "login@..."
+              match = re.match(r'^(?:\d+\+)?([^@]+)@users\.noreply\.github\.com$', email.strip())
+              if match:
+                  return f"@{match.group(1)}"
+              repo = os.environ.get('GITHUB_REPOSITORY')
+              if repo:
+                  api = subprocess.run(
+                      ['gh', 'api', f'repos/{repo}/commits/{sha}', '--jq', '.author.login // ""'],
+                      capture_output=True,
+                      text=True
+                  )
+                  login = api.stdout.strip()
+                  if login:
+                      return f"@{login}"
+              return name.strip()
 
           categorized = {
               'feat': [],
@@ -163,24 +183,25 @@ jobs:
               'other': []
           }
 
-          for commit_msg, author in commits:
+          for sha, commit_msg, author_name, author_email in commits:
               if not commit_msg.strip():
                   continue
               if commit_msg.startswith('chore: bump version'):
                   continue
 
+              author = format_author(sha, author_name, author_email)
               match = re.match(r'^(\w+)(?:\([^)]+\))?:\s*(.*)', commit_msg)
               if match:
                   category = match.group(1)
                   message = match.group(2)
                   # Format: "prefix: message @author"
-                  formatted_message = f"{commit_msg} @{author}"
+                  formatted_message = f"{commit_msg} {author}"
                   if category in categorized:
                       categorized[category].append(formatted_message)
                   else:
                       categorized['other'].append(formatted_message)
               else:
-                  categorized['other'].append(f"{commit_msg} @{author}")
+                  categorized['other'].append(f"{commit_msg} {author}")
           
           changelog = f"🎉 v${{steps.bump.outputs.new_version}}\n\n"
           
