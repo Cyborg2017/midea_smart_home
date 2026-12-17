@@ -3136,6 +3136,9 @@
       "dry_time": {
         "name": "Dry Time"
       },
+      "electronic_clean_timeout": {
+        "name": "Strong Sterilization Remaining Time"
+      },
       "end_time": {
         "name": "Heating End Time"
       },
@@ -3957,6 +3960,9 @@
       },
       "leak_water_protection": {
         "name": "Leak Water Protection"
+      },
+      "left_flexzone_power": {
+        "name": "Flex Zone Power"
       },
       "light": {
         "name": "Light"
