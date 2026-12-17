@@ -285,9 +285,6 @@
       "is_error": {
         "name": "Fault"
       },
-      "keep_fresh_status": {
-        "name": "Keep Fresh Status"
-      },
       "lack_water": {
         "name": "Water Shortage Status"
       },
@@ -323,9 +320,6 @@
       },
       "pure_water_status": {
         "name": "Pure Water Bucket Status"
-      },
-      "remote_control_flag": {
-        "name": "Remote Control Ready"
       },
       "rsj_stand_by": {
         "name": "Softener Standby"

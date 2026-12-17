@@ -2811,12 +2811,6 @@ DEVICE_MAPPING = {
                 },
                 "appointment": {
                     "rationale": ["off", "on"]
-                },
-                "remote_control_flag": {
-                    "rationale": ["0", "1"]
-                },
-                "keep_fresh_status": {
-                    "rationale": ["off", "on"]
                 }
             },
             Platform.SENSOR: {

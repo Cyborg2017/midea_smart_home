@@ -285,9 +285,6 @@
       "is_error": {
         "name": "故障"
       },
-      "keep_fresh_status": {
-        "name": "新风保管"
-      },
       "lack_water": {
         "name": "缺水状态"
       },
@@ -323,9 +320,6 @@
       },
       "pure_water_status": {
         "name": "纯水箱水位状态"
-      },
-      "remote_control_flag": {
-        "name": "远程控制就绪"
       },
       "rsj_stand_by": {
         "name": "软水机待机"
