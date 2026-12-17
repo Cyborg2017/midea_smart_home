@@ -69,6 +69,7 @@ jobs:
         id: prerelease_info
         env:
           COMMIT_COUNT: ${{ steps.check_commits.outputs.commit_count }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           import json
           import os
@@ -135,16 +136,33 @@ jobs:
           
           log_range = f"{latest_tag}..HEAD" if latest_tag else "-50"
           result = subprocess.run(
-              ['git', 'log', '--format=%s%n%an', log_range],
+              ['git', 'log', '--format=%H%n%s%n%an%n%ae', log_range],
               capture_output=True,
               text=True
           )
 
           lines = result.stdout.strip().split('\n')
           commits = []
-          for i in range(0, len(lines), 2):
-              if i + 1 < len(lines):
-                  commits.append((lines[i], lines[i+1]))
+          for i in range(0, len(lines), 4):
+              if i + 3 < len(lines):
+                  commits.append((lines[i], lines[i+1], lines[i+2], lines[i+3]))
+
+          def format_author(sha, name, email):
+              # GitHub logins only appear in noreply emails: "123+login@..." or "login@..."
+              match = re.match(r'^(?:\d+\+)?([^@]+)@users\.noreply\.github\.com$', email.strip())
+              if match:
+                  return f"@{match.group(1)}"
+              repo = os.environ.get('GITHUB_REPOSITORY')
+              if repo:
+                  api = subprocess.run(
+                      ['gh', 'api', f'repos/{repo}/commits/{sha}', '--jq', '.author.login // ""'],
+                      capture_output=True,
+                      text=True
+                  )
+                  login = api.stdout.strip()
+                  if login:
+                      return f"@{login}"
+              return name.strip()
 
           categorized = {
               'feat': [],
@@ -157,22 +175,23 @@ jobs:
               'other': []
           }
 
-          for commit_msg, author in commits:
+          for sha, commit_msg, author_name, author_email in commits:
               if not commit_msg.strip():
                   continue
 
+              author = format_author(sha, author_name, author_email)
               match = re.match(r'^(\w+)(?:\([^)]+\))?:\s*(.*)', commit_msg)
               if match:
                   category = match.group(1)
                   message = match.group(2)
                   # Format: "prefix: message @author"
-                  formatted_message = f"{commit_msg} @{author}"
+                  formatted_message = f"{commit_msg} {author}"
                   if category in categorized:
                       categorized[category].append(formatted_message)
                   else:
                       categorized['other'].append(formatted_message)
               else:
-                  categorized['other'].append(f"{commit_msg} @{author}")
+                  categorized['other'].append(f"{commit_msg} {author}")
           
           changelog = f""
           changelog += f"**Base Version**: {current_version}\n"
