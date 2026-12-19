@@ -241,6 +241,16 @@ jobs:
           git tag v${{ steps.prerelease_info.outputs.prerelease_version }}
           git push origin v${{ steps.prerelease_info.outputs.prerelease_version }}
 
+      - name: Install translation dependency
+        if: steps.check_commits.outputs.has_new_commits == 'true'
+        continue-on-error: true
+        run: pip install --quiet requests
+
+      - name: Translate changelog to Chinese
+        if: steps.check_commits.outputs.has_new_commits == 'true'
+        continue-on-error: true
+        run: python scripts/translate_changelog.py PRERELEASE_CHANGELOG.md
+
       - name: Read changelog file
         if: steps.check_commits.outputs.has_new_commits == 'true'
         id: read_changelog
