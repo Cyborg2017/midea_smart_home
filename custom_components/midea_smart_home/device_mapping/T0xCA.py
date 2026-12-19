@@ -526,6 +526,9 @@ DEVICE_MAPPING = {
                 },
                 "open_door_tips_switch": {
                     "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "telstar_saving_mode": {
+                    "device_class": SwitchDeviceClass.SWITCH,
                 }
             },
             Platform.SELECT: {
