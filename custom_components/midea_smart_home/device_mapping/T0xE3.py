@@ -243,7 +243,7 @@ DEVICE_MAPPING = {
             }
         }
     },
-    "511018ZV": {
+    ("511018ZV", "511CX916"): {
         "rationale": ["off", "on"],
         "calculate": {
             "get": [
