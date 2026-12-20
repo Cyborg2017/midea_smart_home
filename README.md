@@ -156,7 +156,7 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🍳 厨卫电器</b>（18）</summary>
+<summary><b>🍳 厨卫电器</b>（19）</summary>
 
 | 代码 | 设备类型 |
 | --- | --- |
@@ -168,6 +168,7 @@ flowchart LR
 | `0xB3` | 消毒柜 |
 | `0xB6` | 油烟机 |
 | `0xBF` | 微蒸烤一体机 |
+| `0xC2` | 智能马桶 |
 | `0xCA` | 多开门冰箱 |
 | `0xCD` | 空气能热水器 |
 | `0xE1` | 洗碗机 |
@@ -238,14 +239,13 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🏠 其他设备</b>（4）</summary>
+<summary><b>🏠 其他设备</b>（3）</summary>
 
 | 代码 | 设备类型 |
 | --- | --- |
 | `0x14` | 电动窗帘 |
 | `0x17` | 晾衣架 |
 | `0x58` | 智能鱼缸（仅云端接入） |
-| `0xC2` | 智能马桶 |
 
 </details>
 
