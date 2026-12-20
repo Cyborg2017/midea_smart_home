@@ -324,6 +324,9 @@
       "pure_water_status": {
         "name": "Pure Water Bucket Status"
       },
+      "remote_control": {
+        "name": "Remote Control"
+      },
       "rsj_stand_by": {
         "name": "Softener Standby"
       },
@@ -383,8 +386,14 @@
       "manual_feed": {
         "name": "Manual Feed"
       },
+      "pause": {
+        "name": "Pause"
+      },
       "right_stove_off": {
         "name": "Turn Off Right Stove"
+      },
+      "start": {
+        "name": "Start"
       },
       "stop": {
         "name": "Stop"
@@ -842,6 +851,9 @@
       },
       "dc_baby_lock_t": {
         "name": "Top Drum Child Lock"
+      },
+      "lock": {
+        "name": "Child Lock"
       }
     },
     "number": {
@@ -3376,6 +3388,9 @@
       "max_life_ro": {
         "name": "RO Filter Remaining Life"
       },
+      "mcu_version": {
+        "name": "MCU Version"
+      },
       "midea_brand": {
         "state": {
           "bugu": "Bugu",
@@ -3993,6 +4008,9 @@
       "frequency_hot": {
         "name": "Inverter Heating"
       },
+      "fresh_air": {
+        "name": "Fresh Air"
+      },
       "fresh_air_remove_odor": {
         "name": "Fresh Air Remove Odor"
       },
@@ -4092,6 +4110,9 @@
       "mute": {
         "name": "Mute"
       },
+      "night_wash": {
+        "name": "Night Mode"
+      },
       "nightly": {
         "name": "Night Mode"
       },
@@ -4130,6 +4151,9 @@
       },
       "prevent_wrinkle_switch": {
         "name": "Anti-Wrinkle Function"
+      },
+      "prewash": {
+        "name": "Prewash"
       },
       "protect": {
         "name": "Power Cut Protection"
