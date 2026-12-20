@@ -1,5 +1,3 @@
-from copy import deepcopy
-
 from custom_components.midea_smart_home.device_mapping._common import *
 
 DEVICE_MAPPING = {
@@ -2859,77 +2857,352 @@ DEVICE_MAPPING = {
                 }
             }
         }
+    },
+    "38138392": {
+        "rationale": ["off", "on"],
+        "calculate": {
+            "get": [
+                {
+                    "lvalue": "[power_consumption_once]",
+                    "rvalue": "float([power_consumption] / 1000.0)"
+                },
+                {
+                    "lvalue": "[water_consumption_once]",
+                    "rvalue": "float([water_consumption] / 10.0)"
+                },
+            ],
+        },
+        "entities": {
+            Platform.LOCK: {
+                "lock": {
+                    "translation_key": "child_lock"
+                }
+            },
+            Platform.SWITCH: {
+                "power": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "control_status": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["pause", "start"],
+                },
+                "nightly": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "steam_wash": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                },
+                "ultraviolet_lamp": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["0", "1"]
+                },
+                "microbubble": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": [0, 1]
+                },
+                "wind_dispel": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "rationale": ["0", "1"]
+                },
+                "cycle_memory": {
+                    "device_class": SwitchDeviceClass.SWITCH,
+                    "command": {"protocol_v": 2}
+                }
+            },
+            Platform.SELECT: {
+                "mode": {
+                    "options": {
+                        "normal": {"mode": "normal"},
+                        "factory_test": {"mode": "factory_test"},
+                        "service": {"mode": "service"},
+                        "normal_continus": {"mode": "normal_continus"}
+                    }
+                },
+                "program": {
+                    "options": {
+                        "wash_cotton": {"program": "cotton"},
+                        "wash_eco": {"program": "eco"},
+                        "wash_quick": {"program": "fast_wash"},
+                        "wash_mixed": {"program": "mixed_wash"},
+                        "wash_tub_clean": {"program": "ssp"},
+                        "wash_sportswear": {"program": "sport_clothes"},
+                        "wash_spin_only": {"program": "single_dehytration"},
+                        "wash_rinse_spin": {"program": "rinsing_dehydration"},
+                        "wash_down_jacket": {"program": "down_jacket"},
+                        "wash_kids": {"program": "kids"},
+                        "wash_essence_30": {"program": "fast_wash_30"},
+                        "wash_soak": {"program": "steep"},
+                        "wash_cold_wash": {"program": "cold_wash"},
+                        "wash_mite_removal": {"program": "remove_mite_wash"},
+                        "wash_towel": {"program": "bath_towel"},
+                        "wash_wool": {"program": "green_wool"},
+                        "wash_warm_care": {"program": "steam_sterilize_wash"},
+                        "wash_stain_removal": {"program": "clean_stains"},
+                        "wash_deep_tub_clean": {"program": 163},
+                        "wash_big": {"program": 223},
+                        "wash_lint_removal": {"program": 240},
+                        "wash_dry_mixed": {"program": 70},
+                        "wash_dry_stain_removal": {"program": 72},
+                        "wash_dry_wool": {"program": 73},
+                        "wash_dry_down_jacket": {"program": 75},
+                        "wash_dry_cotton": {"program": 84},
+                        "wash_dry_kids": {"program": 86},
+                        "wash_dry_sportswear": {"program": 90},
+                        "wash_dry_quick": {"program": 91},
+                        "wash_dry_5kg": {"program": 92},
+                        "wash_dry_towel": {"program": 95},
+                        "wash_dry_big": {"program": 224},
+                        "wash_dry_mite_removal": {"program": 234},
+                        "wash_dry_lint_removal": {"program": 281},
+                        "wash_dry_warm_care": {"program": 284},
+                        "dry_mixed": {"program": 166},
+                        "dry_3kg": {"program": 167},
+                        "dry_wool": {"program": 168},
+                        "dry_down_jacket": {"program": 169},
+                        "dry_kids": {"program": 172},
+                        "dry_mite_removal": {"program": 174},
+                        "dry_timed": {"program": 175},
+                        "dry_cotton": {"program": 181},
+                        "dry_sportswear": {"program": 182},
+                        "dry_small_items": {"program": 188},
+                        "dry_towel": {"program": 216},
+                        "dry_quick": {"program": 219},
+                        "dry_big": {"program": 229},
+                        "dry_lint_removal": {"program": 282},
+                        "care_down_jacket": {"program": 178},
+                        "care_bedding": {"program": 187},
+                        "care_baby_clothes": {"program": 194},
+                        "care_wool": {"program": 195},
+                        "care_big": {"program": 267},
+                        "care_cotton": {"program": 268},
+                        "care_sportswear": {"program": 269},
+                        "care_air_refresh": {"program": 271},
+                        "care_mixed": {"program": 277},
+                        "care_lint_removal": {"program": 283}
+                    },
+                    "options_translation_keys": [
+                        "wash_cotton",
+                        "wash_eco",
+                        "wash_quick",
+                        "wash_mixed",
+                        "wash_tub_clean",
+                        "wash_sportswear",
+                        "wash_spin_only",
+                        "wash_rinse_spin",
+                        "wash_down_jacket",
+                        "wash_kids",
+                        "wash_essence_30",
+                        "wash_soak",
+                        "wash_cold_wash",
+                        "wash_mite_removal",
+                        "wash_towel",
+                        "wash_wool",
+                        "wash_warm_care",
+                        "wash_stain_removal",
+                        "wash_deep_tub_clean",
+                        "wash_big",
+                        "wash_lint_removal",
+                        "wash_dry_mixed",
+                        "wash_dry_stain_removal",
+                        "wash_dry_wool",
+                        "wash_dry_down_jacket",
+                        "wash_dry_cotton",
+                        "wash_dry_kids",
+                        "wash_dry_sportswear",
+                        "wash_dry_quick",
+                        "wash_dry_5kg",
+                        "wash_dry_towel",
+                        "wash_dry_big",
+                        "wash_dry_mite_removal",
+                        "wash_dry_lint_removal",
+                        "wash_dry_warm_care",
+                        "dry_mixed",
+                        "dry_3kg",
+                        "dry_wool",
+                        "dry_down_jacket",
+                        "dry_kids",
+                        "dry_mite_removal",
+                        "dry_timed",
+                        "dry_cotton",
+                        "dry_sportswear",
+                        "dry_small_items",
+                        "dry_towel",
+                        "dry_quick",
+                        "dry_big",
+                        "dry_lint_removal",
+                        "care_down_jacket",
+                        "care_bedding",
+                        "care_baby_clothes",
+                        "care_wool",
+                        "care_big",
+                        "care_cotton",
+                        "care_sportswear",
+                        "care_air_refresh",
+                        "care_mixed",
+                        "care_lint_removal"
+                    ]
+                },
+                "dehydration_speed": {
+                    "options": {
+                        "no_spin": {"dehydration_speed": "0"},
+                        "400rpm": {"dehydration_speed": "400"},
+                        "600rpm": {"dehydration_speed": "600"},
+                        "800rpm": {"dehydration_speed": "800"},
+                        "1000rpm": {"dehydration_speed": "1000"},
+                        "1200rpm": {"dehydration_speed": "1200"},
+                        "1400rpm": {"dehydration_speed": "1400"}
+                    }
+                },
+                "soak_count": {
+                    "options": {
+                        "1_time": {"soak_count": "1"},
+                        "2_times": {"soak_count": "2"},
+                        "3_times": {"soak_count": "3"},
+                        "4_times": {"soak_count": "4"}
+                    }
+                },
+                "water_level": {
+                    "options": {
+                        "auto": {"water_level": "auto"},
+                        "l1": {"water_level": "low"},
+                        "l2": {"water_level": "mid"},
+                        "l3": {"water_level": "high"},
+                        "l4": {"water_level": "4"}
+                    }
+                },
+                "detergent": {
+                    "options": {
+                        "smart": {"detergent": "4"},
+                        "off": {"detergent": "0"},
+                        "l1": {"detergent": "1"},
+                        "l2": {"detergent": "2"},
+                        "l3": {"detergent": "3"},
+                        "l4": {"detergent": "5"}
+                    }
+                },
+                "softener": {
+                    "options": {
+                        "off": {"softener": "0"},
+                        "auto": {"softener": "1"},
+                        "l1": {"softener": "2"},
+                        "l2": {"softener": "3"},
+                        "l3": {"softener": "4"},
+                        "l4": {"softener": "5"}
+                    }
+                },
+                "dehydration_time": {
+                    "options": {
+                        "8_mins": {"dehydration_time": 0},
+                        "9_mins": {"dehydration_time": 1},
+                        "10_mins": {"dehydration_time": 2},
+                        "11_mins": {"dehydration_time": 3},
+                        "12_mins": {"dehydration_time": 4}
+                    }
+                },
+                "wash_time": {
+                    "options": {
+                        "l1": {"wash_time": 0},
+                        "l2": {"wash_time": 1},
+                        "l3": {"wash_time": 2},
+                        "l4": {"wash_time": 3},
+                        "l5": {"wash_time": 4}
+                    }
+                },
+                "temperature": {
+                    "options": {
+                        "cold_water": {"temperature": "0"},
+                        "20c": {"temperature": "20"},
+                        "30c": {"temperature": "30"},
+                        "40c": {"temperature": "40"},
+                        "60c": {"temperature": "60"},
+                        "95c": {"temperature": "95"}
+                    }
+                },
+                "stains": {
+                    "options": {
+                        "off": {"stains": "0"},
+                        "sauce": {"stains": "83"},
+                        "fruit": {"stains": "85"},
+                        "makeup": {"stains": "84"}
+                    }
+                },
+                "dryer": {
+                    "options": {
+                        "off": {"dryer": "0"},
+                        "low_temp_dry": {"dryer": "3"},
+                        "high_temp_dry": {"dryer": "1"},
+                        "30_min": {"dryer": "4"},
+                        "60_min": {"dryer": "5"},
+                        "90_min": {"dryer": "6"},
+                        "120_min": {"dryer": "7"},
+                        "180_min": {"dryer": "11"}
+                    }
+                },
+                "fresh_air_time": {
+                    "options": {
+                        "2_hours": {"fresh_air_time": 2},
+                        "4_hours": {"fresh_air_time": 4},
+                        "6_hours": {"fresh_air_time": 6},
+                        "8_hours": {"fresh_air_time": 8}
+                    },
+                    "command": {"protocol_v": 2}
+                }
+            },
+            Platform.BINARY_SENSOR: {
+                "door_opened": {
+                    "device_class": BinarySensorDeviceClass.OPENING,
+                },
+                "detergent_lack": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                },
+                "softener_lack": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                },
+                "bucket_water_overheating": {
+                    "device_class": BinarySensorDeviceClass.PROBLEM,
+                },
+                "down_light": {
+                    "device_class": BinarySensorDeviceClass.OPENING
+                }
+            },
+            Platform.SENSOR: {
+                "running_status": {
+                    "device_class": SensorDeviceClass.ENUM
+                },
+                "remain_time": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "progress": {
+                    "device_class": SensorDeviceClass.ENUM
+                },
+                "error_code": {
+                    "device_class": SensorDeviceClass.ENUM
+                },
+                "wash_time_value": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "dehydration_time_value": {
+                    "device_class": SensorDeviceClass.DURATION,
+                    "unit_of_measurement": UnitOfTime.MINUTES,
+                    "state_class": SensorStateClass.MEASUREMENT
+                },
+                "water_consumption_once": {
+                    "device_class": SensorDeviceClass.VOLUME,
+                    "unit_of_measurement": UnitOfVolume.LITERS,
+                    "state_class": SensorStateClass.TOTAL,
+                    "suggested_display_precision": 1
+                },
+                "power_consumption_once": {
+                    "device_class": SensorDeviceClass.ENERGY,
+                    "unit_of_measurement": "kWh",
+                    "state_class": SensorStateClass.TOTAL_INCREASING,
+                    "suggested_display_precision": 3
+                }
+            }
+        }
     }
 }
-
-# SN8 38138392 (MDH12F10 / subtype 13924): all 59 programs from the device
-# spec. The values are what the stock 0xDB Lua reports and accepts for this
-# subtype: its name where the Lua maps a program id, otherwise the numeric id.
-_WASHER_PROGRAMS_38138392 = (
-    ("wash_cotton", "cotton"),
-    ("wash_eco", "eco"),
-    ("wash_quick", "fast_wash"),
-    ("wash_mixed", "mixed_wash"),
-    ("wash_tub_clean", "ssp"),
-    ("wash_sportswear", "sport_clothes"),
-    ("wash_spin_only", "single_dehytration"),
-    ("wash_rinse_spin", "rinsing_dehydration"),
-    ("wash_down_jacket", "down_jacket"),
-    ("wash_kids", "kids"),
-    ("wash_essence_30", "fast_wash_30"),
-    ("wash_soak", "steep"),
-    ("wash_cold_wash", "cold_wash"),
-    ("wash_mite_removal", "remove_mite_wash"),
-    ("wash_towel", "bath_towel"),
-    ("wash_wool", "green_wool"),
-    ("wash_warm_care", "steam_sterilize_wash"),
-    ("wash_stain_removal", "clean_stains"),
-    ("wash_deep_tub_clean", 163),
-    ("wash_big", 223),
-    ("wash_lint_removal", 240),
-    ("wash_dry_mixed", 70),
-    ("wash_dry_stain_removal", 72),
-    ("wash_dry_wool", 73),
-    ("wash_dry_down_jacket", 75),
-    ("wash_dry_cotton", 84),
-    ("wash_dry_kids", 86),
-    ("wash_dry_sportswear", 90),
-    ("wash_dry_quick", 91),
-    ("wash_dry_5kg", 92),
-    ("wash_dry_towel", 95),
-    ("wash_dry_big", 224),
-    ("wash_dry_mite_removal", 234),
-    ("wash_dry_lint_removal", 281),
-    ("wash_dry_warm_care", 284),
-    ("dry_mixed", 166),
-    ("dry_3kg", 167),
-    ("dry_wool", 168),
-    ("dry_down_jacket", 169),
-    ("dry_kids", 172),
-    ("dry_mite_removal", 174),
-    ("dry_timed", 175),
-    ("dry_cotton", 181),
-    ("dry_sportswear", 182),
-    ("dry_small_items", 188),
-    ("dry_towel", 216),
-    ("dry_quick", 219),
-    ("dry_big", 229),
-    ("dry_lint_removal", 282),
-    ("care_down_jacket", 178),
-    ("care_bedding", 187),
-    ("care_baby_clothes", 194),
-    ("care_wool", 195),
-    ("care_big", 267),
-    ("care_cotton", 268),
-    ("care_sportswear", 269),
-    ("care_air_refresh", 271),
-    ("care_mixed", 277),
-    ("care_lint_removal", 283),
-)
-_WASHER_38138392 = deepcopy(DEVICE_MAPPING["default_front_load_washer"])
-_38138392_PROGRAM = _WASHER_38138392["entities"][Platform.SELECT]["program"]
-_38138392_PROGRAM["options"] = {
-    key: {"program": value} for key, value in _WASHER_PROGRAMS_38138392
-}
-_38138392_PROGRAM["options_translation_keys"] = [key for key, _ in _WASHER_PROGRAMS_38138392]
-DEVICE_MAPPING["38138392"] = _WASHER_38138392
