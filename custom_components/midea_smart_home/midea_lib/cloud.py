@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import hmac
+import ipaddress
 import json
 import logging
 import time
@@ -1140,31 +1141,42 @@ def get_midea_cloud(
         ),
     )
 
-# Hosts allowed to serve cloud-downloaded Lua scripts. A compromised cloud
-# response could otherwise hand us an attacker-controlled URL; we refuse to
-# fetch Lua from any origin outside this allowlist.
-LUA_DOWNLOAD_ALLOWED_HOSTS = (
-    "smartmidea.net",
-    "midea.com",
-    "midea.cn",
-    "midea-file.oss-cn-hangzhou.aliyuncs.com",
-    "m-apps.oss-cn-shenzhen.aliyuncs.com"
-)
+# A compromised cloud response could hand us an attacker-controlled URL. Midea
+# serves Lua from many official CDN hosts, so pinning specific hostnames would
+# break devices whose script lives on an unlisted origin. Instead we accept any
+# public http(s) origin and refuse private, loopback, link-local or reserved
+# targets, which blocks SSRF while staying compatible with every official CDN.
 # Hard cap on downloaded Lua size to prevent memory-exhaustion DoS.
 LUA_DOWNLOAD_MAX_BYTES = 1 * 1024 * 1024
 
-def _is_allowed_lua_url(url: str) -> bool:
-    """Return True only if url is http(s) and its host is in the allowlist."""
+def _is_global_ip(host: str) -> bool:
+    """Return True if host is a single global (public) IP address."""
+    try:
+        return ipaddress.ip_address(host).is_global
+    except ValueError:
+        return False
+
+async def _is_public_download_url(url: str) -> bool:
+    """Return True if url is http(s) and resolves only to public addresses."""
     try:
         parsed = urlparse(url)
-    except (ValueError, TypeError):
+    except (TypeError, ValueError):
         return False
     if parsed.scheme not in ("http", "https"):
         return False
-    host = (parsed.hostname or "").lower()
+    host = parsed.hostname
     if not host:
         return False
-    return any(host == allowed or host.endswith("." + allowed) for allowed in LUA_DOWNLOAD_ALLOWED_HOSTS)
+    try:
+        port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    except ValueError:
+        return False
+    try:
+        infos = await asyncio.get_running_loop().getaddrinfo(host, port)
+    except (OSError, UnicodeError):
+        return False
+    addresses = {info[4][0] for info in infos}
+    return bool(addresses) and all(_is_global_ip(addr) for addr in addresses)
 
 async def download_lua_file(hass, access_token: str, sn: str, device_type: int, mf_code: str, model_number: str = "0") -> tuple[bool, str]:
     """Download and process Lua file from cloud.
@@ -1222,19 +1234,20 @@ async def download_lua_file(hass, access_token: str, sn: str, device_type: int, 
                     if "url" in data_section:
                         lua_url = data_section["url"]
 
-                        # SECURITY: only fetch Lua from allowlisted Midea hosts.
-                        # A compromised cloud response could otherwise point us
-                        # at an attacker-controlled origin.
-                        if not _is_allowed_lua_url(lua_url):
+                        # SECURITY: refuse private/loopback/link-local targets so
+                        # a compromised cloud response cannot drive SSRF.
+                        if not await _is_public_download_url(lua_url):
                             _LOGGER.error(
-                                "lua download rejected: host not in allowlist (device=%s, type=0x%X, url=%s)",
+                                "lua download rejected: not a public http(s) origin (device=%s, type=0x%X, url=%s)",
                                 sn, device_type, lua_url,
                             )
                             return False, ""
 
                         # Download Lua file content with a hard size cap to
                         # prevent memory-exhaustion from an oversized response.
-                        async with session.get(lua_url, timeout=30) as lua_response:
+                        # Redirects are refused so a public URL cannot bounce
+                        # the request to an internal address.
+                        async with session.get(lua_url, timeout=30, allow_redirects=False) as lua_response:
                             if lua_response.status == 200:
                                 # StreamReader.read(n) may return a single
                                 # chunk before EOF for streamed responses,
@@ -1399,27 +1412,6 @@ async def download_lua_file(hass, access_token: str, sn: str, device_type: int, 
 
     return False, ""
 
-# Plugin packages are only served by Midea infrastructure; the url comes back
-# inside a cloud response, so anything else is refused.
-PLUGIN_DOWNLOAD_ALLOWED_HOSTS = (
-    "smartmidea.net",
-    "midea.com",
-    "midea.cn",
-)
-
-def _is_allowed_plugin_url(url: str) -> bool:
-    """Return True when the plugin download url points at Midea infrastructure."""
-    try:
-        parsed = urlparse(url)
-    except (TypeError, ValueError):
-        return False
-    if parsed.scheme not in ("http", "https"):
-        return False
-    host = (parsed.hostname or "").lower()
-    if not host:
-        return False
-    return any(host == allowed or host.endswith("." + allowed) for allowed in PLUGIN_DOWNLOAD_ALLOWED_HOSTS)
-
 def get_plugin_file_path(hass_config_dir: str, device_type: int, sn8: str = "") -> Path:
     """Get the cache path of a device plugin, mirroring the Lua naming scheme."""
     base = f"T0x{device_type:02X}"
@@ -1467,13 +1459,13 @@ async def ensure_plugin_file(
         return None
 
     url = plugin.get("url")
-    if not url or not _is_allowed_plugin_url(url):
-        _LOGGER.warning("plugin url rejected: device_id=%s url=%s", appliance_code, url)
+    if not url or not await _is_public_download_url(url):
+        _LOGGER.warning("plugin url rejected: not a public http(s) origin (device_id=%s url=%s)", appliance_code, url)
         return None
 
     try:
         session = async_get_clientsession(hass)
-        async with session.get(url, timeout=30) as response:
+        async with session.get(url, timeout=30, allow_redirects=False) as response:
             if response.status != 200:
                 _LOGGER.warning("plugin download failed: device_id=%s HTTP %s", appliance_code, response.status)
                 return None
