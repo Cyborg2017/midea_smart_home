@@ -2980,6 +2980,8 @@ DEVICE_MAPPING = {
                         "care_mixed": {"program": 277},
                         "care_lint_removal": {"program": 283}
                     },
+                    # Keys for the translated option labels. select.py
+                    # reads entity.select.program.state for each key.
                     "options_translation_keys": [
                         "wash_cotton",
                         "wash_eco",
