@@ -1114,6 +1114,7 @@ DEVICE_MAPPING = {
                 },
                 "left_flexzone_power": {
                     "device_class": SwitchDeviceClass.SWITCH,
+                    "translation_key": "flexzone_power"
                 },
                 "storage_mode": {
                     "device_class": SwitchDeviceClass.SWITCH,
@@ -1139,12 +1140,16 @@ DEVICE_MAPPING = {
             },
             Platform.SELECT: {
                 "dsp_sterilization_mode": {
+                    "translation_key": "smell_purify_mode",
+                    "options_translation_keys": ["daily_mode", "strong_mode"],
                     "options": {
                         "daily_mode": {"electronic_clean_strong": "off"},
                         "strong_mode": {"electronic_clean_strong": "on"}
                     }
                 },
                 "ice_making_function": {
+                    "translation_key": "ice_making_mode",
+                    "options_translation_keys": ["off", "rapid_ice_making", "normal_ice_making"],
                     "options": {
                         "off": {"freezing_ice_machine_power": "off", "rapid_ice_making": "off"},
                         "rapid_ice_making": {"freezing_ice_machine_power": "on", "rapid_ice_making": "on"},
@@ -1152,6 +1157,7 @@ DEVICE_MAPPING = {
                     }
                 },
                 "open_door_warning_time": {
+                    "options_translation_keys": ["30", "40", "50", "60", "70", "80", "90", "100", "110", "120", "130", "140", "150", "160", "170", "180", "190", "200", "210", "220", "230", "240", "250", "260", "270", "280", "290", "300"],
                     "options": {
                         "30": {"open_door_warning_time": "3"},
                         "40": {"open_door_warning_time": "4"},
@@ -1223,13 +1229,8 @@ DEVICE_MAPPING = {
                 },
                 "freezer_icemaker_water_shortage": {
                     "device_class": BinarySensorDeviceClass.PROBLEM,
-                    "rationale": ["normal", "shortage"]
-                },
-                "bar_door_state": {
-                    "device_class": BinarySensorDeviceClass.DOOR
-                },
-                "bar_door_open_overtime": {
-                    "device_class": BinarySensorDeviceClass.PROBLEM
+                    "rationale": ["normal", "shortage"],
+                    "translation_key": "ice_water_reservoir_shortage"
                 },
                 "flexzone_door_state": {
                     "device_class": BinarySensorDeviceClass.DOOR
@@ -1265,12 +1266,13 @@ DEVICE_MAPPING = {
                     "device_class": SensorDeviceClass.TEMPERATURE,
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
                     "state_class": SensorStateClass.MEASUREMENT,
-                    "translation_key": "flexzone_temperature"
+                    "translation_key": "flexzone_setting_temperature"
                 },
                 "electronic_clean_timeout": {
                     "device_class": SensorDeviceClass.DURATION,
                     "unit_of_measurement": UnitOfTime.MINUTES,
-                    "state_class": SensorStateClass.MEASUREMENT
+                    "state_class": SensorStateClass.MEASUREMENT,
+                    "translation_key": "smell_purify_remaining_time"
                 },
                 "right_flexzone_temperature": {
                     "device_class": SensorDeviceClass.TEMPERATURE,

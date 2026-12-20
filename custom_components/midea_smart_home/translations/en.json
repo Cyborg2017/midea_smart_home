@@ -177,12 +177,6 @@
       "b3_upstair_door": {
         "name": "Upstair Door"
       },
-      "bar_door_open_overtime": {
-        "name": "Bar Door Open Overtime"
-      },
-      "bar_door_state": {
-        "name": "Bar Door State"
-      },
       "bathing_work": {
         "name": "Bathing Work Status"
       },
@@ -241,7 +235,7 @@
         "name": "Drying Tunnel Overheating"
       },
       "electronic_smell": {
-        "name": "Deodorizing & Sterilizing"
+        "name": "Smart Odor Purification"
       },
       "failed_device": {
         "name": "Initialization Failed"
@@ -296,6 +290,9 @@
       },
       "ice_status": {
         "name": "Ice Making Status"
+      },
+      "ice_water_reservoir_shortage": {
+        "name": "Ice Water Reservoir Low"
       },
       "is_error": {
         "name": "Fault"
@@ -1763,6 +1760,14 @@
           "rapid_ice_making": "Rapid Ice Making"
         }
       },
+      "ice_making_mode": {
+        "name": "Ice Making Mode",
+        "state": {
+          "normal_ice_making": "Normal Ice Making",
+          "off": "Off",
+          "rapid_ice_making": "Rapid Ice Making"
+        }
+      },
       "injector_position_normal": {
         "name": "Rear Wash Nozzle Position",
         "state": {
@@ -2473,6 +2478,13 @@
           "690min": "11.5 h",
           "720min": "12 h",
           "off": "Off"
+        }
+      },
+      "smell_purify_mode": {
+        "name": "Odor Purification Mode",
+        "state": {
+          "daily_mode": "Regular Mode",
+          "strong_mode": "Strong Mode"
         }
       },
       "soak_count": {
@@ -3292,6 +3304,9 @@
       "flexzone_real_temperature": {
         "name": "Flexzone Actual Temperature"
       },
+      "flexzone_setting_temperature": {
+        "name": "Flex Zone Set Temperature"
+      },
       "flexzone_temperature": {
         "name": "Flexzone Set Temperature"
       },
@@ -3517,7 +3532,7 @@
         "name": "Rice Type"
       },
       "right_flexzone_temperature": {
-        "name": "Right Flex Zone Setting Temperature"
+        "name": "Right Flex Zone Set Temperature"
       },
       "room_aqi_value": {
         "name": "Room AQI"
@@ -3554,6 +3569,9 @@
       },
       "set_time": {
         "name": "Set Time"
+      },
+      "smell_purify_remaining_time": {
+        "name": "Odor Purification Remaining Time"
       },
       "smell_tvoc": {
         "name": "Smell TVOC Density"
@@ -3680,7 +3698,7 @@
         "name": "Days In Use"
       },
       "variable_mode": {
-        "name": "Variable Mode",
+        "name": "Flex Zone Mode",
         "state": {
           "cold_drink_mode": "Cold Drink",
           "dry_zone_mode": "Dry Zone",
@@ -3991,6 +4009,9 @@
       },
       "fengguan_remove_odor": {
         "name": "Deodorization"
+      },
+      "flexzone_power": {
+        "name": "Flex Zone Switch"
       },
       "foam_shield": {
         "name": "Foam Shield"
