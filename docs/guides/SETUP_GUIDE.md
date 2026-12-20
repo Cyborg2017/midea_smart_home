@@ -99,6 +99,26 @@
 
 ---
 
+## 扫描参数（YAML）
+
+单播扫描默认会在一次扫描中向网段内所有地址连续发送探测包。部分设备在突发扫描时可能不回应；可以在 `configuration.yaml` 中调整：
+
+```yaml
+midea_smart_home:
+  discovery:
+    unicast_send_interval: 0.03  # 每个地址后的等待时间（秒），0 表示关闭（默认）
+    unicast_scan_timeout: 12     # 单播探测结束后的等待时间（秒），默认 5
+```
+
+| 配置 | 默认 | 说明 |
+| --- | --- | --- |
+| `discovery.unicast_send_interval` | `0` | 每个地址探测后的等待秒数；`0` 表示不启用节流，保持原有行为 |
+| `discovery.unicast_scan_timeout` | `5` | 单播探测结束后的接收等待秒数 |
+
+`unicast_send_interval` 取值范围 0–5 秒，`unicast_scan_timeout` 取值范围 1–60 秒。仅影响本地 / 手动方式下的单播扫描，不影响设备日常控制；修改后需重启 Home Assistant。
+
+---
+
 ## 常见问题
 
 ### Q: 扫描不到设备？
@@ -107,6 +127,7 @@
 2. 确认 Home Assistant 与设备处于同一网段
 3. 尝试把扫描地址改为路由器地址（如 `192.168.1.1`），或直接填设备 IP
 4. 尝试切换到单播模式重新扫描
+5. 如果单播扫描仍不稳定，可按下方「扫描参数（YAML）」调整探测节奏和等待时间
 
 ### Q: 认证时 Token / Key 为空？
 

@@ -37,6 +37,15 @@ CONF_UPDATE_CHECK_INTERVAL = "update_check_interval"
 CONF_CLOUD_STATS_INTERVAL = "cloud_stats_interval"
 CONF_CONNECTION_TYPE = "connection_type"
 
+# Optional YAML discovery settings. Defaults preserve the original unicast
+# burst behavior; a non-zero send interval spaces per-IP probes apart.
+CONF_DISCOVERY = "discovery"
+CONF_UNICAST_SEND_INTERVAL = "unicast_send_interval"
+CONF_UNICAST_SCAN_TIMEOUT = "unicast_scan_timeout"
+DEFAULT_UNICAST_SEND_INTERVAL = 0.0
+DEFAULT_UNICAST_SCAN_TIMEOUT = 5.0
+DISCOVERY_OPTIONS_KEY = "discovery_options"
+
 # Connection type per device: how it is reached at runtime.
 # cloud_v2: Midea ODM cloud (Thing Model V2 properties, ref: midea_odm_device)
 # lan: local TCP communication (existing behavior)

@@ -38,13 +38,18 @@ from .const import (
     CONF_PRODUCT_MODEL,
     CONF_MODEL_NUMBER,
     CONF_TOKEN,
+    CONF_UNICAST_SCAN_TIMEOUT,
+    CONF_UNICAST_SEND_INTERVAL,
     CONNECTION_TYPE_BADGES,
     CONNECTION_TYPE_CLOUD_V1,
     CONNECTION_TYPE_CLOUD_V2,
     CONNECTION_TYPE_LAN,
     DEFAULT_CLOUD_SCAN_INTERVAL,
     DEFAULT_PORT,
+    DEFAULT_UNICAST_SCAN_TIMEOUT,
+    DEFAULT_UNICAST_SEND_INTERVAL,
     DEVICE_TYPES,
+    DISCOVERY_OPTIONS_KEY,
     DOMAIN,
     JSON_FILES_PATH,
     LUA_COMMON_PATH,
@@ -235,6 +240,28 @@ def _get_configured_device_ids(hass) -> set:
         for device in entry.data.get("devices", []):
             ids.add(device.get(CONF_DEVICE_ID))
     return ids
+
+async def _async_discover_devices(hass, scan_address: str, scan_mode: str) -> dict:
+    """Run local discovery with optional YAML timing overrides."""
+    options = (hass.data.get(DOMAIN) or {}).get(DISCOVERY_OPTIONS_KEY) or {}
+    try:
+        send_interval = float(
+            options.get(CONF_UNICAST_SEND_INTERVAL, DEFAULT_UNICAST_SEND_INTERVAL)
+        )
+        scan_timeout = float(
+            options.get(CONF_UNICAST_SCAN_TIMEOUT, DEFAULT_UNICAST_SCAN_TIMEOUT)
+        )
+    except (TypeError, ValueError):
+        send_interval = DEFAULT_UNICAST_SEND_INTERVAL
+        scan_timeout = DEFAULT_UNICAST_SCAN_TIMEOUT
+    return await hass.async_add_executor_job(
+        discover_devices,
+        DISCOVERY_TIMEOUT,
+        scan_address,
+        scan_mode,
+        send_interval,
+        scan_timeout,
+    )
 
 async def _process_manual_device(flow, user_input: dict) -> dict | None:
     """Validate a manual device form submission and store it on success.
@@ -1253,8 +1280,8 @@ class MideaSmartHomeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
         """Manual mode step 2: discover devices locally (no cloud login)."""
-        self._discovered_devices = await self.hass.async_add_executor_job(
-            discover_devices, DISCOVERY_TIMEOUT, self._scan_address, self._scan_mode
+        self._discovered_devices = await _async_discover_devices(
+            self.hass, self._scan_address, self._scan_mode
         )
 
         existing_device_ids = _get_configured_device_ids(self.hass) | {
@@ -1371,8 +1398,8 @@ class MideaSmartHomeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     async def async_step_discover(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
-        self._discovered_devices = await self.hass.async_add_executor_job(
-            discover_devices, DISCOVERY_TIMEOUT, self._scan_address, self._scan_mode
+        self._discovered_devices = await _async_discover_devices(
+            self.hass, self._scan_address, self._scan_mode
         )
 
         if not self._discovered_devices and not self._hybrid:
@@ -2392,8 +2419,8 @@ class MideaSmartHomeOptionsFlowHandler(config_entries.OptionsFlow):
         self, scan_address: str = "auto", scan_mode: str = "broadcast"
     ) -> FlowResult:
         """Discover devices locally for manual mode (no cloud login)."""
-        self._discovered_devices = await self.hass.async_add_executor_job(
-            discover_devices, DISCOVERY_TIMEOUT, scan_address, scan_mode
+        self._discovered_devices = await _async_discover_devices(
+            self.hass, scan_address, scan_mode
         )
 
         existing_device_ids = _get_configured_device_ids(self.hass) | {
@@ -2523,8 +2550,8 @@ class MideaSmartHomeOptionsFlowHandler(config_entries.OptionsFlow):
     async def _discover_devices(
         self, scan_address: str = "auto", scan_mode: str = "broadcast"
     ) -> FlowResult:
-        self._discovered_devices = await self.hass.async_add_executor_job(
-            discover_devices, DISCOVERY_TIMEOUT, scan_address, scan_mode
+        self._discovered_devices = await _async_discover_devices(
+            self.hass, scan_address, scan_mode
         )
 
         if not self._discovered_devices and not self._hybrid:

@@ -302,6 +302,21 @@ flowchart LR
 | 配置通知 | 设置设备离线、恢复在线是否发送通知 |
 | 配置更新检查 | 关闭 / 12 小时 / 24 小时检查 GitHub Release |
 
+<h3 id="discovery-yaml">🔎 扫描参数（可选 YAML）</h3>
+
+单播扫描默认会在一次扫描中向网段内所有地址连续发送探测包。部分设备在突发扫描时可能不回应；可以在 `configuration.yaml` 中放慢探测节奏并延长等待时间：
+
+```yaml
+midea_smart_home:
+  discovery:
+    unicast_send_interval: 0.03  # 每个地址后的等待时间（秒），0 表示关闭（默认）
+    unicast_scan_timeout: 12     # 单播探测结束后的等待时间（秒），默认 5
+```
+
+- 仅影响本地 / 手动方式下的单播扫描，不影响设备日常控制。
+- 修改后需重启 Home Assistant。
+- `unicast_send_interval` 取值范围 0–5 秒，`unicast_scan_timeout` 取值范围 1–60 秒；不配置时保持原有行为。
+
 <h2 id="troubleshooting">🩺 日志与排查</h2>
 
 日志统一带模块前缀（如 `[cloud]`、`[device]`、`[coord]`），设备相关日志会带上设备名称（如 `[双筒洗衣机]`），便于过滤。排查问题时在 `configuration.yaml` 中开启调试日志：

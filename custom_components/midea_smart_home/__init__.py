@@ -8,13 +8,14 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.typing import ConfigType
 from homeassistant.helpers import device_registry
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-import homeassistant.helpers.config_validation as cv
+import voluptuous as vol
 
 from .const import (
     CONF_ACCOUNT,
     CONF_BRAND,
     CONF_CATEGORY,
     CONF_CONNECTION_TYPE,
+    CONF_DISCOVERY,
     CONF_DEVICE_ID,
     CONF_DEVICE_NAME,
     CONF_DEVICE_TYPE,
@@ -32,6 +33,8 @@ from .const import (
     CONF_SN,
     CONF_SN8,
     CONF_TOKEN,
+    CONF_UNICAST_SCAN_TIMEOUT,
+    CONF_UNICAST_SEND_INTERVAL,
     CLOUD_STATS_INTERVAL_DEFAULT,
     CONNECTION_TYPE_CLOUD_V1,
     CONNECTION_TYPE_CLOUD_V2,
@@ -39,7 +42,10 @@ from .const import (
     DEFAULT_CLOUD_SCAN_INTERVAL,
     DEFAULT_CLOUD_STATS_SCAN_INTERVAL,
     DEFAULT_PORT,
+    DEFAULT_UNICAST_SCAN_TIMEOUT,
+    DEFAULT_UNICAST_SEND_INTERVAL,
     DEVICE_TYPES,
+    DISCOVERY_OPTIONS_KEY,
     DOMAIN,
     PLATFORMS,
     LUA_COMMON_PATH,
@@ -62,10 +68,46 @@ from .midea_lib.logger import device_logger, prefix_logger
 _LOGGER = logging.getLogger(__name__)
 _LOGGER = prefix_logger(_LOGGER, "[init]")
 
-CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
+# Optional YAML discovery tuning. Defaults preserve the original unicast
+# burst behavior; a non-zero interval spaces probes out and drains replies.
+_DISCOVERY_YAML_SCHEMA = vol.Schema(
+    {
+        vol.Optional(CONF_UNICAST_SEND_INTERVAL): vol.All(
+            vol.Coerce(float), vol.Range(min=0.0, max=5.0)
+        ),
+        vol.Optional(CONF_UNICAST_SCAN_TIMEOUT): vol.All(
+            vol.Coerce(float), vol.Range(min=1.0, max=60.0)
+        ),
+    },
+    extra=vol.PREVENT_EXTRA,
+)
+
+_DOMAIN_YAML_SCHEMA = vol.Schema(
+    {
+        vol.Optional(CONF_DISCOVERY): _DISCOVERY_YAML_SCHEMA,
+    },
+    extra=vol.PREVENT_EXTRA,
+)
+
+CONFIG_SCHEMA = vol.Schema(
+    {
+        vol.Optional(DOMAIN): vol.Any(None, _DOMAIN_YAML_SCHEMA),
+    },
+    extra=vol.ALLOW_EXTRA,
+)
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     hass.data.setdefault(DOMAIN, {})
+
+    discovery_config = (config.get(DOMAIN) or {}).get(CONF_DISCOVERY) or {}
+    hass.data[DOMAIN][DISCOVERY_OPTIONS_KEY] = {
+        CONF_UNICAST_SEND_INTERVAL: discovery_config.get(
+            CONF_UNICAST_SEND_INTERVAL, DEFAULT_UNICAST_SEND_INTERVAL
+        ),
+        CONF_UNICAST_SCAN_TIMEOUT: discovery_config.get(
+            CONF_UNICAST_SCAN_TIMEOUT, DEFAULT_UNICAST_SCAN_TIMEOUT
+        ),
+    }
 
     lua_path = hass.config.path(LUA_COMMON_PATH)
     os.makedirs(lua_path, exist_ok=True)

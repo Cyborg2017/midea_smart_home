@@ -17,6 +17,8 @@ from ..const import (
     CONF_SN,
     CONF_SN8,
     CONF_UDPID,
+    DEFAULT_UNICAST_SCAN_TIMEOUT,
+    DEFAULT_UNICAST_SEND_INTERVAL,
     ProtocolVersion,
 )
 from .security import LocalSecurity
@@ -30,7 +32,6 @@ DISCOVERY_TIMEOUT = 8.0
 DISCOVERY_RETRIES = 5
 DISCOVERY_INTERVAL = 2.0
 DISCOVERY_PORTS = [6445, 20086]
-UNICAST_SCAN_TIMEOUT = 5.0
 UNICAST_MAX_PREFIX = 24
 
 BROADCAST_MSG = bytes([
@@ -218,7 +219,9 @@ def _parse_scan_address(scan_address: str) -> list:
 def discover_devices(
     timeout: float = DISCOVERY_TIMEOUT,
     scan_address: str = "auto",
-    scan_mode: str = "broadcast"
+    scan_mode: str = "broadcast",
+    unicast_send_interval: float = DEFAULT_UNICAST_SEND_INTERVAL,
+    unicast_scan_timeout: float = DEFAULT_UNICAST_SCAN_TIMEOUT,
 ) -> dict:
     target_addresses = _parse_scan_address(scan_address)
     if target_addresses is None:
@@ -346,9 +349,14 @@ def discover_devices(
                         sock.sendto(BROADCAST_MSG, (ip_addr, port))
                     except (socket.error, OSError):
                         pass
+                if unicast_send_interval > 0:
+                    # Slow pacing avoids appliances dropping replies to a
+                    # full-subnet burst.
+                    time.sleep(unicast_send_interval)
+                    receive_responses()
 
             unicast_start = time.time()
-            while time.time() - unicast_start < UNICAST_SCAN_TIMEOUT:
+            while time.time() - unicast_start < unicast_scan_timeout:
                 receive_responses()
 
     sock.close()
