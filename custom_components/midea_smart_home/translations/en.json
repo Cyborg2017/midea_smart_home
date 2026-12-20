@@ -177,6 +177,12 @@
       "b3_upstair_door": {
         "name": "Upstair Door"
       },
+      "bar_door_open_overtime": {
+        "name": "Bar Door Open Overtime"
+      },
+      "bar_door_state": {
+        "name": "Bar Door State"
+      },
       "bathing_work": {
         "name": "Bathing Work Status"
       },
@@ -234,6 +240,9 @@
       "drying_tunnel_overheating": {
         "name": "Drying Tunnel Overheating"
       },
+      "electronic_smell": {
+        "name": "Deodorizing & Sterilizing"
+      },
       "failed_device": {
         "name": "Initialization Failed"
       },
@@ -245,6 +254,9 @@
       },
       "filter": {
         "name": "Filter Status"
+      },
+      "flexzone_door_state": {
+        "name": "Flex Zone Door State"
       },
       "flip_status": {
         "name": "Lid Status"
@@ -306,6 +318,9 @@
       "micro_leak": {
         "name": "Micro Leak"
       },
+      "microcrystal_fresh": {
+        "name": "Microcrystal Fresh"
+      },
       "no_salt": {
         "name": "No Salt"
       },
@@ -359,6 +374,9 @@
       },
       "upstair_ispreheat": {
         "name": "Upper Preheating"
+      },
+      "variable_door_open_overtime": {
+        "name": "Flex Zone Door Open Overtime"
       },
       "water_output_switch": {
         "name": "Tap Water"
@@ -3498,6 +3516,9 @@
       "rice_type": {
         "name": "Rice Type"
       },
+      "right_flexzone_temperature": {
+        "name": "Right Flex Zone Setting Temperature"
+      },
       "room_aqi_value": {
         "name": "Room AQI"
       },
@@ -3657,6 +3678,20 @@
       },
       "use_days": {
         "name": "Days In Use"
+      },
+      "variable_mode": {
+        "name": "Variable Mode",
+        "state": {
+          "cold_drink_mode": "Cold Drink",
+          "dry_zone_mode": "Dry Zone",
+          "freeze_mode": "Freeze",
+          "freeze_warm_mode": "Freeze / Warm",
+          "fresh_product_mode": "Fresh Produce",
+          "none_mode": "None",
+          "partial_freezing_mode": "Partial Freezing",
+          "soft_freezing_mode": "Soft Freezing",
+          "zero_fresh_mode": "Zero Fresh"
+        }
       },
       "velocity": {
         "name": "Flow Rate"

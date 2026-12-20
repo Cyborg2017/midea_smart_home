@@ -177,6 +177,12 @@
       "b3_upstair_door": {
         "name": "消毒柜门状态"
       },
+      "bar_door_open_overtime": {
+        "name": "吧台门打开超时"
+      },
+      "bar_door_state": {
+        "name": "吧台门状态"
+      },
       "bathing_work": {
         "name": "卫浴工作状态"
       },
@@ -234,6 +240,9 @@
       "drying_tunnel_overheating": {
         "name": "烘干通道过热"
       },
+      "electronic_smell": {
+        "name": "净味杀菌"
+      },
       "failed_device": {
         "name": "初始化失败"
       },
@@ -245,6 +254,9 @@
       },
       "filter": {
         "name": "制水状态"
+      },
+      "flexzone_door_state": {
+        "name": "变温区门状态"
       },
       "flip_status": {
         "name": "马桶盖状态"
@@ -306,6 +318,9 @@
       "micro_leak": {
         "name": "微漏"
       },
+      "microcrystal_fresh": {
+        "name": "微晶一周鲜"
+      },
       "no_salt": {
         "name": "无盐"
       },
@@ -359,6 +374,9 @@
       },
       "upstair_ispreheat": {
         "name": "上层预热"
+      },
+      "variable_door_open_overtime": {
+        "name": "变温区门打开超时"
       },
       "water_output_switch": {
         "name": "龙头出水"
@@ -3498,6 +3516,9 @@
       "rice_type": {
         "name": "米种类"
       },
+      "right_flexzone_temperature": {
+        "name": "右变温区设置温度"
+      },
       "room_aqi_value": {
         "name": "空气质量指数"
       },
@@ -3657,6 +3678,20 @@
       },
       "use_days": {
         "name": "使用天数"
+      },
+      "variable_mode": {
+        "name": "变温区模式",
+        "state": {
+          "cold_drink_mode": "冷饮",
+          "dry_zone_mode": "干燥区",
+          "freeze_mode": "冷冻",
+          "freeze_warm_mode": "冷冻 / 保温",
+          "fresh_product_mode": "鲜品",
+          "none_mode": "无",
+          "partial_freezing_mode": "微冻",
+          "soft_freezing_mode": "软冷冻",
+          "zero_fresh_mode": "零度保鲜"
+        }
       },
       "velocity": {
         "name": "流速"
