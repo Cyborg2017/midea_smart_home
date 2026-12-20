@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from custom_components.midea_smart_home.device_mapping._common import *
 
 DEVICE_MAPPING = {
@@ -2859,3 +2861,75 @@ DEVICE_MAPPING = {
         }
     }
 }
+
+# SN8 38138392 (MDH12F10 / subtype 13924): all 59 programs from the device
+# spec. The values are what the stock 0xDB Lua reports and accepts for this
+# subtype: its name where the Lua maps a program id, otherwise the numeric id.
+_WASHER_PROGRAMS_38138392 = (
+    ("wash_cotton", "cotton"),
+    ("wash_eco", "eco"),
+    ("wash_quick", "fast_wash"),
+    ("wash_mixed", "mixed_wash"),
+    ("wash_tub_clean", "ssp"),
+    ("wash_sportswear", "sport_clothes"),
+    ("wash_spin_only", "single_dehytration"),
+    ("wash_rinse_spin", "rinsing_dehydration"),
+    ("wash_down_jacket", "down_jacket"),
+    ("wash_kids", "kids"),
+    ("wash_essence_30", "fast_wash_30"),
+    ("wash_soak", "steep"),
+    ("wash_cold_wash", "cold_wash"),
+    ("wash_mite_removal", "remove_mite_wash"),
+    ("wash_towel", "bath_towel"),
+    ("wash_wool", "green_wool"),
+    ("wash_warm_care", "steam_sterilize_wash"),
+    ("wash_stain_removal", "clean_stains"),
+    ("wash_deep_tub_clean", 163),
+    ("wash_big", 223),
+    ("wash_lint_removal", 240),
+    ("wash_dry_mixed", 70),
+    ("wash_dry_stain_removal", 72),
+    ("wash_dry_wool", 73),
+    ("wash_dry_down_jacket", 75),
+    ("wash_dry_cotton", 84),
+    ("wash_dry_kids", 86),
+    ("wash_dry_sportswear", 90),
+    ("wash_dry_quick", 91),
+    ("wash_dry_5kg", 92),
+    ("wash_dry_towel", 95),
+    ("wash_dry_big", 224),
+    ("wash_dry_mite_removal", 234),
+    ("wash_dry_lint_removal", 281),
+    ("wash_dry_warm_care", 284),
+    ("dry_mixed", 166),
+    ("dry_3kg", 167),
+    ("dry_wool", 168),
+    ("dry_down_jacket", 169),
+    ("dry_kids", 172),
+    ("dry_mite_removal", 174),
+    ("dry_timed", 175),
+    ("dry_cotton", 181),
+    ("dry_sportswear", 182),
+    ("dry_small_items", 188),
+    ("dry_towel", 216),
+    ("dry_quick", 219),
+    ("dry_big", 229),
+    ("dry_lint_removal", 282),
+    ("care_down_jacket", 178),
+    ("care_bedding", 187),
+    ("care_baby_clothes", 194),
+    ("care_wool", 195),
+    ("care_big", 267),
+    ("care_cotton", 268),
+    ("care_sportswear", 269),
+    ("care_air_refresh", 271),
+    ("care_mixed", 277),
+    ("care_lint_removal", 283),
+)
+_WASHER_38138392 = deepcopy(DEVICE_MAPPING["default_front_load_washer"])
+_38138392_PROGRAM = _WASHER_38138392["entities"][Platform.SELECT]["program"]
+_38138392_PROGRAM["options"] = {
+    key: {"program": value} for key, value in _WASHER_PROGRAMS_38138392
+}
+_38138392_PROGRAM["options_translation_keys"] = [key for key, _ in _WASHER_PROGRAMS_38138392]
+DEVICE_MAPPING["38138392"] = _WASHER_38138392
