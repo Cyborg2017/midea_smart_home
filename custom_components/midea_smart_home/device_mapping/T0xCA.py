@@ -1112,9 +1112,6 @@ DEVICE_MAPPING = {
                 "freezing_power": {
                     "device_class": SwitchDeviceClass.SWITCH,
                 },
-                "left_flexzone_power": {
-                    "device_class": SwitchDeviceClass.SWITCH,
-                },
                 "storage_mode": {
                     "device_class": SwitchDeviceClass.SWITCH,
                 },
@@ -1247,12 +1244,6 @@ DEVICE_MAPPING = {
                     "device_class": SensorDeviceClass.TEMPERATURE,
                     "unit_of_measurement": UnitOfTemperature.CELSIUS,
                     "state_class": SensorStateClass.MEASUREMENT
-                },
-                "left_flexzone_temperature": {
-                    "device_class": SensorDeviceClass.TEMPERATURE,
-                    "unit_of_measurement": UnitOfTemperature.CELSIUS,
-                    "state_class": SensorStateClass.MEASUREMENT,
-                    "translation_key": "flexzone_temperature"
                 },
                 "electronic_clean_timeout": {
                     "device_class": SensorDeviceClass.DURATION,
