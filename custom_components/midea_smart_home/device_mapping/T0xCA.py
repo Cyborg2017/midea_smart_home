@@ -1224,7 +1224,8 @@ DEVICE_MAPPING = {
                 "freezer_icemaker_water_shortage": {
                     "device_class": BinarySensorDeviceClass.PROBLEM,
                     "rationale": ["normal", "shortage"]
-                }
+                },
+                "electronic_smell": {}
             },
             Platform.SENSOR: {
                 "storage_temperature": {
