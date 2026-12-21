@@ -234,9 +234,6 @@
       "drying_tunnel_overheating": {
         "name": "烘干通道过热"
       },
-      "electronic_smell": {
-        "name": "智能净味"
-      },
       "failed_device": {
         "name": "初始化失败"
       },
@@ -248,9 +245,6 @@
       },
       "filter": {
         "name": "制水状态"
-      },
-      "flexzone_door_state": {
-        "name": "变温室门状态"
       },
       "flip_status": {
         "name": "马桶盖状态"
@@ -291,9 +285,6 @@
       "ice_status": {
         "name": "制冰状态"
       },
-      "ice_water_reservoir_shortage": {
-        "name": "制冰储水盒缺水"
-      },
       "is_error": {
         "name": "故障"
       },
@@ -314,9 +305,6 @@
       },
       "micro_leak": {
         "name": "微漏"
-      },
-      "microcrystal_fresh": {
-        "name": "微晶一周鲜"
       },
       "no_salt": {
         "name": "无盐"
@@ -371,9 +359,6 @@
       },
       "upstair_ispreheat": {
         "name": "上层预热"
-      },
-      "variable_door_open_overtime": {
-        "name": "变温室门打开超时"
       },
       "water_output_switch": {
         "name": "龙头出水"
@@ -1760,14 +1745,6 @@
           "rapid_ice_making": "急速制冰"
         }
       },
-      "ice_making_mode": {
-        "name": "制冰方式",
-        "state": {
-          "normal_ice_making": "常规制冰",
-          "off": "关闭",
-          "rapid_ice_making": "快速制冰"
-        }
-      },
       "injector_position_normal": {
         "name": "臀洗喷嘴位置",
         "state": {
@@ -2478,13 +2455,6 @@
           "690min": "11.5小时",
           "720min": "12小时",
           "off": "关闭"
-        }
-      },
-      "smell_purify_mode": {
-        "name": "净味模式",
-        "state": {
-          "daily_mode": "常规模式",
-          "strong_mode": "强效模式"
         }
       },
       "soak_count": {
@@ -3304,9 +3274,6 @@
       "flexzone_real_temperature": {
         "name": "变温空间实际温度"
       },
-      "flexzone_setting_temperature": {
-        "name": "变温室设定温度"
-      },
       "flexzone_temperature": {
         "name": "变温空间设定温度"
       },
@@ -3531,9 +3498,6 @@
       "rice_type": {
         "name": "米种类"
       },
-      "right_flexzone_temperature": {
-        "name": "右变温室设定温度"
-      },
       "room_aqi_value": {
         "name": "空气质量指数"
       },
@@ -3569,9 +3533,6 @@
       },
       "set_time": {
         "name": "设定时间"
-      },
-      "smell_purify_remaining_time": {
-        "name": "净味剩余时间"
       },
       "smell_tvoc": {
         "name": "异味TVOC浓度"
@@ -3696,20 +3657,6 @@
       },
       "use_days": {
         "name": "使用天数"
-      },
-      "variable_mode": {
-        "name": "变温室模式",
-        "state": {
-          "cold_drink_mode": "冷饮",
-          "dry_zone_mode": "干燥区",
-          "freeze_mode": "冷冻",
-          "freeze_warm_mode": "冷冻 / 保温",
-          "fresh_product_mode": "鲜品",
-          "none_mode": "无",
-          "partial_freezing_mode": "微冻",
-          "soft_freezing_mode": "软冷冻",
-          "zero_fresh_mode": "零度保鲜"
-        }
       },
       "velocity": {
         "name": "流速"
@@ -4009,9 +3956,6 @@
       },
       "fengguan_remove_odor": {
         "name": "除菌"
-      },
-      "flexzone_power": {
-        "name": "变温室开关"
       },
       "foam_shield": {
         "name": "泡沫盾"

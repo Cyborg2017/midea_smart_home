@@ -234,9 +234,6 @@
       "drying_tunnel_overheating": {
         "name": "Drying Tunnel Overheating"
       },
-      "electronic_smell": {
-        "name": "Smart Odor Purification"
-      },
       "failed_device": {
         "name": "Initialization Failed"
       },
@@ -248,9 +245,6 @@
       },
       "filter": {
         "name": "Filter Status"
-      },
-      "flexzone_door_state": {
-        "name": "Flex Zone Door State"
       },
       "flip_status": {
         "name": "Lid Status"
@@ -291,9 +285,6 @@
       "ice_status": {
         "name": "Ice Making Status"
       },
-      "ice_water_reservoir_shortage": {
-        "name": "Ice Water Reservoir Low"
-      },
       "is_error": {
         "name": "Fault"
       },
@@ -314,9 +305,6 @@
       },
       "micro_leak": {
         "name": "Micro Leak"
-      },
-      "microcrystal_fresh": {
-        "name": "Microcrystal Fresh"
       },
       "no_salt": {
         "name": "No Salt"
@@ -371,9 +359,6 @@
       },
       "upstair_ispreheat": {
         "name": "Upper Preheating"
-      },
-      "variable_door_open_overtime": {
-        "name": "Flex Zone Door Open Overtime"
       },
       "water_output_switch": {
         "name": "Tap Water"
@@ -1760,14 +1745,6 @@
           "rapid_ice_making": "Rapid Ice Making"
         }
       },
-      "ice_making_mode": {
-        "name": "Ice Making Mode",
-        "state": {
-          "normal_ice_making": "Normal Ice Making",
-          "off": "Off",
-          "rapid_ice_making": "Rapid Ice Making"
-        }
-      },
       "injector_position_normal": {
         "name": "Rear Wash Nozzle Position",
         "state": {
@@ -2478,13 +2455,6 @@
           "690min": "11.5 h",
           "720min": "12 h",
           "off": "Off"
-        }
-      },
-      "smell_purify_mode": {
-        "name": "Odor Purification Mode",
-        "state": {
-          "daily_mode": "Regular Mode",
-          "strong_mode": "Strong Mode"
         }
       },
       "soak_count": {
@@ -3304,9 +3274,6 @@
       "flexzone_real_temperature": {
         "name": "Flexzone Actual Temperature"
       },
-      "flexzone_setting_temperature": {
-        "name": "Flex Zone Set Temperature"
-      },
       "flexzone_temperature": {
         "name": "Flexzone Set Temperature"
       },
@@ -3531,9 +3498,6 @@
       "rice_type": {
         "name": "Rice Type"
       },
-      "right_flexzone_temperature": {
-        "name": "Right Flex Zone Set Temperature"
-      },
       "room_aqi_value": {
         "name": "Room AQI"
       },
@@ -3569,9 +3533,6 @@
       },
       "set_time": {
         "name": "Set Time"
-      },
-      "smell_purify_remaining_time": {
-        "name": "Odor Purification Remaining Time"
       },
       "smell_tvoc": {
         "name": "Smell TVOC Density"
@@ -3696,20 +3657,6 @@
       },
       "use_days": {
         "name": "Days In Use"
-      },
-      "variable_mode": {
-        "name": "Flex Zone Mode",
-        "state": {
-          "cold_drink_mode": "Cold Drink",
-          "dry_zone_mode": "Dry Zone",
-          "freeze_mode": "Freeze",
-          "freeze_warm_mode": "Freeze / Warm",
-          "fresh_product_mode": "Fresh Produce",
-          "none_mode": "None",
-          "partial_freezing_mode": "Partial Freezing",
-          "soft_freezing_mode": "Soft Freezing",
-          "zero_fresh_mode": "Zero Fresh"
-        }
       },
       "velocity": {
         "name": "Flow Rate"
@@ -4009,9 +3956,6 @@
       },
       "fengguan_remove_odor": {
         "name": "Deodorization"
-      },
-      "flexzone_power": {
-        "name": "Flex Zone Switch"
       },
       "foam_shield": {
         "name": "Foam Shield"
