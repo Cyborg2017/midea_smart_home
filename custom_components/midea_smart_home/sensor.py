@@ -99,6 +99,17 @@ async def async_setup_entry(
                     )
                 )
 
+        if filter_coordinator := device_runtime.get("colmo_filter_coordinator"):
+            entities.append(
+                MideaCloudStatsSensor(
+                    filter_coordinator, device_id, device_type, sn, device_name, model,
+                    device_runtime.get(CONF_CONNECTION_TYPE, CONNECTION_TYPE_LAN),
+                    device_runtime.get(CONF_BRAND, ""),
+                    {"key": "filter_score", "state_class": SensorStateClass.MEASUREMENT,
+                     "precision": 0, "icon": "mdi:air-filter", "entity_category": EntityCategory.DIAGNOSTIC},
+                )
+            )
+
     async_add_entities(entities)
 
 
@@ -239,6 +250,7 @@ class MideaCloudStatsSensor(CoordinatorEntity, SensorEntity):
         self._attr_native_unit_of_measurement = config.get("unit")
         self._attr_suggested_display_precision = config.get("precision")
         self._attr_icon = config.get("icon")
+        self._attr_entity_category = config.get("entity_category")
 
         device_type_int = (
             int(device_type, 16) if isinstance(device_type, str) else device_type

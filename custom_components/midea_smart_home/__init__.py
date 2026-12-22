@@ -47,10 +47,10 @@ from .const import (
     ProtocolVersion,
 )
 from .config_flow import get_lua_custom_path, get_lua_file_path
-from .coordinator import MideaCloudStatsCoordinator, MideaCoordinator
+from .coordinator import MideaCloudStatsCoordinator, MideaColmoFilterCoordinator, MideaCoordinator
 from .entity import BRAND_NAMES_KEY, async_load_brand_names
 from .midea_lib.cloud import MeijuCloud
-from .midea_lib.app_stats import is_cloud_stats_supported
+from .midea_lib.app_stats import COLMO_FILTER_SN8, is_cloud_stats_supported
 from .midea_lib.cloud_runtime import CloudV1Device, CloudV2Device
 from .midea_lib.device import MideaDevice
 from .midea_lib.lua import write_file, ensure_lua_files
@@ -399,6 +399,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 brand=device_data.get(CONF_BRAND, ""),
             )
 
+            colmo_filter_coordinator = None
+            if device_type_int == 0xAC and sn8 in COLMO_FILTER_SN8 and sn and cloud_client is not None and _cloud_stats_interval(entry) > 0:
+                colmo_filter_coordinator = MideaColmoFilterCoordinator(
+                    hass, cloud_client, device_id, sn, _cloud_stats_interval(entry)
+                )
+
             cloud_stats_coordinator = None
             if stats_supported and cloud_client is not None and _cloud_stats_interval(entry) > 0:
                 cloud_stats_coordinator = MideaCloudStatsCoordinator(
@@ -484,6 +490,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 CONF_BRAND: device_data.get(CONF_BRAND, ""),
                 CONF_CONNECTION_TYPE: connection_type,
                 "cloud_stats_coordinator": cloud_stats_coordinator,
+                "colmo_filter_coordinator": colmo_filter_coordinator,
             }
         except Exception as e:
             _LOGGER.error("device initialization failed: device_id=%s error=%s", device_id, e)
@@ -501,6 +508,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             stats_coordinator = result.get("cloud_stats_coordinator")
             if stats_coordinator is not None:
                 hass.async_create_task(stats_coordinator.async_refresh())
+            if filter_coordinator := result.get("colmo_filter_coordinator"):
+                hass.async_create_task(filter_coordinator.async_refresh())
 
     try:
         await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
@@ -525,6 +534,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             stats_coordinator = data.get("cloud_stats_coordinator")
             if stats_coordinator:
                 await stats_coordinator.async_shutdown()
+            if filter_coordinator := data.get("colmo_filter_coordinator"):
+                await filter_coordinator.async_shutdown()
             device = data.get("device")
             if device:
                 device.close()

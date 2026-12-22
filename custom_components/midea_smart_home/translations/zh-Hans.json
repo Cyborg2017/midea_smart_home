@@ -3256,6 +3256,9 @@
       "filter_remaining_percent_slot2": {
         "name": "生化滤材剩余比例"
       },
+      "filter_score": {
+        "name": "滤网洁净度评分"
+      },
       "filter_use_per": {
         "name": "滤芯使用率"
       },

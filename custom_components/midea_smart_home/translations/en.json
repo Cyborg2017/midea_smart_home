@@ -3256,6 +3256,9 @@
       "filter_remaining_percent_slot2": {
         "name": "Biological Filter Remaining Percent"
       },
+      "filter_score": {
+        "name": "Filter cleanliness score"
+      },
       "filter_use_per": {
         "name": "Filter Usage"
       },

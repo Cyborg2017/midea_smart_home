@@ -5,14 +5,14 @@ from typing import Any, Union
 from homeassistant.components.persistent_notification import async_create, async_dismiss
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
     CONNECTION_TYPE_LAN,
     DEFAULT_CLOUD_STATS_SCAN_INTERVAL,
     DOMAIN,
 )
-from .midea_lib.app_stats import async_fetch_cloud_stats
+from .midea_lib.app_stats import async_fetch_cloud_stats, async_query_colmo_filter_score
 from .midea_lib.device import MideaDevice
 
 from .midea_lib.logger import prefix_logger
@@ -309,3 +309,23 @@ class MideaCloudStatsCoordinator(DataUpdateCoordinator[dict[str, Any]]):
                 self._device_type,
             )
         return data
+
+
+class MideaColmoFilterCoordinator(DataUpdateCoordinator[dict[str, Any]]):
+    """Read filter maintenance independently of energy/consumption statistics."""
+
+    def __init__(self, hass, cloud, device_id: int, sn: str, update_interval: int):
+        self._cloud = cloud
+        self._device_id = device_id
+        self._sn = sn
+        super().__init__(
+            hass, _LOGGER, name=f"Midea COLMO filter {device_id}",
+            update_interval=timedelta(seconds=update_interval),
+        )
+
+    async def _async_update_data(self) -> dict[str, Any]:
+        try:
+            score = await async_query_colmo_filter_score(self._cloud, self._device_id, self._sn)
+        except ValueError as err:
+            raise UpdateFailed(str(err)) from err
+        return {"filter_score": score}

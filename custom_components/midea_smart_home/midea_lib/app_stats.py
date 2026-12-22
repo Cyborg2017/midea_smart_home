@@ -15,6 +15,7 @@ _LOGGER = logging.getLogger(__name__)
 
 # Device types that expose cloud statistics.
 CLOUD_STATS_DEVICE_TYPES = frozenset({0xB6, 0xAC, 0xD9, 0xDB, 0xE1, 0xE3})
+COLMO_FILTER_SN8 = frozenset({"22396963", "22396965", "22396969"})
 
 # T0xD9 covers single, double and three-drum washers that share the same
 # device type, so only the model numbers verified to return per-drum series
@@ -544,6 +545,23 @@ async def _fetch_washing_machine_waterpower(
                 stats[target] = value
 
     return stats
+
+async def async_query_colmo_filter_score(cloud, appliance_code: int, sn: str) -> int | None:
+    """Return the COLMO filter score only after Meiju monitoring is initialized."""
+    device = {"deviceId": int(appliance_code), "deviceSn": sn}
+    status = _plugin_result(await cloud.app_plugin_request(
+        "/jykt/rac-air/filter/isExist", device
+    ), "errCode")
+    if not isinstance(status, dict) or status.get("isExist") not in (0, 1):
+        raise ValueError("Missing filter monitoring status")
+    if status["isExist"] == 0:
+        return None
+    result = _plugin_result(await cloud.app_plugin_request(
+        "/jykt/rac-air/filter/queryPurifyValue", {**device, "newPurifyScope": 1}
+    ), "errCode")
+    if not isinstance(result, dict) or result.get("score") is None:
+        raise ValueError("Missing filter cleanliness score")
+    return max(0, min(100, int(result["score"])))
 
 async def async_fetch_cloud_stats(
     cloud,
