@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from custom_components.midea_smart_home.device_mapping._common import *
 
 DEVICE_MAPPING = {
@@ -346,3 +348,7 @@ DEVICE_MAPPING = {
         }
     }
 }
+
+# Only CX916 is confirmed by its Meiju temperature selector to start at 35 °C.
+DEVICE_MAPPING["511CX916"] = deepcopy(DEVICE_MAPPING[("511018ZV", "511CX916")])
+DEVICE_MAPPING["511CX916"]["entities"][Platform.WATER_HEATER]["water_heater"]["min_temp"] = 35
