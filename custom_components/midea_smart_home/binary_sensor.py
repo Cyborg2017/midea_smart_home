@@ -153,6 +153,8 @@ class MideaBinarySensorEntity(MideaBaseEntity, BinarySensorEntity):
         )
         self._sensor_id = sensor_id
         self._rationale = rationale or []
+        if category := self._config.get("entity_category"):
+            self._attr_entity_category = EntityCategory(category)
         if device_class:
             try:
                 self._attr_device_class = BinarySensorDeviceClass(device_class)
@@ -172,7 +174,8 @@ class MideaBinarySensorEntity(MideaBaseEntity, BinarySensorEntity):
             try:
                 return bool(self._rationale.index(value))
             except ValueError:
-                pass
+                if self._config.get("strict_rationale"):
+                    return None
 
         if isinstance(value, bool):
             return value

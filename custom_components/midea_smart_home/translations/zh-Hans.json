@@ -306,6 +306,9 @@
       "micro_leak": {
         "name": "微漏"
       },
+      "mode_conflict": {
+        "name": "冷热模式冲突"
+      },
       "no_salt": {
         "name": "无盐"
       },

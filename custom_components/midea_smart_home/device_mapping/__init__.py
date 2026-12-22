@@ -3,6 +3,7 @@ from pathlib import Path
 import logging
 import re
 
+from ..midea_lib.colmo import COLMO_TURING_SN8, with_native_mode_conflict
 from ..midea_lib.logger import prefix_logger
 
 _LOGGER = logging.getLogger(__name__)
@@ -108,6 +109,9 @@ def get_device_mapping(device_type: int, model: str = "", sn8: str = "", categor
 
     if result is None:
         result = mapping
+
+    if device_type == 0xAC and sn8 in COLMO_TURING_SN8:
+        result = with_native_mode_conflict(result)
 
     return result
 
