@@ -158,6 +158,9 @@ DEVICE_MAPPING = {
                 "freezing_ice_machine_power": {
                     "device_class": BinarySensorDeviceClass.RUNNING,
                     "translation_key": "ice_status"
+                },
+                "electronic_smell": {
+                    "device_class": BinarySensorDeviceClass.RUNNING
                 }
             },
             Platform.SENSOR: {
@@ -353,6 +356,9 @@ DEVICE_MAPPING = {
                 "freezing_ice_machine_power": {
                     "device_class": BinarySensorDeviceClass.RUNNING,
                     "translation_key": "ice_status"
+                },
+                "electronic_smell": {
+                    "device_class": BinarySensorDeviceClass.RUNNING
                 }
             },
             Platform.SENSOR: {
@@ -1222,7 +1228,9 @@ DEVICE_MAPPING = {
                     "device_class": BinarySensorDeviceClass.PROBLEM,
                     "rationale": ["normal", "shortage"]
                 },
-                "electronic_smell": {}
+                "electronic_smell": {
+                    "device_class": BinarySensorDeviceClass.RUNNING
+                }
             },
             Platform.SENSOR: {
                 "storage_temperature": {
