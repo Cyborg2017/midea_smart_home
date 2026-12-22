@@ -109,6 +109,10 @@ def get_device_mapping(device_type: int, model: str = "", sn8: str = "", categor
     if result is None:
         result = mapping
 
+    if device_type == 0xE1 and sn8 == "76000025":
+        from .T0xE1 import with_76000025_native_status
+        result = with_76000025_native_status(result)
+
     return result
 
 def is_d9_polling_device(device_type: int, device_mapping: dict) -> bool:

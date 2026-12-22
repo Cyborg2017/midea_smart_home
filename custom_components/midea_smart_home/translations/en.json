@@ -2861,6 +2861,9 @@
       "air_left_hour": {
         "name": "Air Remaining Time"
       },
+      "air_status_value": {
+        "name": "Air setting status (raw)"
+      },
       "appointment_time": {
         "name": "Appointment Time"
       },
@@ -3179,6 +3182,18 @@
       "discharge_pipe_temperature": {
         "name": "Discharge Pipe Temperature"
       },
+      "diy_flag": {
+        "name": "Custom program status (raw)"
+      },
+      "diy_main_wash": {
+        "name": "Custom main wash status (raw)"
+      },
+      "diy_piao_wash": {
+        "name": "Custom rinse status (raw)"
+      },
+      "diy_times": {
+        "name": "Custom program count"
+      },
       "downstair_remain_time": {
         "name": "Lower Remaining Time"
       },
@@ -3194,6 +3209,12 @@
           "power_on": "Power On",
           "working": "Working"
         }
+      },
+      "dry_status_value": {
+        "name": "Dry setting status (raw)"
+      },
+      "dry_step_switch": {
+        "name": "Dry step status (raw)"
       },
       "dry_time": {
         "name": "Dry Time"
@@ -3719,6 +3740,9 @@
       },
       "water_volume": {
         "name": "Outlet Water Flow Rate"
+      },
+      "waterswitch": {
+        "name": "Water switch status (raw)"
       },
       "weekly_energy_consumption": {
         "name": "This Week's Energy Consumption"

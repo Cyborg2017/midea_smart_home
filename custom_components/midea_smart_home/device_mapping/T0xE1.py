@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from custom_components.midea_smart_home.device_mapping._common import *
 
 DEVICE_MAPPING = {
@@ -381,3 +383,18 @@ DEVICE_MAPPING = {
         }
     }
 }
+
+def with_76000025_native_status(mapping: dict) -> dict:
+    """Expose native program and drying settings without replacing existing controls."""
+    result = deepcopy(mapping)
+    result["entities"][Platform.SENSOR].update({
+        "diy_flag": {},
+        "diy_main_wash": {},
+        "diy_piao_wash": {},
+        "diy_times": {},
+        "waterswitch": {},
+        "dry_step_switch": {},
+        "airswitch": {"translation_key": "air_status_value"},
+        "dryswitch": {"translation_key": "dry_status_value"},
+    })
+    return result
