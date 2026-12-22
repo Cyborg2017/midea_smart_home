@@ -1,3 +1,5 @@
+from copy import deepcopy
+
 from custom_components.midea_smart_home.device_mapping._common import *
 
 DEVICE_MAPPING = {
@@ -346,3 +348,26 @@ DEVICE_MAPPING = {
         }
     }
 }
+
+def with_cx916_native_status(mapping: dict) -> dict:
+    """Expose the native CX916 status without altering its control range or options."""
+    result = deepcopy(mapping)
+    for key in ("initial_query", "polling_query"):
+        queries = result.setdefault(key, [{}])
+        if {"status"} not in queries:
+            queries.append({"status"})
+    result["entities"][Platform.SENSOR].update({
+        "mode": {},
+        "power_level": {},
+        "type_machine": {},
+        "capacity": {},
+        "error_code": {},
+        "change_litre": {},
+        "bath_out_volume": {"unit_of_measurement": UnitOfVolume.LITERS},
+        "bathtub_water_level": {"unit_of_measurement": UnitOfVolume.LITERS},
+        "cold_water_ai": {},
+        "change_litre_switch": {},
+        "bathtub": {},
+        "safe": {},
+    })
+    return result

@@ -2960,8 +2960,17 @@
       "b7_vbattery": {
         "name": "Battery Voltage"
       },
+      "bath_out_volume": {
+        "name": "Bath water volume"
+      },
       "bath_out_water_temperature": {
         "name": "Bath Outlet Water Temperature"
+      },
+      "bathtub": {
+        "name": "Bath mode status"
+      },
+      "bathtub_water_level": {
+        "name": "Bath water level"
       },
       "battery_percent": {
         "name": "Battery Level"
@@ -2972,11 +2981,23 @@
       "bottom_temperature": {
         "name": "Bottom Temperature"
       },
+      "capacity": {
+        "name": "Capacity (raw)"
+      },
+      "change_litre": {
+        "name": "Selected flow capacity (raw)"
+      },
+      "change_litre_switch": {
+        "name": "Variable capacity status"
+      },
       "clean_interval_next_days_remaining": {
         "name": "Remaining Days Until Next Cleaning"
       },
       "clean_water_consumption_next_remaining": {
         "name": "Remaining Water Consumption Until Next Cleaning"
+      },
+      "cold_water_ai": {
+        "name": "AI cold water circulation status"
       },
       "compressor_current": {
         "name": "Compressor Current"
@@ -3451,6 +3472,9 @@
       "power_consumption_once": {
         "name": "Power Consumption Once"
       },
+      "power_level": {
+        "name": "Power level (raw)"
+      },
       "power_statistics": {
         "name": "Current Power"
       },
@@ -3527,6 +3551,9 @@
           "standby": "Standby",
           "start": "Running"
         }
+      },
+      "safe": {
+        "name": "Safety mode status"
       },
       "salt_alarm_threshold": {
         "name": "Salt Alarm Threshold"
@@ -3638,6 +3665,9 @@
       },
       "tvoc_density": {
         "name": "TVOC Density"
+      },
+      "type_machine": {
+        "name": "Machine type (raw)"
       },
       "upstair_remain_time": {
         "name": "Upper Remaining Time"

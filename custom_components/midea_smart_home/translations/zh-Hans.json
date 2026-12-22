@@ -2960,8 +2960,17 @@
       "b7_vbattery": {
         "name": "电池电压"
       },
+      "bath_out_volume": {
+        "name": "浴缸出水量"
+      },
       "bath_out_water_temperature": {
         "name": "卫浴出水温度"
+      },
+      "bathtub": {
+        "name": "浴缸模式状态"
+      },
+      "bathtub_water_level": {
+        "name": "浴缸水位"
       },
       "battery_percent": {
         "name": "电池电量"
@@ -2972,11 +2981,23 @@
       "bottom_temperature": {
         "name": "底部温度"
       },
+      "capacity": {
+        "name": "容量档位（原始值）"
+      },
+      "change_litre": {
+        "name": "当前设定升数（原始值）"
+      },
+      "change_litre_switch": {
+        "name": "变升状态"
+      },
       "clean_interval_next_days_remaining": {
         "name": "距离下次冲洗剩余天数"
       },
       "clean_water_consumption_next_remaining": {
         "name": "距离下次冲洗剩余用水量"
+      },
+      "cold_water_ai": {
+        "name": "AI 零冷水状态"
       },
       "compressor_current": {
         "name": "压缩机实时电流"
@@ -3451,6 +3472,9 @@
       "power_consumption_once": {
         "name": "本次耗电量"
       },
+      "power_level": {
+        "name": "功率档位（原始值）"
+      },
       "power_statistics": {
         "name": "当前功率"
       },
@@ -3527,6 +3551,9 @@
           "standby": "待机",
           "start": "运行"
         }
+      },
+      "safe": {
+        "name": "安全模式状态"
       },
       "salt_alarm_threshold": {
         "name": "盐报警阈值"
@@ -3638,6 +3665,9 @@
       },
       "tvoc_density": {
         "name": "TVOC浓度"
+      },
+      "type_machine": {
+        "name": "机器类型（原始值）"
       },
       "upstair_remain_time": {
         "name": "上层剩余时间"
