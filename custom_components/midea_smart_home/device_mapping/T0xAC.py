@@ -63,12 +63,7 @@ DEVICE_MAPPING = {
                         "vertical": {"wind_swing_lr": "off", "wind_swing_ud": "on"},
                     },
                     "fan_modes": {
-                        "1": {"wind_speed": 1},
-                        "20": {"wind_speed": 20},
-                        "40": {"wind_speed": 40},
-                        "60": {"wind_speed": 60},
-                        "80": {"wind_speed": 80},
-                        "100": {"wind_speed": 100},
+                        **{str(speed): {"wind_speed": speed} for speed in range(1, 101)},
                         "102": {"wind_speed": 102}
                     },
                     "target_temperature": ["temperature", "small_temperature"],
@@ -3031,12 +3026,7 @@ DEVICE_MAPPING = {
                         "prevent_super_cool": {"prevent_super_cool": "on"}
                     },
                     "fan_modes": {
-                        "1": {"wind_speed": 1},
-                        "20": {"wind_speed": 20},
-                        "40": {"wind_speed": 40},
-                        "60": {"wind_speed": 60},
-                        "80": {"wind_speed": 80},
-                        "100": {"wind_speed": 100},
+                        **{str(speed): {"wind_speed": speed} for speed in range(1, 101)},
                         "102": {"wind_speed": 102}
                     },
                     "target_temperature": ["temperature", "small_temperature"],
