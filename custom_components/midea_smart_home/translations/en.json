@@ -168,6 +168,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "ai_climate_room": {
+        "name": "{room} AI climate manager"
+      },
       "air_status": {
         "name": "Antibacterial Storage Status"
       },

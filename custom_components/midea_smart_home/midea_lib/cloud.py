@@ -589,6 +589,8 @@ class MeijuCloud(MideaCloud):
                             ),
                             "home_name": home_name,
                             "room_name": room_name,
+                            "home_id": home_group_id,
+                            "room_id": room.get("roomId"),
                         }
                         sn8 = device_info.get("sn8")
                         if not sn8 or len(sn8) == 0:
@@ -601,6 +603,19 @@ class MeijuCloud(MideaCloud):
                             self._home_group_map[int(appliance["applianceCode"])] = home_group_id
             return appliances
         return None
+
+    async def query_ai_climate(self, home_id: int, room_id: str) -> bool:
+        """Read the Meiju room-wide AI climate manager status."""
+        response = await self.app_plugin_request(
+            "/jykt/rac-ai-air/room/robot/status",
+            {"homeGroupId": int(home_id), "roomId": room_id},
+        )
+        if not isinstance(response, dict) or str(response.get("errCode")) != "0":
+            raise ValueError("Could not query Meiju AI climate status")
+        status = response.get("result")
+        if status not in (0, 1):
+            raise ValueError("Invalid Meiju AI climate status")
+        return status == 1
 
     async def get_device_ip(self, appliance_id: int) -> str | None:
         """Query /v1/appliance/linkType/<id>; its routerIpV4 is the device IP.

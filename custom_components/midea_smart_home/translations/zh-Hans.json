@@ -168,6 +168,9 @@
   },
   "entity": {
     "binary_sensor": {
+      "ai_climate_room": {
+        "name": "{room} AI 气候管家"
+      },
       "air_status": {
         "name": "抑菌存储状态"
       },

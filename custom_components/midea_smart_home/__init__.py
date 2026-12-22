@@ -484,6 +484,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 CONF_BRAND: device_data.get(CONF_BRAND, ""),
                 CONF_CONNECTION_TYPE: connection_type,
                 "cloud_stats_coordinator": cloud_stats_coordinator,
+                "ai_climate_client": cloud_client if device_type_int == 0xAC and sn8 in {"22396963", "22396965", "22396969"} else None,
             }
         except Exception as e:
             _LOGGER.error("device initialization failed: device_id=%s error=%s", device_id, e)
