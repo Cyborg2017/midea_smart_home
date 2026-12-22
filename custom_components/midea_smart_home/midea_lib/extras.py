@@ -30,6 +30,7 @@ class DeviceLogicHandler:
         self._last_valid_humidity: Any = None
         self._last_valid_input_temp: Any = None
         self._last_valid_env_temp: Any = None
+        self._last_air_quality: dict[str, Any] = {}
 
     def adjust_control_status(self, data: dict, running_status: str, prefix: str) -> None:
         control_status = "start" if running_status == "start" else "pause"
@@ -165,6 +166,9 @@ class DeviceLogicHandler:
             if status:
                 self.adjust_ac_humidity(data, status)
                 self.adjust_ac_compressor_current(data, status)
+
+        elif self.device_type == 0xFC:
+            self.adjust_fc_air_quality_for_power_off(data)
 
         elif self.device_type in (0x9B, 0xBF):
             self.adjust_set_time_without_work_mode(data)
@@ -577,6 +581,31 @@ class DeviceLogicHandler:
                 setattr(self, last_valid_key, value)
             elif getattr(self, last_valid_key) is not None:
                 data[key] = getattr(self, last_valid_key)
+
+    def adjust_fc_air_quality_for_power_off(self, data: dict) -> None:
+        """For T0xFC purifiers, keep the last readings when powered off.
+
+        While powered off the device reports 65535 (0xFFFF) for the air
+        quality sensors, which is a placeholder rather than a measurement.
+        Preserve the value from before shutdown instead of showing the
+        sentinel.
+        """
+        powered_off = data.get("power") in ("off", 0)
+        for key in ("hcho", "pm1", "pm25", "pm10", "tvoc"):
+            if key not in data:
+                continue
+            value = data[key]
+            if value is None:
+                continue
+            try:
+                is_sentinel = int(value) == 65535
+            except (TypeError, ValueError):
+                is_sentinel = False
+            if is_sentinel:
+                if powered_off and key in self._last_air_quality:
+                    data[key] = self._last_air_quality[key]
+            else:
+                self._last_air_quality[key] = value
 
     def adjust_bath_heater_direction(self, data: dict) -> None:
         """For T0x26 devices, map direction values to nearest multiple of 10.

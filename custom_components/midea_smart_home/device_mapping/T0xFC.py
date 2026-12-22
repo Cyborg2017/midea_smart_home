@@ -470,22 +470,6 @@ DEVICE_MAPPING = {
     },
     "571Z308Q": {
         "rationale": ["off", "on"],
-        "calculate": {
-            "get": [
-                {
-                    "lvalue": "[hcho_value]",
-                    "rvalue": "0 if [hcho] == 65535 else [hcho]"
-                },
-                {
-                    "lvalue": "[pm25_value]",
-                    "rvalue": "0 if [pm25] == 65535 else [pm25]"
-                },
-                {
-                    "lvalue": "[pm10_value]",
-                    "rvalue": "0 if [pm10] == 65535 else [pm10]"
-                },
-            ]
-        },
         "entities": {
             Platform.FAN: {
                 "fan": {
@@ -660,28 +644,25 @@ DEVICE_MAPPING = {
                     "state_class": SensorStateClass.MEASUREMENT,
                     "translation_key": "cur_humidity"
                 },
-                "hcho_value": {
+                "hcho": {
                     "device_class": SensorDeviceClass.VOLATILE_ORGANIC_COMPOUNDS,
                     "unit_of_measurement": CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
-                    "state_class": SensorStateClass.MEASUREMENT,
-                    "translation_key": "hcho"
+                    "state_class": SensorStateClass.MEASUREMENT
                 },
                 "pm1": {
                     "device_class": SensorDeviceClass.PM1,
                     "unit_of_measurement": CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
                     "state_class": SensorStateClass.MEASUREMENT
                 },
-                "pm25_value": {
+                "pm25": {
                     "device_class": SensorDeviceClass.PM25,
                     "unit_of_measurement": CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
-                    "state_class": SensorStateClass.MEASUREMENT,
-                    "translation_key": "pm25"
+                    "state_class": SensorStateClass.MEASUREMENT
                 },
-                "pm10_value": {
+                "pm10": {
                     "device_class": SensorDeviceClass.PM10,
                     "unit_of_measurement": CONCENTRATION_MICROGRAMS_PER_CUBIC_METER,
-                    "state_class": SensorStateClass.MEASUREMENT,
-                    "translation_key": "pm10"
+                    "state_class": SensorStateClass.MEASUREMENT
                 },
                 "purifying_rate": {
                     "unit_of_measurement": PERCENTAGE,
