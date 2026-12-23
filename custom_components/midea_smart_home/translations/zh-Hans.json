@@ -234,6 +234,9 @@
       "drying_tunnel_overheating": {
         "name": "烘干通道过热"
       },
+      "electronic_smell": {
+        "name": "智能净味"
+      },
       "failed_device": {
         "name": "初始化失败"
       },
