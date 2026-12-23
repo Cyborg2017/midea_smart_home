@@ -24,6 +24,7 @@
             "downstair_iscooling": { "default": "mdi:snowflake" },
             "downstair_ispreheat": { "default": "mdi:heat-wave" },
             "drying_tunnel_overheating": { "default": "mdi:thermometer-alert" },
+            "electronic_smell": { "default": "mdi:air-filter" },
             "failed_device": { "default": "mdi:alert-circle" },
             "feedback": { "default": "mdi:fire" },
             "feeding_protection_status": { "default": "mdi:shield-alert-outline" },

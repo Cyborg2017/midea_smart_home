@@ -234,6 +234,9 @@
       "drying_tunnel_overheating": {
         "name": "Drying Tunnel Overheating"
       },
+      "electronic_smell": {
+        "name": "Smart Odor Purification"
+      },
       "failed_device": {
         "name": "Initialization Failed"
       },
