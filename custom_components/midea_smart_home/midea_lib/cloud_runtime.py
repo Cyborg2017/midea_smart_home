@@ -691,7 +691,9 @@ class CloudV1Device(BaseCloudDevice):
             status = None
             try:
                 status = await self._cloud.get_device_status(
-                    self._appliance_code, query_params
+                    self._appliance_code,
+                    query_params,
+                    context=self._device_name,
                 )
             except Exception as e:
                 self._logger.warning(
@@ -729,7 +731,10 @@ class CloudV1Device(BaseCloudDevice):
         control = self._expression_evaluator.apply_set_calculations(control)
         try:
             ok = await self._cloud.send_device_control(
-                self._appliance_code, control=control, status=self._data
+                self._appliance_code,
+                control=control,
+                status=self._data,
+                context=self._device_name,
             )
         except Exception as e:
             self._logger.warning(

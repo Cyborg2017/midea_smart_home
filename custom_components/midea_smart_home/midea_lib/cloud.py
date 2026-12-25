@@ -245,6 +245,7 @@ class MideaCloud:
         header: dict[str, Any] | None = None,
         method: str = "POST",
         _retried_after_login: bool = False,
+        context: str | None = None,
     ) -> dict | None:
         header = header or {}
         if method == "GET":
@@ -275,6 +276,7 @@ class MideaCloud:
         if self._access_token is not None:
             header.update({"accessToken": self._access_token})
         response: dict = {"code": -1}
+        ctx = f" device={context}" if context else ""
         for attempt in range(3):
             try:
                 async with self._api_lock:
@@ -290,14 +292,18 @@ class MideaCloud:
                     code = int(response.get("code", -1))
                     if code in TRANSIENT_CLOUD_ERROR_CODES and attempt < 2:
                         _LOGGER.debug(
-                            "transient error, retrying: endpoint=%s code=%s",
-                            endpoint, code,
+                            "transient error, retrying: endpoint=%s code=%s%s",
+                            endpoint,
+                            code,
+                            ctx,
                         )
                         await asyncio.sleep(1.0 * (attempt + 1))
                         continue
                     break
             except (TimeoutError, ClientConnectionError, json.JSONDecodeError) as e:
-                _LOGGER.warning("request failed: endpoint=%s error=%s", endpoint, repr(e))
+                _LOGGER.warning(
+                    "request failed: endpoint=%s error=%s%s", endpoint, repr(e), ctx
+                )
         code = int(response.get("code", -1))
         if code == 0 and "data" in response:
             self._last_error = None
@@ -311,9 +317,10 @@ class MideaCloud:
         ):
             if self._token_invalid_retry_count >= TOKEN_INVALID_RELOGIN_LIMIT:
                 _LOGGER.warning(
-                    "token invalid relogin retries exhausted: endpoint=%s retry_count=%s",
+                    "token invalid relogin retries exhausted: endpoint=%s retry_count=%s%s",
                     endpoint,
                     self._token_invalid_retry_count,
+                    ctx,
                 )
                 return None
             # Token rejected; drop it so login() won't resurrect it.
@@ -328,9 +335,10 @@ class MideaCloud:
                     elif self._relogin_allowed():
                         self._token_invalid_retry_count += 1
                         _LOGGER.warning(
-                            "token invalid, relogin and retry: endpoint=%s retry_count=%s",
+                            "token invalid, relogin and retry: endpoint=%s retry_count=%s%s",
                             endpoint,
                             self._token_invalid_retry_count,
+                            ctx,
                         )
                         self._access_token = None
                         relogged_in = await self.login()
@@ -341,16 +349,21 @@ class MideaCloud:
                         header=header,
                         method=method,
                         _retried_after_login=True,
+                        context=context,
                     )
             except CloudLoginError as e:
                 _LOGGER.warning(
-                    "relogin failed: endpoint=%s error=%s", endpoint, e
+                    "relogin failed: endpoint=%s error=%s%s", endpoint, e, ctx
                 )
         if code != -1:
             msg = str(response.get("msg") or "")
             self._last_error = (code, msg)
             _LOGGER.warning(
-                "API error: endpoint=%s code=%s msg=%s", endpoint, code, msg
+                "API error: endpoint=%s code=%s msg=%s%s",
+                endpoint,
+                code,
+                msg,
+                ctx,
             )
         return None
 
@@ -1085,6 +1098,7 @@ class MeijuCloud(MideaCloud):
         self,
         appliance_code: int,
         query: dict[str, Any] | None = None,
+        context: str | None = None,
     ) -> dict | None:
         """Query device status via the cloud Lua endpoint (/mjl/v1/device/status/lua/get)."""
         data = {
@@ -1094,6 +1108,7 @@ class MeijuCloud(MideaCloud):
         return await self._api_request(
             endpoint="/mjl/v1/device/status/lua/get",
             data=data,
+            context=context,
         )
 
     async def send_device_control(
@@ -1101,6 +1116,7 @@ class MeijuCloud(MideaCloud):
         appliance_code: int,
         control: dict[str, Any],
         status: dict[str, Any] | None = None,
+        context: str | None = None,
     ) -> bool:
         """Send a Lua control command (/mjl/v1/device/lua/control).
 
@@ -1118,6 +1134,7 @@ class MeijuCloud(MideaCloud):
         response = await self._api_request(
             endpoint="/mjl/v1/device/lua/control",
             data=data,
+            context=context,
         )
         return response is not None
 
@@ -1402,13 +1419,17 @@ async def download_lua_file(hass, access_token: str, sn: str, device_type: int, 
                                 modified = modified.replace("\r\n", "\n")
                                 return True, modified
                             else:
-                                _LOGGER.error("lua file download failed: HTTP %s", lua_response.status)
+                                _LOGGER.error(
+                                    "lua file download failed: device=%s HTTP %s",
+                                    sn,
+                                    lua_response.status,
+                                )
                     else:
-                        _LOGGER.error("lua download: no URL in response")
+                        _LOGGER.error("lua download: no URL in response (device=%s)", sn)
                 else:
-                    _LOGGER.error("lua download API failed: %s", result)
+                    _LOGGER.error("lua download API failed: device=%s response=%s", sn, result)
     except Exception as e:
-        _LOGGER.error("lua download error: %s", e)
+        _LOGGER.error("lua download error: device=%s error=%s", sn, e)
 
     return False, ""
 
