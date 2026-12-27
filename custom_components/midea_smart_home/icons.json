@@ -325,6 +325,7 @@
         "sensor": {
             "air_dry_left_time": { "default": "mdi:timer" },
             "air_left_hour": { "default": "mdi:air-filter" },
+            "alarm_status_identifier": { "default": "mdi:alert-circle-outline" },
             "appointment_time": { "default": "mdi:clock-outline" },
             "area": { "default": "mdi:texture-box" },
             "ash_tvoc": { "default": "mdi:molecule" },
@@ -582,6 +583,7 @@
             "buzzer": { "default": "mdi:volume-high" },
             "change_litre_switch": { "default": "mdi:water" },
             "child_lock_switch": { "default": "mdi:lock" },
+            "cleaning_switch": { "default": "mdi:auto-fix" },
             "cold_water": { "default": "mdi:water" },
             "cold_water_dot": { "default": "mdi:gesture-tap-button" },
             "cold_water_master": { "default": "mdi:water-boiler" },
@@ -620,6 +622,7 @@
             "fengguan_remove_odor": { "default": "mdi:air-filter" },
             "foam_shield": { "default": "mdi:shield-check" },
             "follow_body_sense": { "default": "mdi:account" },
+            "forced_deice_switch": { "default": "mdi:snowflake-melt" },
             "freezing_light_open_chose": { "default": "mdi:lightbulb" },
             "freezing_mode": { "default": "mdi:snowflake-thermometer" },
             "freezing_power": { "default": "mdi:fridge-bottom" },

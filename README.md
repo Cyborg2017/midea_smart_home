@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/%E6%8E%A5%E5%85%A5-3%20%E7%A7%8D-2EA043?style=flat-square" alt="3 种接入">
-  <img src="https://img.shields.io/badge/%E8%AE%BE%E5%A4%87-39%20%E7%B1%BB-1F6FEB?style=flat-square" alt="39 类设备">
+  <img src="https://img.shields.io/badge/%E8%AE%BE%E5%A4%87-40%20%E7%B1%BB-1F6FEB?style=flat-square" alt="40 类设备">
   <img src="https://img.shields.io/badge/%E5%AE%9E%E4%BD%93%E5%B9%B3%E5%8F%B0-17%20%E4%B8%AA-8957E5?style=flat-square" alt="17 个平台">
   <img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%20%2F%20EN-D29922?style=flat-square" alt="中 / EN">
   <img src="https://img.shields.io/badge/%E9%80%82%E7%94%A8-%E4%B8%AD%E5%9B%BD%E5%A4%A7%E9%99%86-D73A4A?style=flat-square" alt="中国大陆">
@@ -144,7 +144,7 @@ flowchart LR
 
 <h2 id="devices">📱 支持的设备</h2>
 
-共 **39** 类设备，按品类分组，点击展开：
+共 **40** 类设备，按品类分组，点击展开：
 
 <details>
 <summary><b>🧹 清洁电器</b>（1）</summary>
@@ -156,12 +156,13 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🍳 厨卫电器</b>（19）</summary>
+<summary><b>🍳 厨卫电器</b>（20）</summary>
 
 | 代码 | 设备类型 |
 | --- | --- |
 | `0x26` | 浴霸 |
 | `0x40` | 凉霸 |
+| `0x5D` | 制冰机 |
 | `0x9B` | 烤箱 |
 | `0x9C` | 集成灶 |
 | `0xB0` | 微波炉 |

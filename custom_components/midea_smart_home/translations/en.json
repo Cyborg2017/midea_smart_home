@@ -1743,9 +1743,11 @@
       "ice_making_function": {
         "name": "Ice Making Function",
         "state": {
+          "big": "Large Ice",
           "normal_ice_making": "Normal Ice Making",
           "off": "Off",
-          "rapid_ice_making": "Rapid Ice Making"
+          "rapid_ice_making": "Rapid Ice Making",
+          "small": "Small Ice"
         }
       },
       "injector_position_normal": {
@@ -2864,6 +2866,9 @@
       "air_left_hour": {
         "name": "Air Remaining Time"
       },
+      "alarm_status_identifier": {
+        "name": "Alarm Status"
+      },
       "appointment_time": {
         "name": "Appointment Time"
       },
@@ -3852,6 +3857,9 @@
       "child_lock_switch": {
         "name": "Child Lock"
       },
+      "cleaning_switch": {
+        "name": "Cleaning"
+      },
       "cold_water": {
         "name": "Zero Cold Water Single Cycle"
       },
@@ -3965,6 +3973,9 @@
       },
       "follow_body_sense": {
         "name": "Body Sense"
+      },
+      "forced_deice_switch": {
+        "name": "Forced Deice"
       },
       "freezing_light_open_chose": {
         "name": "Ambient Light Function"
