@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/Cyborg2017/midea_smart_home/releases"><img src="https://img.shields.io/github/v/release/Cyborg2017/midea_smart_home?style=for-the-badge&logo=github&color=41BDF5" alt="Release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Cyborg2017/midea_smart_home?style=for-the-badge&color=3DA639" alt="License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT%20%2B%20NO%20CLAUDE-3DA639?style=for-the-badge" alt="License: MIT + NO CLAUDE"></a>
   <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-orange?style=for-the-badge" alt="HACS"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2025.12%2B-41BDF5?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant">
   <a href="https://github.com/Cyborg2017/midea_smart_home/stargazers"><img src="https://img.shields.io/github/stars/Cyborg2017/midea_smart_home?style=for-the-badge&logo=github&color=FFD700" alt="Stars"></a>
@@ -344,6 +344,15 @@ logger:
 <p align="center">
   <img src="https://img.shields.io/github/contributors/Cyborg2017/midea_smart_home?style=flat-square&color=8957E5" alt="Contributors">
 </p>
+
+<h2 id="license">📄 许可</h2>
+
+本项目采用 **MIT + NO CLAUDE License**（全文见 [LICENSE](LICENSE)）：在 MIT 条款之外附加限制 ——
+
+- 禁止使用 Anthropic 旗下的生成式 AI（包括 Claude、Claude Code、Claude Agent SDK 及后续版本）访问、读取、修改、合并、发布或分发本项目；
+- 不接受由上述工具生成或共同署名的 commit / PR，此类提交会被直接关闭。
+
+其他 AI 编程助手（Trae、ChatGPT、Cursor 等）不受此条款限制，但适配代码仍需遵守 [AI 适配指南](docs/guides/AI_DEVICE_GUIDE.md) 中的规则。
 
 ---
 

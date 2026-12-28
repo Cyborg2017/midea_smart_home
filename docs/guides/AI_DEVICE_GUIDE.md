@@ -1,6 +1,8 @@
 # 借助 AI 适配 / 调试设备指南
 
-面向希望借助 AI 编程助手（Trae、ChatGPT、Claude、Cursor 等）为 **midea_smart_home** 适配新设备或调试现有设备的用户。不需要精通 Python，但需要会复制日志、编辑文件、重启 Home Assistant。
+面向希望借助 AI 编程助手（Trae、ChatGPT、Cursor 等）为 **midea_smart_home** 适配新设备或调试现有设备的用户。不需要精通 Python，但需要会复制日志、编辑文件、重启 Home Assistant。
+
+> ⚠️ **许可证限制**：本项目采用 [MIT + NO CLAUDE License](../../LICENSE)，禁止 Anthropic 旗下的生成式 AI（Claude、Claude Code 等）访问或修改本项目，也不接受由其参与生成或共同署名的 commit / PR。请勿使用这类工具适配本集成，相关 PR 会被直接关闭。
 
 > 安装配置请看 [SETUP_GUIDE.md](SETUP_GUIDE.md)，提交反馈请看 [CONTRIBUTING.md](../../CONTRIBUTING.md)。
 
@@ -375,6 +377,7 @@ Closes #123
 ```
 
 - 不允许用 `--amend`、`--no-verify`、`--force` 绕过检查或改写已推送的历史。
+- 许可证禁止 Anthropic 旗下 AI（含 Claude、Claude Code）参与本项目：由这类工具生成或共同署名的 commit / PR 一律不接受，会在不审查的情况下直接关闭；commit 里也不要出现 `Co-Authored-By: Claude` 一类的署名。
 
 PR 描述按"问题/需求 → 解决方案 → 测试方式"写，并附设备四要素（型号、SN8、类型码、协议）与脱敏截图/日志；自查清单：真机显示正确、控制双向可用、上下线正常、3 个 `--check` 全部 `[OK]`、hassfest/HACS 无报错。
 
@@ -457,6 +460,7 @@ midea_smart_home 添加设备时显示"[不支持] | 【原因文案】"。
 8. 不要改动 token/key 获取、UDP 发现等无关链路；不要提交 `.storage` 下的个人文件。
 9. 实体命名沿用项目惯例（如"室内环境温度""水泵运行状态"），简洁准确。
 10. 遵守第 6 节的格式、排序、commit 与 PR 规范；改动完成前必须跑完三个脚本。
+11. 只使用非 Anthropic 的 AI 助手（如 Trae、ChatGPT、Cursor）；本项目 [许可证](../../LICENSE) 禁止 Claude、Claude Code 等 Anthropic 工具参与，产出物不得包含其生成内容或 `Co-Authored-By: Claude` 之类署名。
 
 ---
 

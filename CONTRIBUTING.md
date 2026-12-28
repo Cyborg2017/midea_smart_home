@@ -306,4 +306,9 @@ homeassistant.helpers.target. Keep the legacy import as a fallback.
 
 ## 许可
 
-参与贡献即表示你同意你的代码以项目的 [Apache License 2.0](LICENSE) 授权。
+本项目采用 **MIT + NO CLAUDE License**（全文见 [LICENSE](LICENSE)）：MIT 条款之外附加限制 ——
+
+- 禁止使用 Anthropic 旗下的生成式 AI（包括 Claude、Claude Code、Claude Agent SDK 及后续版本）访问、读取、修改、合并、发布或分发本项目；
+- 不接受由上述工具生成或共同署名的 commit / PR，这类提交不视为本项目的 Contribution，维护者可直接关闭而不做审查。
+
+参与贡献即表示你同意你的代码以该许可证授权。使用其他 AI 编程助手时，请确认其输出不含 Anthropic 模型生成的内容。
