@@ -22,6 +22,9 @@ jobs:
         uses: hacs/action@main
         with:
           category: integration
+          # The custom MIT + NO CLAUDE License has no SPDX identifier, so the
+          # upstream license check reports NOASSERTION and must be skipped.
+          ignore: "license"
 
   code-style:
     name: Code Style
