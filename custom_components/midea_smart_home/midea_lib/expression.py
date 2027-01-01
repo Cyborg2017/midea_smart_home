@@ -1,6 +1,7 @@
 """Midea Smart Home Expression Evaluator."""
 
 import logging
+import operator
 import re
 import ast
 from typing import Union, Any, Optional
@@ -9,6 +10,31 @@ from .logger import prefix_logger
 
 _LOGGER = logging.getLogger(__name__)
 _LOGGER = prefix_logger(_LOGGER, "[expr]")
+
+_BINARY_OPERATORS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv,
+    ast.Mod: operator.mod,
+    ast.Pow: operator.pow,
+}
+
+_UNARY_OPERATORS = {
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+    ast.Not: operator.not_,
+}
+
+_COMPARE_OPERATORS = {
+    ast.Eq: operator.eq,
+    ast.NotEq: operator.ne,
+    ast.Lt: operator.lt,
+    ast.LtE: operator.le,
+    ast.Gt: operator.gt,
+    ast.GtE: operator.ge,
+}
 
 
 class ExpressionEvaluator:
@@ -45,18 +71,75 @@ class ExpressionEvaluator:
         try:
             allowed_names = {"float": float, "int": int, "str": str, "abs": abs, "round": round, "min": min, "max": max}
             node = ast.parse(result_expr, mode='eval')
-
-            for node_type in ast.walk(node):
-                if isinstance(node_type, (ast.Call, ast.Attribute, ast.Subscript)):
-                    if isinstance(node_type, ast.Attribute):
-                        if node_type.attr.startswith('_'):
-                            _LOGGER.warning("private attribute access denied: attr=%s", node_type.attr)
-                            return None
-
-            return eval(compile(node, '<string>', 'eval'), {"__builtins__": {}}, allowed_names)
+            return self._evaluate_node(node, allowed_names)
         except (SyntaxError, ValueError, TypeError, NameError, AttributeError) as e:
             _LOGGER.warning("expression evaluation failed: expression=%s error=%s", expression, e)
             return None
+
+    @classmethod
+    def _evaluate_node(cls, node: ast.AST, names: dict[str, Any]) -> Any:
+        """Evaluate an expression AST without using eval().
+
+        Only literals, whitelisted names, arithmetic, comparisons, conditionals
+        and calls to the whitelisted helper functions are allowed. Anything else
+        raises ValueError so the caller can log it and fall back to a skip.
+        """
+        if isinstance(node, ast.Expression):
+            return cls._evaluate_node(node.body, names)
+        if isinstance(node, ast.Constant):
+            return node.value
+        if isinstance(node, ast.Name):
+            if node.id not in names:
+                raise ValueError(f"unknown name: {node.id}")
+            return names[node.id]
+        if isinstance(node, ast.BinOp):
+            binary = _BINARY_OPERATORS.get(type(node.op))
+            if binary is None:
+                raise ValueError(f"unsupported operator: {type(node.op).__name__}")
+            return binary(
+                cls._evaluate_node(node.left, names),
+                cls._evaluate_node(node.right, names),
+            )
+        if isinstance(node, ast.UnaryOp):
+            unary = _UNARY_OPERATORS.get(type(node.op))
+            if unary is None:
+                raise ValueError(f"unsupported operator: {type(node.op).__name__}")
+            return unary(cls._evaluate_node(node.operand, names))
+        if isinstance(node, ast.BoolOp):
+            is_and = isinstance(node.op, ast.And)
+            value = None
+            for item in node.values:
+                value = cls._evaluate_node(item, names)
+                if is_and and not value:
+                    return value
+                if not is_and and value:
+                    return value
+            return value
+        if isinstance(node, ast.Compare):
+            left = cls._evaluate_node(node.left, names)
+            for compare_op, comparator in zip(node.ops, node.comparators):
+                compare = _COMPARE_OPERATORS.get(type(compare_op))
+                if compare is None:
+                    raise ValueError(f"unsupported comparison: {type(compare_op).__name__}")
+                right = cls._evaluate_node(comparator, names)
+                if not compare(left, right):
+                    return False
+                left = right
+            return True
+        if isinstance(node, ast.IfExp):
+            if cls._evaluate_node(node.test, names):
+                return cls._evaluate_node(node.body, names)
+            return cls._evaluate_node(node.orelse, names)
+        if isinstance(node, (ast.List, ast.Tuple)):
+            return [cls._evaluate_node(item, names) for item in node.elts]
+        if isinstance(node, ast.Call):
+            if not isinstance(node.func, ast.Name) or node.keywords:
+                raise ValueError("only calls to whitelisted helper functions are allowed")
+            helper = names.get(node.func.id)
+            if not callable(helper):
+                raise ValueError(f"call denied: {node.func.id}")
+            return helper(*[cls._evaluate_node(arg, names) for arg in node.args])
+        raise ValueError(f"unsupported syntax: {type(node).__name__}")
 
     @staticmethod
     def _formula_attribute_names(formula: str) -> list[str]:

@@ -44,7 +44,8 @@ class PacketBuilder:
                 "x",
             ),
         )
-        self.packet.extend(md5(self.packet + salt).digest())
+        # MD5 is the checksum defined by the 8370 protocol, not a security choice.
+        self.packet.extend(md5(self.packet + salt, usedforsecurity=False).digest())
         return self.packet
 
     @staticmethod

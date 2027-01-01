@@ -152,9 +152,10 @@ class MeijuCloudSecurity(CloudSecurity):
         super().__init__(login_key, iot_key, hmac_key, 10864842703515613082)
 
     def encrypt_iam_password(self, login_id: str, data: str) -> str:
-        md = md5()
+        # MD5 is mandated by the Meiju cloud login API, not a security choice.
+        md = md5(usedforsecurity=False)
         md.update(data.encode("ascii"))
-        md_second = md5()
+        md_second = md5(usedforsecurity=False)
         md_second.update(md.hexdigest().encode("ascii"))
         return md_second.hexdigest()
 
