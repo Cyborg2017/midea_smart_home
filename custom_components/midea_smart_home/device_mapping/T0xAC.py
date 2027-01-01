@@ -1546,7 +1546,7 @@ DEVICE_MAPPING = {
             {"group_data_two"},
             {"group_data_seven"}
         ],
-        "centralized": ["buzzer"],
+        "centralized": ["buzzer_all"],
         "calculate":{
             "get": [
                 {
@@ -1655,9 +1655,10 @@ DEVICE_MAPPING = {
                 "power": {
                     "device_class": SwitchDeviceClass.SWITCH
                 },
-                "buzzer": {
+                "buzzer_all": {
                     "device_class": SwitchDeviceClass.SWITCH,
-                    "default_value": "on",
+                    "rationale": [0, 1],
+                        "translation_key": "buzzer"
                 },
                 "screen_display": {
                     "device_class": SwitchDeviceClass.SWITCH,
