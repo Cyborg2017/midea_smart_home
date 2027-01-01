@@ -100,6 +100,9 @@ class MideaSwitchEntity(MideaBaseEntity, SwitchEntity):
 
     async def _async_set_status_on_off(self, attribute_key: str, turn_on: bool) -> None:
         value = self._rationale[int(turn_on)]
+        if attribute_key == "screen_display" and isinstance(value, str):
+            value = 100 if value == "on" else 0
+
         merged_command = {}
         if isinstance(self._command, dict):
             merged_command.update(self._command)
