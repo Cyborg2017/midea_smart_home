@@ -15,7 +15,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/%E6%8E%A5%E5%85%A5-3%20%E7%A7%8D-2EA043?style=flat-square" alt="3 种接入">
-  <img src="https://img.shields.io/badge/%E8%AE%BE%E5%A4%87-40%20%E7%B1%BB-1F6FEB?style=flat-square" alt="40 类设备">
+  <img src="https://img.shields.io/badge/%E8%AE%BE%E5%A4%87-41%20%E7%B1%BB-1F6FEB?style=flat-square" alt="41 类设备">
   <img src="https://img.shields.io/badge/%E5%AE%9E%E4%BD%93%E5%B9%B3%E5%8F%B0-17%20%E4%B8%AA-8957E5?style=flat-square" alt="17 个平台">
   <img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E4%B8%AD%20%2F%20EN-D29922?style=flat-square" alt="中 / EN">
   <img src="https://img.shields.io/badge/%E9%80%82%E7%94%A8-%E4%B8%AD%E5%9B%BD%E5%A4%A7%E9%99%86-D73A4A?style=flat-square" alt="中国大陆">
@@ -144,7 +144,7 @@ flowchart LR
 
 <h2 id="devices">📱 支持的设备</h2>
 
-共 **40** 类设备，按品类分组，点击展开：
+共 **41** 类设备，按品类分组，点击展开：
 
 <details>
 <summary><b>🧹 清洁电器</b>（1）</summary>
@@ -240,12 +240,13 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>🏠 其他设备</b>（3）</summary>
+<summary><b>🏠 其他设备</b>（4）</summary>
 
 | 代码 | 设备类型 |
 | --- | --- |
 | `0x14` | 电动窗帘 |
 | `0x17` | 晾衣架 |
+| `0x30` | 宠物喂食器 |
 | `0x58` | 智能鱼缸（仅云端接入） |
 
 </details>

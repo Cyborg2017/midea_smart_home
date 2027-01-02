@@ -377,6 +377,12 @@
       "cancel_power_on_off_timer": {
         "name": "取消定时"
       },
+      "feed": {
+        "name": "出粮"
+      },
+      "feed_voice": {
+        "name": "出粮并播放语音"
+      },
       "fresh_filter_reset": {
         "name": "重置新风滤网"
       },
@@ -391,6 +397,15 @@
       },
       "stop": {
         "name": "停止"
+      },
+      "voice_play": {
+        "name": "播放语音"
+      },
+      "voice_record_start": {
+        "name": "开始录音"
+      },
+      "voice_record_stop": {
+        "name": "结束录音"
       }
     },
     "climate": {
@@ -877,6 +892,9 @@
       },
       "feed_cycle": {
         "name": "断网喂养周期"
+      },
+      "feed_food": {
+        "name": "投喂份数"
       },
       "honey_temperature": {
         "name": "蜂蜜水设定温度"
@@ -2971,8 +2989,18 @@
       "bath_out_water_temperature": {
         "name": "卫浴出水温度"
       },
+      "battery_pencent": {
+        "name": "电量"
+      },
       "battery_percent": {
         "name": "电池电量"
+      },
+      "battery_status": {
+        "name": "电池状态",
+        "state": {
+          "low": "电量低",
+          "ok": "正常"
+        }
       },
       "battery_voltage": {
         "name": "电池电压"
@@ -3243,6 +3271,14 @@
       "fan_type": {
         "name": "风机模式"
       },
+      "feed_status": {
+        "name": "出粮状态",
+        "state": {
+          "ing": "出粮中",
+          "none": "空闲",
+          "over": "完成"
+        }
+      },
       "filter_cleanliness": {
         "name": "滤网洁净度"
       },
@@ -3305,6 +3341,13 @@
       },
       "germicidal_left_time": {
         "name": "杀菌剩余时间"
+      },
+      "has_voice": {
+        "name": "语音功能",
+        "state": {
+          "no": "不支持",
+          "yes": "支持"
+        }
       },
       "hcho": {
         "name": "甲醛浓度"
@@ -3671,6 +3714,17 @@
       },
       "voc_density": {
         "name": "VOC浓度"
+      },
+      "voice_sec": {
+        "name": "语音时长"
+      },
+      "voice_status": {
+        "name": "语音状态",
+        "state": {
+          "adding": "录制中",
+          "playing": "播放中",
+          "success": "成功"
+        }
       },
       "warming_time": {
         "name": "保温时间"

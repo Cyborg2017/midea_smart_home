@@ -106,6 +106,7 @@ DEVICE_TYPES = {
     0x14: "Electric Curtain",
     0x17: "Laundry Machine",
     0x26: "Bath Heater",
+    0x30: "Pet Feeder",
     0x40: "Cooling Fan",
     0x58: "Smart Fish Tank",
     0x5D: "Ice Machine",

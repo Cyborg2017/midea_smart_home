@@ -377,6 +377,12 @@
       "cancel_power_on_off_timer": {
         "name": "Cancel Timer"
       },
+      "feed": {
+        "name": "Dispense Feed"
+      },
+      "feed_voice": {
+        "name": "Dispense Feed with Voice"
+      },
       "fresh_filter_reset": {
         "name": "Reset fresh air filter"
       },
@@ -391,6 +397,15 @@
       },
       "stop": {
         "name": "Stop"
+      },
+      "voice_play": {
+        "name": "Play Voice Clip"
+      },
+      "voice_record_start": {
+        "name": "Start Voice Recording"
+      },
+      "voice_record_stop": {
+        "name": "Stop Voice Recording"
       }
     },
     "climate": {
@@ -877,6 +892,9 @@
       },
       "feed_cycle": {
         "name": "Feeding Cycle"
+      },
+      "feed_food": {
+        "name": "Feed Portions"
       },
       "honey_temperature": {
         "name": "Honey Water Temperature"
@@ -2971,8 +2989,18 @@
       "bath_out_water_temperature": {
         "name": "Bath Outlet Water Temperature"
       },
+      "battery_pencent": {
+        "name": "Battery"
+      },
       "battery_percent": {
         "name": "Battery Level"
+      },
+      "battery_status": {
+        "name": "Battery Status",
+        "state": {
+          "low": "Low",
+          "ok": "Normal"
+        }
       },
       "battery_voltage": {
         "name": "Battery Voltage"
@@ -3243,6 +3271,14 @@
       "fan_type": {
         "name": "Fan Mode"
       },
+      "feed_status": {
+        "name": "Feed Status",
+        "state": {
+          "ing": "Feeding",
+          "none": "Idle",
+          "over": "Done"
+        }
+      },
       "filter_cleanliness": {
         "name": "Filter Cleanliness"
       },
@@ -3305,6 +3341,13 @@
       },
       "germicidal_left_time": {
         "name": "Sterilization Remaining Time"
+      },
+      "has_voice": {
+        "name": "Voice Support",
+        "state": {
+          "no": "Not Supported",
+          "yes": "Supported"
+        }
       },
       "hcho": {
         "name": "Formaldehyde Level"
@@ -3671,6 +3714,17 @@
       },
       "voc_density": {
         "name": "VOC Density"
+      },
+      "voice_sec": {
+        "name": "Voice Duration"
+      },
+      "voice_status": {
+        "name": "Voice Status",
+        "state": {
+          "adding": "Recording",
+          "playing": "Playing",
+          "success": "Success"
+        }
       },
       "warming_time": {
         "name": "Warming Time"
